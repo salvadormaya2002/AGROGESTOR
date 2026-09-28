@@ -19,6 +19,26 @@ function getSession() {
 function setSession(s) {
   try { s ? localStorage.setItem(SESSION_KEY, JSON.stringify(s)) : localStorage.removeItem(SESSION_KEY); } catch (e) {}
 }
+function saveTokens(data) {
+  setSession({ access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)), user: data.user });
+}
+let _refreshing = null;
+async function refreshSession() {
+  const s = getSession();
+  if (!s) return null;
+  if (s.expires_at && s.expires_at - 60 > Date.now() / 1000) return s;
+  if (!s.refresh_token) { setSession(null); return null; }
+  if (_refreshing) return _refreshing;
+  _refreshing = (async () => {
+    try {
+      const r = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: authHeaders(), body: JSON.stringify({ refresh_token: s.refresh_token }) });
+      if (!r.ok) { if (r.status >= 400 && r.status < 500) setSession(null); return r.status >= 500 ? s : null; }
+      saveTokens(await r.json());
+      return getSession();
+    } catch (e) { return s; } finally { _refreshing = null; }
+  })();
+  return _refreshing;
+}
 function authHeaders(token) {
   return { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + (token || SUPABASE_ANON_KEY), 'Content-Type': 'application/json' };
 }
@@ -40,6 +60,7 @@ function restUrl(tabla, query) {
 export const DB = {
   // ===== Cuenta =====
   getSession,
+  refreshSession,
   isLogged() { return !!getSession(); },
   isRemote() { return !!getSession(); },
 
@@ -48,7 +69,7 @@ export const DB = {
       const r = await fetch(SUPABASE_URL + '/auth/v1/signup', { method: 'POST', headers: authHeaders(), body: JSON.stringify({ email, password }) });
       const data = await r.json();
       if (!r.ok) return { ok: false, msg: data.msg || data.error_description || data.error || 'No se pudo crear la cuenta.' };
-      if (data.access_token) { setSession({ access_token: data.access_token, user: data.user }); return { ok: true, msg: 'Cuenta creada.', needsConfirm: false }; }
+      if (data.access_token) { saveTokens(data); return { ok: true, msg: 'Cuenta creada.', needsConfirm: false }; }
       return { ok: true, msg: 'Cuenta creada. Revisá tu email para confirmar antes de entrar.', needsConfirm: true };
     } catch (e) { return { ok: false, msg: 'No se pudo conectar.' }; }
   },
@@ -58,7 +79,7 @@ export const DB = {
       const r = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: authHeaders(), body: JSON.stringify({ email, password }) });
       const data = await r.json();
       if (!r.ok) return { ok: false, msg: data.error_description || data.msg || 'Email o contraseña incorrectos.' };
-      setSession({ access_token: data.access_token, user: data.user });
+      saveTokens(data);
       return { ok: true, user: data.user };
     } catch (e) { return { ok: false, msg: 'No se pudo conectar.' }; }
   },
@@ -67,7 +88,7 @@ export const DB = {
 
   // ===== Datos completos de la app (un JSON por cuenta) =====
   async loadUserData() {
-    const s = getSession();
+    const s = await refreshSession();
     if (!s) return null;
     try {
       const r = await fetch(restUrl('user_data', 'select=data&user_id=eq.' + s.user.id), { headers: restHeaders() });
@@ -77,7 +98,7 @@ export const DB = {
     } catch (e) { return null; }
   },
   async saveUserData(data) {
-    const s = getSession();
+    const s = await refreshSession();
     if (!s) return false;
     try {
       await fetch(restUrl('user_data', 'on_conflict=user_id'), {
@@ -91,7 +112,7 @@ export const DB = {
 
   // ===== Datos (por cuenta) =====
   async list(tabla, filtro) {
-    const s = getSession();
+    const s = await refreshSession();
     if (!s) return lsList(tabla);
     try {
       const q = 'select=*&user_id=eq.' + s.user.id + (filtro ? '&' + filtro : '') + '&order=creado.desc';
@@ -102,7 +123,7 @@ export const DB = {
   },
 
   async insert(tabla, row) {
-    const s = getSession();
+    const s = await refreshSession();
     if (!s) {
       const arr = lsList(tabla);
       const nuevo = { ...row, id: row.id || ('l' + Date.now()) };
@@ -115,7 +136,7 @@ export const DB = {
   },
 
   async update(tabla, id, patch) {
-    const s = getSession();
+    const s = await refreshSession();
     if (!s) {
       const arr = lsList(tabla).map(x => x.id === id ? { ...x, ...patch } : x);
       lsSave(tabla, arr);
@@ -127,7 +148,7 @@ export const DB = {
   },
 
   async remove(tabla, id) {
-    const s = getSession();
+    const s = await refreshSession();
     if (!s) { lsSave(tabla, lsList(tabla).filter(x => x.id !== id)); return true; }
     await fetch(restUrl(tabla, 'id=eq.' + encodeURIComponent(id)), { method: 'DELETE', headers: restHeaders() });
     return true;

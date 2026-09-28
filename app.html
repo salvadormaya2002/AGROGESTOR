@@ -3870,7 +3870,7 @@ class Component extends DCLogic {
   }
   async authInit() {
     const DB = await this.dbModule();
-    const s = DB.getSession();
+    const s = DB.refreshSession ? await DB.refreshSession() : DB.getSession();
     this.setState({ authUser: s ? s.user : null, authChecking: false });
     if (s) this.loadCloudData();
   }
