@@ -57,6 +57,24 @@ function restUrl(tabla, query) {
   return query ? base + '?' + query : base;
 }
 
+async function rpc(fn, args, anon) {
+  const s = anon ? null : await refreshSession();
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: authHeaders(s ? s.access_token : null), body: JSON.stringify(args || {}) });
+    let data = null; try { data = await r.json(); } catch (e) {}
+    return { ok: r.ok, data, msg: data && (data.message || data.msg) };
+  } catch (e) { return { ok: false, msg: 'No se pudo conectar.' }; }
+}
+async function getJson(tabla, query) {
+  await refreshSession();
+  try {
+    const r = await fetch(restUrl(tabla, query), { headers: restHeaders() });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
 export const DB = {
   // ===== Cuenta =====
   getSession,
@@ -85,6 +103,57 @@ export const DB = {
   },
 
   signOut() { setSession(null); },
+
+  // ===== Equipo (dueño + empleados) =====
+  async codigoValido(codigo) { const r = await rpc('codigo_valido', { p_codigo: codigo }, true); return r.ok && r.data === true; },
+  async unirseCampo(codigo, nombre) { return rpc('unirse_campo', { p_codigo: codigo, p_nombre: nombre }); },
+  async getMembership() {
+    const s = await refreshSession();
+    if (!s) return null;
+    const rows = await getJson('ag_miembros', 'select=*&user_id=eq.' + s.user.id);
+    return rows && rows[0] ? rows[0] : null;
+  },
+  async getCodigo() {
+    const s = await refreshSession();
+    if (!s) return null;
+    const rows = await getJson('ag_codigos', 'select=codigo&owner_id=eq.' + s.user.id);
+    if (!rows) return null;
+    if (rows[0]) return rows[0].codigo;
+    for (let i = 0; i < 5; i++) {
+      let c = ''; for (let j = 0; j < 6; j++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+      try {
+        const r = await fetch(restUrl('ag_codigos'), { method: 'POST', headers: { ...restHeaders(), 'Prefer': 'return=minimal' }, body: JSON.stringify({ owner_id: s.user.id, codigo: c }) });
+        if (r.ok) return c;
+      } catch (e) { return null; }
+    }
+    return null;
+  },
+  async listEquipo() {
+    const s = await refreshSession();
+    if (!s) return null;
+    return getJson('ag_miembros', 'select=*&owner_id=eq.' + s.user.id + '&order=creado.asc');
+  },
+  async recorrido(userId, desdeISO) {
+    return getJson('ag_ubicaciones', 'select=lat,lng,ts&user_id=eq.' + userId + '&ts=gte.' + encodeURIComponent(desdeISO) + '&order=ts.asc&limit=3000');
+  },
+  async quitarMiembro(userId) {
+    await refreshSession();
+    try { const r = await fetch(restUrl('ag_miembros', 'user_id=eq.' + userId), { method: 'DELETE', headers: restHeaders() }); return r.ok; } catch (e) { return false; }
+  },
+  async reportarUbicacion(lat, lng, precision) { const r = await rpc('reportar_ubicacion', { p_lat: lat, p_lng: lng, p_precision: precision }); return r.ok; },
+  async setJornada(on) { const r = await rpc('set_jornada', { p_on: on }); return r.ok; },
+  async loadUserDataOf(ownerId) {
+    const rows = await getJson('user_data', 'select=data&user_id=eq.' + ownerId);
+    return rows && rows[0] ? rows[0].data : null;
+  },
+  async insertMinimal(tabla, row) {
+    const s = await refreshSession();
+    if (!s) return false;
+    try {
+      const r = await fetch(restUrl(tabla), { method: 'POST', headers: { ...restHeaders(), 'Prefer': 'return=minimal' }, body: JSON.stringify(row) });
+      return r.ok;
+    } catch (e) { return false; }
+  },
 
   // ===== Datos completos de la app (un JSON por cuenta) =====
   async loadUserData() {
@@ -130,7 +199,7 @@ export const DB = {
       arr.unshift(nuevo); lsSave(tabla, arr);
       return nuevo;
     }
-    const r = await fetch(restUrl(tabla), { method: 'POST', headers: restHeaders(), body: JSON.stringify({ ...row, user_id: s.user.id }) });
+    const r = await fetch(restUrl(tabla), { method: 'POST', headers: restHeaders(), body: JSON.stringify({ user_id: s.user.id, ...row }) });
     const data = await r.json();
     return Array.isArray(data) ? data[0] : data;
   },

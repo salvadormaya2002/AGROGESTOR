@@ -46,6 +46,14 @@
     <input value="{{ authEmail }}" onInput="{{ onAuthEmail }}" placeholder="tu@email.com" style="width:100%; height:44px; border:1px solid #E2DED1; border-radius:10px; padding:0 14px; font-size:14px; color:#1F2A22; box-sizing:border-box; margin-bottom:12px;" />
     <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Contraseña</label>
     <input type="password" value="{{ authPassword }}" onInput="{{ onAuthPassword }}" placeholder="••••••••" style="width:100%; height:44px; border:1px solid #E2DED1; border-radius:10px; padding:0 14px; font-size:14px; color:#1F2A22; box-sizing:border-box; margin-bottom:16px;" />
+    <sc-if value="{{ authIsSignup }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:14px; background:#F7F5EF; border-radius:11px; margin-bottom:16px;">
+        <div style="font-size:12px; font-weight:700; color:#3A4A40; margin-bottom:3px;">¿Sos empleado de un campo?</div>
+        <div style="font-size:11.5px; color:#7C8579; margin-bottom:11px; line-height:1.4;">Poné tu nombre y el código que te pasó el productor. Si sos el dueño, dejalo vacío.</div>
+        <input value="{{ authNombre }}" onInput="{{ onAuthNombre }}" placeholder="Tu nombre" style="width:100%; height:42px; border:1px solid #E2DED1; border-radius:10px; padding:0 13px; font-size:14px; color:#1F2A22; background:#fff; box-sizing:border-box; margin-bottom:8px;" />
+        <input value="{{ authCodigo }}" onInput="{{ onAuthCodigo }}" placeholder="Código de campo" style="width:100%; height:42px; border:1px solid #E2DED1; border-radius:10px; padding:0 13px; font-family:'IBM Plex Mono',monospace; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:#1F2A22; background:#fff; box-sizing:border-box;" />
+      </div>
+    </sc-if>
 
     <sc-if value="{{ authHasMsg }}" hint-placeholder-val="{{ false }}">
       <div style="padding:10px 13px; background:#F7F5EF; border-radius:9px; margin-bottom:14px; font-size:12.5px; color:#5E6B5E;">{{ authMsg }}</div>
@@ -58,7 +66,64 @@
 </div>
 </sc-if>
 
-<sc-if value="{{ isAuthed }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ showEmpleadoApp }}" hint-placeholder-val="{{ false }}">
+<div style="min-height:100vh; width:100%; background:#F4F2EB; font-family:'Public Sans', system-ui, sans-serif; color:#1F2A22;">
+  <div style="background:#192821; padding:14px 16px;">
+    <div style="max-width:560px; margin:0 auto; display:flex; align-items:center; gap:11px;">
+      <div style="width:34px; height:34px; flex:none; border-radius:9px; background:linear-gradient(150deg,#3E8E5A,#2E6B43); display:flex; align-items:center; justify-content:center;"><i data-lucide="sprout" style="width:19px;height:19px;color:#fff;"></i></div>
+      <div style="flex:1; min-width:0;">
+        <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:14px; letter-spacing:.06em; color:#fff;">AGROGESTOR</div>
+        <div style="font-size:12px; color:#7E9484; margin-top:1px;">{{ emp.nombre }} · Empleado</div>
+      </div>
+      <button onClick="{{ authLogout }}" style="display:flex; align-items:center; gap:6px; height:36px; padding:0 12px; background:rgba(255,255,255,.08); border:0; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:#BCC8BF;"><i data-lucide="log-out" style="width:14px;height:14px;"></i> Salir</button>
+    </div>
+  </div>
+
+  <div style="max-width:560px; margin:0 auto; padding:16px; display:flex; flex-direction:column; gap:14px;">
+    <div style="background:#192821; border-radius:18px; padding:20px;">
+      <div style="display:flex; align-items:center; gap:9px; margin-bottom:16px;">
+        <span style="width:10px; height:10px; border-radius:50%; background:{{ emp.dot }};"></span>
+        <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:16px; color:#fff;">{{ emp.estado }}</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
+        <div><div style="font-size:11px; font-weight:600; color:#7E9484; margin-bottom:4px;">Estás en</div><div style="font-size:15px; font-weight:700; color:#fff;">{{ emp.potrero }}</div></div>
+        <div><div style="font-size:11px; font-weight:600; color:#7E9484; margin-bottom:4px;">Última ubicación enviada</div><div style="font-family:'IBM Plex Mono',monospace; font-size:15px; font-weight:600; color:#fff;">{{ emp.ultima }}</div></div>
+      </div>
+      <sc-if value="{{ emp.fuera }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ empIniciar }}" style="width:100%; height:60px; border:0; border-radius:14px; background:#3E8E5A; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:17px; font-weight:700; color:#fff; display:flex; align-items:center; justify-content:center; gap:9px;"><i data-lucide="play" style="width:20px;height:20px;"></i> Iniciar jornada</button>
+      </sc-if>
+      <sc-if value="{{ emp.enJornada }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ empTerminar }}" style="width:100%; height:60px; border:0; border-radius:14px; background:#C25738; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:17px; font-weight:700; color:#fff; display:flex; align-items:center; justify-content:center; gap:9px;"><i data-lucide="square" style="width:18px;height:18px;"></i> Terminar jornada</button>
+      </sc-if>
+      <sc-if value="{{ emp.hayMsg }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; gap:8px; margin-top:12px; padding:11px 13px; background:rgba(224,135,106,.12); border:1px solid rgba(224,135,106,.3); border-radius:10px;"><i data-lucide="info" style="width:15px;height:15px;color:#E0876A;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#E9B79E; line-height:1.4;">{{ emp.msg }}</span></div>
+      </sc-if>
+      <div style="font-size:12px; color:#7E9484; margin-top:12px; line-height:1.45;">{{ emp.ayuda }}</div>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; overflow:hidden;">
+      <div style="position:relative; height:300px; background:#DDE3D9;"><div id="empMapaMount" style="position:absolute; inset:0;"></div></div>
+    </div>
+
+    <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
+      <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:12px;">Registrar en el campo</div>
+      <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:14px;">
+        <sc-for list="{{ emp.tipos }}" as="t" hint-placeholder-count="6">
+          <button onClick="{{ t.onSel }}" style="height:48px; padding:0 8px; background:{{ t.bg }}; border:1px solid {{ t.br }}; border-radius:11px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:{{ t.fg }};">{{ t.nombre }}</button>
+        </sc-for>
+      </div>
+      <input value="{{ emp.caravana }}" onInput="{{ onEmpCaravana }}" placeholder="Caravana o lote (ej: 0341, Potrero 4)" style="width:100%; height:50px; border:1px solid #E2DED1; border-radius:11px; padding:0 14px; font-family:'IBM Plex Mono',monospace; font-size:15px; color:#1F2A22; box-sizing:border-box; margin-bottom:8px;" />
+      <input value="{{ emp.nota }}" onInput="{{ onEmpNota }}" placeholder="Nota (ej: ternero macho sano)" style="width:100%; height:50px; border:1px solid #E2DED1; border-radius:11px; padding:0 14px; font-size:14px; color:#1F2A22; box-sizing:border-box; margin-bottom:12px;" />
+      <button onClick="{{ empRegistrar }}" style="width:100%; height:54px; border:0; border-radius:13px; background:#2E6B43; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:16px; font-weight:700; color:#fff;">{{ emp.registrarLabel }}</button>
+      <sc-if value="{{ emp.hayAviso }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:10px; padding:10px 13px; background:#F7F5EF; border-radius:10px; font-size:12.5px; color:#5E6B5E;">{{ emp.aviso }}</div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showOwnerApp }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex; height:100vh; width:100%; overflow:hidden; background:#F4F2EB; font-family:'Public Sans', system-ui, sans-serif; color:#1F2A22;">
 
   <!-- ============ SIDEBAR ============ -->
@@ -1093,6 +1158,50 @@
         <div style="margin-bottom:20px;">
           <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Trabajadores</div>
           <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">Modo peón: el empleado entra con su PIN y registra lo que pasa en el campo con botones grandes. Lo que carga cae como pendiente para que vos lo apruebes.</div>
+        </div>
+
+        <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px; margin-bottom:18px;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px;"><i data-lucide="map-pin" style="width:17px;height:17px;color:#2E6B43;"></i><span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:16px; color:#1F2A22;">Equipo en el campo</span></div>
+              <div style="font-size:12.5px; color:#8A9389; margin-top:5px;">{{ eq.resumen }}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px; padding:10px 12px 10px 16px; background:#F7F5EF; border-radius:12px;">
+              <div>
+                <div style="font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#8A9389;">Código de invitación</div>
+                <div style="font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:21px; letter-spacing:.18em; color:#1F2A22; margin-top:2px;">{{ eq.codigo }}</div>
+              </div>
+              <button onClick="{{ eqCopiar }}" style="display:flex; align-items:center; gap:6px; height:36px; padding:0 13px; background:#2E6B43; border:0; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:#fff;"><i data-lucide="copy" style="width:14px;height:14px;"></i> {{ eq.copiarLabel }}</button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:16px;">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <sc-if value="{{ eq.vacio }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:18px 16px; border:1px dashed #D9D4C4; border-radius:12px; font-size:12.5px; color:#5E6B5E; line-height:1.55;"><div style="font-weight:700; color:#1F2A22; margin-bottom:6px;">Todavía no se sumó nadie</div>Cada empleado crea su cuenta en <b>agrogestor-pvmf.vercel.app/app.html</b>, pone su nombre y este código. Aparece acá apenas se registra.</div>
+              </sc-if>
+              <sc-for list="{{ eq.lista }}" as="m" hint-placeholder-count="3">
+                <div onClick="{{ m.onSel }}" style="display:flex; align-items:center; gap:11px; padding:11px 12px; background:{{ m.bg }}; border:1px solid {{ m.borde }}; border-radius:12px; cursor:pointer;">
+                  <div style="width:36px; height:36px; flex:none; border-radius:50%; background:{{ m.color }}; color:#fff; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center;">{{ m.inicial }}</div>
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-size:13.5px; font-weight:700; color:#1F2A22; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ m.nombre }}</div>
+                    <div style="font-size:12px; color:#7C8579; margin-top:1px;">{{ m.donde }}</div>
+                  </div>
+                  <div style="text-align:right; flex:none;">
+                    <div style="font-size:11.5px; font-weight:700; color:{{ m.color }};">{{ m.estado }}</div>
+                    <div style="font-size:11px; color:#A6AC9E; margin-top:2px;">{{ m.hace }}</div>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ eq.haySel }}" hint-placeholder-val="{{ false }}">
+                <div style="padding:13px 14px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;">
+                  <div style="font-size:12.5px; font-weight:700; color:#7A6A38;">Recorrido de hoy · {{ eq.selNombre }}</div>
+                  <div style="font-size:12px; color:#7A6A38; margin-top:4px;">{{ eq.selResumen }}</div>
+                  <button onClick="{{ eqQuitar }}" style="margin-top:10px; height:30px; padding:0 11px; background:transparent; border:1px solid #E3C9B8; border-radius:8px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:11.5px; font-weight:600; color:#C25738;">Quitar del equipo</button>
+                </div>
+              </sc-if>
+            </div>
+            <div style="position:relative; height:420px; border-radius:12px; overflow:hidden; background:#DDE3D9;"><div id="equipoMount" style="position:absolute; inset:0;"></div></div>
+          </div>
         </div>
 
         <div style="display:grid; grid-template-columns:380px 1fr; gap:18px; align-items:start;">
@@ -2321,6 +2430,10 @@ class Component extends DCLogic {
     authMsg: '',
     authBusy: false,
     authNeedsConfirm: false,
+    authNombre: '', authCodigo: '',
+    rol: null, miembro: null,
+    equipo: [], equipoCodigo: '', equipoSel: null, equipoRecorrido: [], equipoCopiado: false,
+    empJornada: false, empPos: null, empUltimoEnvio: null, empMsg: '', empTipo: 'Parición', empCaravana: '', empNota: '', empAviso: '', empBusy: false,
     chatMsgs: [
       { rol: 'ia', texto: '¡Hola! Soy tu asistente ganadero. Preguntame sobre manejo, sanidad, reproducción, forraje o el precio de la hacienda. Estoy al tanto de los datos de La Esperanza.' },
     ],
@@ -3872,7 +3985,289 @@ class Component extends DCLogic {
     const DB = await this.dbModule();
     const s = DB.refreshSession ? await DB.refreshSession() : DB.getSession();
     this.setState({ authUser: s ? s.user : null, authChecking: false });
-    if (s) this.loadCloudData();
+    if (s) this.afterLogin();
+  }
+  async afterLogin() {
+    const DB = await this.dbModule();
+    const m = DB.getMembership ? await DB.getMembership() : null;
+    if (m) {
+      this.setState({ rol: 'empleado', miembro: m });
+      const data = await DB.loadUserDataOf(m.owner_id);
+      this.setState({ potreros: (data && data.potreros) || [], aguadas: (data && data.aguadas) || [] });
+      let resume = false; try { resume = localStorage.getItem('agrogestor_jornada') === '1'; } catch (e) {}
+      if (resume) this.empIniciar();
+    } else {
+      this.setState({ rol: 'dueno' });
+      this.loadCloudData();
+      this.loadEquipo();
+    }
+  }
+
+  // ===== EQUIPO: vista del dueño =====
+  async loadEquipo() {
+    if (this.state.rol !== 'dueno') return;
+    const DB = await this.dbModule();
+    if (!DB.listEquipo) return;
+    if (!this.state.equipoCodigo) { const c = await DB.getCodigo(); if (c) this.setState({ equipoCodigo: c }); }
+    const lista = await DB.listEquipo();
+    if (lista) this.setState({ equipo: lista });
+    if (this.state.equipoSel) this.loadRecorrido(this.state.equipoSel);
+  }
+  async loadRecorrido(uid) {
+    const DB = await this.dbModule();
+    const d = new Date(); d.setHours(0, 0, 0, 0);
+    const pts = await DB.recorrido(uid, d.toISOString());
+    if (this.state.equipoSel === uid) this.setState({ equipoRecorrido: pts || [] });
+  }
+  eqSel(uid) {
+    const sel = this.state.equipoSel === uid ? null : uid;
+    this._eqFitSel = !!sel;
+    this.setState({ equipoSel: sel, equipoRecorrido: [] });
+    if (sel) this.loadRecorrido(sel);
+  }
+  async eqQuitar() {
+    const uid = this.state.equipoSel;
+    const m = (this.state.equipo || []).find(x => x.user_id === uid);
+    if (!m || !window.confirm('¿Quitar a ' + (m.nombre || m.email) + ' del equipo? Deja de ver tu campo y de compartir su ubicación.')) return;
+    const DB = await this.dbModule();
+    await DB.quitarMiembro(uid);
+    this.setState(s => ({ equipo: s.equipo.filter(x => x.user_id !== uid), equipoSel: null, equipoRecorrido: [] }));
+  }
+  eqCopiar() {
+    const c = this.state.equipoCodigo;
+    if (!c) return;
+    try { navigator.clipboard.writeText(c); } catch (e) {}
+    this.setState({ equipoCopiado: true });
+    clearTimeout(this._copyT); this._copyT = setTimeout(() => this.setState({ equipoCopiado: false }), 1800);
+  }
+  potreroEn(lat, lng, pots) {
+    for (const p of pots || []) {
+      const v = p.latlngs || []; let dentro = false;
+      for (let i = 0, j = v.length - 1; i < v.length; j = i++) {
+        const yi = v[i][0], xi = v[i][1], yj = v[j][0], xj = v[j][1];
+        if (((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi)) dentro = !dentro;
+      }
+      if (dentro) return p.nombre;
+    }
+    return null;
+  }
+  haceTxt(mins) {
+    if (mins === null) return '—';
+    if (mins < 1) return 'recién';
+    if (mins < 60) return 'hace ' + mins + ' min';
+    if (mins < 1440) return 'hace ' + Math.round(mins / 60) + ' h';
+    return 'hace ' + Math.round(mins / 1440) + ' d';
+  }
+  horaTxt(t) { return new Date(t).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); }
+  kmRecorrido(pts) {
+    let km = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], R = 6371, r = Math.PI / 180;
+      const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+      km += 2 * R * Math.asin(Math.sqrt(h));
+    }
+    return km;
+  }
+  miembroEstado(m) {
+    const t = m.ultima ? new Date(m.ultima).getTime() : 0;
+    const mins = t ? Math.max(0, Math.round((Date.now() - t) / 60000)) : null;
+    if (m.en_jornada && mins !== null && mins <= 10) return { estado: 'En el campo', color: '#2E8B57', mins };
+    if (m.en_jornada) return { estado: 'Sin señal', color: '#C99A3A', mins };
+    return { estado: 'Fuera de jornada', color: '#9AA195', mins };
+  }
+  computeEquipo() {
+    const pots = this.state.potreros || [];
+    const eq = this.state.equipo || [];
+    let enCampo = 0;
+    const lista = eq.map(m => {
+      const st = this.miembroEstado(m);
+      if (st.estado === 'En el campo') enCampo++;
+      const tiene = m.lat != null;
+      const lugar = tiene ? (this.potreroEn(m.lat, m.lng, pots) || 'Fuera de los potreros') : 'Todavía sin ubicación';
+      const nombre = m.nombre || m.email || 'Empleado';
+      const sel = this.state.equipoSel === m.user_id;
+      return { id: m.user_id, nombre, inicial: nombre.charAt(0).toUpperCase(), estado: st.estado, color: st.color, donde: tiene && !m.en_jornada ? 'Último: ' + lugar : lugar, hace: this.haceTxt(st.mins), bg: sel ? '#F1F6F1' : '#fff', borde: sel ? '#2E6B43' : '#E9E5D9', onSel: () => this.eqSel(m.user_id) };
+    });
+    const selM = eq.find(x => x.user_id === this.state.equipoSel);
+    const rec = this.state.equipoRecorrido || [];
+    const selResumen = rec.length ? (this.kmRecorrido(rec).toFixed(1).replace('.', ',') + ' km · desde las ' + this.horaTxt(rec[0].ts) + ' · ' + rec.length + ' puntos') : 'Sin movimientos registrados hoy.';
+    return {
+      codigo: this.state.equipoCodigo || '······',
+      copiarLabel: this.state.equipoCopiado ? 'Copiado' : 'Copiar',
+      lista, vacio: eq.length === 0,
+      resumen: eq.length ? (enCampo + ' de ' + eq.length + ' en el campo ahora · se actualiza cada minuto') : 'Pasale el código a cada empleado para que se sume a tu campo.',
+      haySel: !!selM, selNombre: selM ? (selM.nombre || selM.email) : '', selResumen,
+    };
+  }
+
+  // ===== EQUIPO: pantalla del empleado =====
+  empIniciar() {
+    if (!navigator.geolocation) { this.setState({ empMsg: 'Este celular no tiene GPS disponible.' }); return; }
+    if (this._watch != null) return;
+    this.setState({ empJornada: true, empMsg: '' });
+    try { localStorage.setItem('agrogestor_jornada', '1'); } catch (e) {}
+    this.dbModule().then(DB => DB.setJornada(true));
+    this._watch = navigator.geolocation.watchPosition(p => this.empOnPos(p), e => this.empOnErr(e), { enableHighAccuracy: true, maximumAge: 30000, timeout: 30000 });
+    clearInterval(this._empTimer); this._empTimer = setInterval(() => this.empEnviar(true), 90000);
+    this.empWake();
+  }
+  empDetener() {
+    if (this._watch != null) { try { navigator.geolocation.clearWatch(this._watch); } catch (e) {} this._watch = null; }
+    clearInterval(this._empTimer); this._empTimer = null;
+    if (this._wake) { try { this._wake.release(); } catch (e) {} this._wake = null; }
+  }
+  async empTerminar() {
+    this.empDetener();
+    try { localStorage.removeItem('agrogestor_jornada'); } catch (e) {}
+    this.setState({ empJornada: false, empMsg: '' });
+    const DB = await this.dbModule();
+    DB.setJornada(false);
+  }
+  async empWake() {
+    try { if (navigator.wakeLock && document.visibilityState === 'visible') this._wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  }
+  empOnPos(p) {
+    this.setState({ empPos: { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, ts: Date.now() }, empMsg: '' });
+    this.empEnviar(false);
+  }
+  empOnErr(e) {
+    const msg = e.code === 1 ? 'Activá el permiso de ubicación para este sitio en el navegador. Sin eso no se puede compartir dónde estás.' : 'No llega señal de GPS. Se sigue intentando.';
+    this.setState({ empMsg: msg });
+  }
+  async empEnviar(force) {
+    const p = this.state.empPos;
+    if (!p || !this.state.empJornada) return;
+    const now = Date.now();
+    if (now - p.ts > 180000) return;
+    if (!force && this._empLast && now - this._empLast < 60000) return;
+    this._empLast = now;
+    const DB = await this.dbModule();
+    const ok = await DB.reportarUbicacion(p.lat, p.lng, p.acc);
+    this.setState(ok ? { empUltimoEnvio: now, empMsg: '' } : { empMsg: 'No se pudo enviar la ubicación. Se reintenta sola.' });
+  }
+  async empRegistrar() {
+    const s = this.state;
+    if (s.empBusy || !s.miembro) return;
+    if (!s.empCaravana.trim() && !s.empNota.trim()) { this.setState({ empAviso: 'Poné la caravana, el lote o una nota.' }); return; }
+    this.setState({ empBusy: true, empAviso: '' });
+    const ev = {
+      id: 'e' + Date.now(), user_id: s.miembro.owner_id,
+      peon: s.miembro.nombre || s.miembro.email || 'Empleado',
+      tipo: s.empTipo, caravana: s.empCaravana.trim(), nota: s.empNota.trim(),
+      geo: s.empPos ? { lat: s.empPos.lat, lng: s.empPos.lng } : null,
+      hora: new Date().toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+      estado: 'pendiente', sync: 'ok',
+    };
+    const DB = await this.dbModule();
+    const ok = await DB.insertMinimal('eventos', ev);
+    this.setState(ok
+      ? { empBusy: false, empCaravana: '', empNota: '', empAviso: 'Registrado. Le llega al productor para aprobar.' }
+      : { empBusy: false, empAviso: 'No se pudo registrar. Revisá la señal y probá de nuevo.' });
+  }
+  computeEmp() {
+    const s = this.state, p = s.empPos, on = s.empJornada;
+    const TIPOS = ['Parición', 'Sanidad', 'Movimiento', 'Servicio', 'Muerte', 'Tarea'];
+    return {
+      nombre: s.miembro ? (s.miembro.nombre || s.miembro.email) : '',
+      enJornada: on, fuera: !on,
+      estado: on ? (s.empUltimoEnvio ? 'Compartiendo ubicación' : 'Buscando señal GPS…') : 'Fuera de jornada',
+      dot: on ? '#7BCF9A' : '#7E9484',
+      potrero: p ? (this.potreroEn(p.lat, p.lng, s.potreros) || 'Fuera de los potreros') : '—',
+      ultima: s.empUltimoEnvio ? this.horaTxt(s.empUltimoEnvio) : '—',
+      msg: s.empMsg, hayMsg: !!s.empMsg,
+      ayuda: on ? 'Dejá la app abierta mientras trabajás. Si la cerrás, se deja de enviar la ubicación.' : 'Tocá Iniciar jornada cuando empieces. Tu ubicación solo se comparte durante la jornada.',
+      tipos: TIPOS.map(t => { const a = s.empTipo === t; return { nombre: t, bg: a ? '#2E6B43' : '#fff', fg: a ? '#fff' : '#3A4A40', br: a ? '#2E6B43' : '#E2DED1', onSel: () => this.setState({ empTipo: t }) }; }),
+      caravana: s.empCaravana, nota: s.empNota,
+      registrarLabel: s.empBusy ? 'Registrando…' : 'Registrar',
+      aviso: s.empAviso, hayAviso: !!s.empAviso,
+    };
+  }
+
+  // ===== EQUIPO: mapas =====
+  miniMapa(mountId, key) {
+    const mount = document.getElementById(mountId);
+    const prev = this['_mm_' + key];
+    if (!mount || !window.L) { if (prev && !mount) { try { prev.remove(); } catch (e) {} this['_mm_' + key] = null; } return null; }
+    if (prev && mount.querySelector('.leaflet-container')) return prev;
+    if (prev) { try { prev.remove(); } catch (e) {} }
+    mount.innerHTML = '';
+    const el = document.createElement('div');
+    el.style.cssText = 'position:absolute; inset:0;';
+    mount.appendChild(el);
+    const L = window.L;
+    const m = L.map(el, { center: [-33.01, -58.51], zoom: 13, attributionControl: false });
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(m);
+    m._pot = L.layerGroup().addTo(m);
+    m._dyn = L.layerGroup().addTo(m);
+    m._potSig = null; m._dynSig = null; m._fit = false;
+    this['_mm_' + key] = m;
+    setTimeout(() => m.invalidateSize(), 200);
+    return m;
+  }
+  pintarPotreros(m, pots, ags) {
+    const L = window.L;
+    const sig = JSON.stringify([(pots || []).map(p => [p.id, p.nombre, (p.latlngs || []).length]), (ags || []).length]);
+    if (m._potSig === sig) return;
+    m._potSig = sig; m._pot.clearLayers();
+    (pots || []).forEach(p => {
+      if (!p.latlngs || !p.latlngs.length) return;
+      L.polygon(p.latlngs, { color: p.color || '#C99A3A', weight: 2, fillOpacity: 0.2 }).bindTooltip(p.nombre, { permanent: true, direction: 'center', opacity: 0.85 }).addTo(m._pot);
+    });
+    (ags || []).forEach(a => L.circleMarker([a.lat, a.lng], { radius: 6, color: '#fff', weight: 2, fillColor: '#2C8DC4', fillOpacity: 1 }).bindTooltip('Aguada').addTo(m._pot));
+  }
+  fitMapa(m, extra) {
+    const L = window.L;
+    const pts = [];
+    m._pot.eachLayer(l => { if (l.getBounds) { const b = l.getBounds(); pts.push(b.getNorthEast(), b.getSouthWest()); } });
+    (extra || []).forEach(p => pts.push(L.latLng(p[0], p[1])));
+    if (!pts.length) return false;
+    try { m.fitBounds(L.latLngBounds(pts).pad(0.15), { maxZoom: 16 }); } catch (e) {}
+    return true;
+  }
+  pinHtml(txt, color) {
+    return '<div style="width:30px;height:30px;border-radius:50%;background:' + color + ';border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45);color:#fff;font:700 13px Archivo,sans-serif;display:flex;align-items:center;justify-content:center;">' + txt + '</div>';
+  }
+  ensureEquipoMapa() {
+    if (this.state.rol !== 'dueno' || this.state.active !== 'trabajadores') return;
+    const m = this.miniMapa('equipoMount', 'eq');
+    if (!m) return;
+    const L = window.L;
+    this.pintarPotreros(m, this.state.potreros, this.state.aguadas);
+    const eq = this.state.equipo || [];
+    const rec = this.state.equipoRecorrido || [];
+    const sig = JSON.stringify([eq.map(x => [x.user_id, x.lat, x.lng, x.en_jornada, x.ultima]), this.state.equipoSel, rec.length]);
+    if (m._dynSig !== sig) {
+      m._dynSig = sig; m._dyn.clearLayers();
+      if (rec.length > 1) L.polyline(rec.map(p => [p.lat, p.lng]), { color: '#F2C14E', weight: 4, opacity: 0.95 }).addTo(m._dyn);
+      if (rec.length) L.circleMarker([rec[0].lat, rec[0].lng], { radius: 6, color: '#fff', weight: 2, fillColor: '#F2C14E', fillOpacity: 1 }).bindTooltip('Inicio ' + this.horaTxt(rec[0].ts)).addTo(m._dyn);
+      eq.forEach(x => {
+        if (x.lat == null) return;
+        const st = this.miembroEstado(x);
+        const nombre = x.nombre || x.email || 'Empleado';
+        const icon = L.divIcon({ className: '', html: this.pinHtml(nombre.charAt(0).toUpperCase(), st.color), iconSize: [30, 30], iconAnchor: [15, 15] });
+        L.marker([x.lat, x.lng], { icon }).bindTooltip(nombre + ' · ' + st.estado + ' · ' + this.haceTxt(st.mins), { direction: 'top', offset: [0, -14] }).on('click', () => this.eqSel(x.user_id)).addTo(m._dyn);
+      });
+    }
+    if (this._eqFitSel && rec.length) { this._eqFitSel = false; try { m.fitBounds(L.latLngBounds(rec.map(p => [p.lat, p.lng])).pad(0.3), { maxZoom: 17 }); } catch (e) {} }
+    else if (!m._fit) m._fit = this.fitMapa(m, eq.filter(x => x.lat != null).map(x => [x.lat, x.lng]));
+  }
+  ensureEmpMapa() {
+    if (this.state.rol !== 'empleado') return;
+    const m = this.miniMapa('empMapaMount', 'emp');
+    if (!m) return;
+    const L = window.L;
+    this.pintarPotreros(m, this.state.potreros, this.state.aguadas);
+    const p = this.state.empPos;
+    const sig = p ? p.lat.toFixed(5) + ',' + p.lng.toFixed(5) : '';
+    if (m._dynSig !== sig) {
+      m._dynSig = sig; m._dyn.clearLayers();
+      if (p) {
+        if (p.acc) L.circle([p.lat, p.lng], { radius: p.acc, color: '#7BCF9A', weight: 1, fillOpacity: 0.12 }).addTo(m._dyn);
+        L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: this.pinHtml('', '#2E8B57'), iconSize: [30, 30], iconAnchor: [15, 15] }) }).addTo(m._dyn);
+      }
+    }
+    if (!m._fit) m._fit = this.fitMapa(m, p ? [[p.lat, p.lng]] : []);
   }
   EMPTY_DATA = {
     animals: [], potreros: [], aguadas: [], campanias: [],
@@ -3912,23 +4307,35 @@ class Component extends DCLogic {
     const { authEmail, authPassword, authMode } = this.state;
     if (!authEmail.trim() || !authPassword.trim()) { this.setState({ authMsg: 'Completá email y contraseña.' }); return; }
     this.setState({ authBusy: true, authMsg: '' });
+    const codigo = (this.state.authCodigo || '').trim().toUpperCase();
+    const nombre = (this.state.authNombre || '').trim();
+    if (authMode === 'signup' && codigo) {
+      if (!nombre) { this.setState({ authBusy: false, authMsg: 'Poné tu nombre para que el productor te reconozca.' }); return; }
+      if (!(await DB.codigoValido(codigo))) { this.setState({ authBusy: false, authMsg: 'Ese código de campo no existe. Revisalo con el productor.' }); return; }
+    }
     if (authMode === 'signup') {
       const r = await DB.signUp(authEmail.trim(), authPassword.trim());
       if (!r.ok) { this.setState({ authBusy: false, authMsg: r.msg }); return; }
       if (r.needsConfirm) { this.setState({ authBusy: false, authMsg: r.msg, authNeedsConfirm: true, authMode: 'login' }); return; }
       const s = DB.getSession();
-      this.setState({ authBusy: false, authUser: s ? s.user : null, authMsg: '' });
-      if (s) this.loadCloudData();
+      if (s && codigo) {
+        const j = await DB.unirseCampo(codigo, nombre);
+        if (!j.ok) { this.setState({ authMsg: 'Tu cuenta se creó, pero no se pudo unir al campo: ' + (j.msg || 'error') }); }
+      }
+      this.setState({ authBusy: false, authUser: s ? s.user : null });
+      if (s) this.afterLogin();
     } else {
       const r = await DB.signIn(authEmail.trim(), authPassword.trim());
       if (!r.ok) { this.setState({ authBusy: false, authMsg: r.msg }); return; }
       this.setState({ authBusy: false, authUser: r.user, authMsg: '' });
-      this.loadCloudData();
+      this.afterLogin();
     }
   }
   async authLogout() {
     const DB = await this.dbModule();
+    if (this.state.rol === 'empleado' && this.state.empJornada) { this.empDetener(); try { localStorage.removeItem('agrogestor_jornada'); } catch (e) {} await DB.setJornada(false); }
     DB.signOut();
+    this.setState({ rol: null, miembro: null, equipo: [], equipoCodigo: '', equipoSel: null, equipoRecorrido: [], empJornada: false, empPos: null, empUltimoEnvio: null, empMsg: '', empAviso: '', authNombre: '', authCodigo: '' });
     this._cloudLoaded = false; this._lastCloudSnap = null; clearTimeout(this._cloudTimer);
     this.setState({ authUser: null, authEmail: '', authPassword: '', authMsg: '', active: 'dashboard', ...this.EMPTY_DATA });
   }
@@ -4339,8 +4746,12 @@ class Component extends DCLogic {
     this.generarPDF(el, 'Informe-Mapa-La-Esperanza.pdf');
   }
 
-  componentDidMount() { this.renderIcons(); this.fetchTC(); this.fetchPrecios(); this.fetchClima(); this.loadPotreros(); this.loadAguadas(); this.trabLoadEventos(); this.authInit(); this.loadCampanias(); }
-  componentDidUpdate() { this.renderIcons(); this.ensureMapa(); this.scheduleCloudSave(); }
+  componentDidMount() { this.renderIcons(); this.fetchTC(); this.fetchPrecios(); this.fetchClima(); this.loadPotreros(); this.loadAguadas(); this.trabLoadEventos(); this.authInit(); this._eqTimer = setInterval(() => { if (this.state.active === 'trabajadores') this.loadEquipo(); }, 60000); document.addEventListener('visibilitychange', () => { if (this.state.empJornada && document.visibilityState === 'visible') { this.empWake(); this.empEnviar(true); } }); this.loadCampanias(); }
+  componentDidUpdate() {
+    this.renderIcons(); this.ensureMapa(); this.scheduleCloudSave(); this.ensureEquipoMapa(); this.ensureEmpMapa();
+    if (this.state.active === 'trabajadores' && this._prevActive !== 'trabajadores') this.loadEquipo();
+    this._prevActive = this.state.active;
+  }
   renderIcons() {
     const L = window.lucide;
     if (!L || !L.createElement) { setTimeout(() => this.renderIcons(), 80); return; }
@@ -4571,6 +4982,22 @@ class Component extends DCLogic {
       authPassword: this.state.authPassword,
       onAuthEmail: (e) => this.setState({ authEmail: e.target.value }),
       onAuthPassword: (e) => this.setState({ authPassword: e.target.value }),
+      authIsSignup: this.state.authMode === 'signup',
+      authNombre: this.state.authNombre,
+      authCodigo: this.state.authCodigo,
+      onAuthNombre: (e) => this.setState({ authNombre: e.target.value }),
+      onAuthCodigo: (e) => this.setState({ authCodigo: e.target.value.toUpperCase() }),
+      showOwnerApp: !!this.state.authUser && this.state.rol === 'dueno',
+      showEmpleadoApp: !!this.state.authUser && this.state.rol === 'empleado',
+      eq: this.computeEquipo(),
+      eqCopiar: () => this.eqCopiar(),
+      eqQuitar: () => this.eqQuitar(),
+      emp: this.computeEmp(),
+      empIniciar: () => this.empIniciar(),
+      empTerminar: () => this.empTerminar(),
+      empRegistrar: () => this.empRegistrar(),
+      onEmpCaravana: (e) => this.setState({ empCaravana: e.target.value }),
+      onEmpNota: (e) => this.setState({ empNota: e.target.value }),
       authHasMsg: !!this.state.authMsg,
       authMsg: this.state.authMsg,
       authSubmitLabel: this.state.authBusy ? 'Un momento…' : (this.state.authMode === 'login' ? 'Ingresar' : 'Crear cuenta'),
