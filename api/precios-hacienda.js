@@ -13,75 +13,119 @@
 // catch-all de la SPA (ver PROXY-README.md).
 // =============================================================================
 
-// Fuente primaria. El MAG publica la síntesis diaria en esta ruta (HTML).
-const SOURCE_URL = 'https://www.mercadoagroganadero.com.ar/dll/hacienda1.dll/haciinfo000001';
+// Fuente: Ruralnet publica cada rueda del Mercado Agroganadero de Cañuelas
+// en una página por día: /canuelas-precios-hacienda-<dia>-<mes>-<año>/ .
+// Se prueba hoy y hasta 7 días atrás (fines de semana y feriados no hay rueda).
+const SOURCE_BASE = 'https://ruralnet.com.ar/canuelas-precios-hacienda-';
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function urlDelDia(d) {
+  return SOURCE_BASE + d.getUTCDate() + '-' + MESES[d.getUTCMonth()] + '-' + d.getUTCFullYear() + '/';
+}
 
-// Valores de referencia (junio 2026) — se usan si la fuente no responde o no
-// se puede parsear. Mantenelos actualizados como red de seguridad.
+// Valores de referencia: rueda de Cañuelas del 10/12/2026 (vía Ruralnet) y
+// ternero/ternera del Índice Ternero Rosgan de noviembre 2026.
+// Se usan solo si la fuente no responde. Actualizalos junto con DATOS-REALES.
+const REFERENCIA_FECHA = '2026-12-10';
 const REFERENCIA = [
-  { id: 'ternero',     label: 'Ternero',        precio: 6850, peso: 170 },
-  { id: 'ternera',     label: 'Ternera',        precio: 6500, peso: 160 },
-  { id: 'mej',         label: 'MEJ',            precio: 6300, peso: 340 },
-  { id: 'novillito',   label: 'Novillito',      precio: 6200, peso: 300 },
-  { id: 'novillo_liv', label: 'Novillo liviano', precio: 5900, peso: 410 },
-  { id: 'novillo_pes', label: 'Novillo pesado',  precio: 5600, peso: 490 },
-  { id: 'vaquillona',  label: 'Vaquillona',     precio: 6050, peso: 330 },
-  { id: 'vaca_buena',  label: 'Vaca buena',     precio: 4600, peso: 420 },
-  { id: 'vaca',        label: 'Vaca (refugo)',  precio: 4000, peso: 430 },
-  { id: 'conserva',    label: 'Conserva',       precio: 3400, peso: 400 },
-  { id: 'toro',        label: 'Toro',           precio: 3550, peso: 650 },
-  { id: 'buey',        label: 'Buey',           precio: 3300, peso: 700 },
+  { id: 'ternero',     label: 'Ternero',        precio: 5797, peso: 170 },
+  { id: 'ternera',     label: 'Ternera',        precio: 5500, peso: 160 },
+  { id: 'mej',         label: 'MEJ',            precio: 3849, peso: 340 },
+  { id: 'novillito',   label: 'Novillito',      precio: 4502, peso: 300 },
+  { id: 'novillo_liv', label: 'Novillo liviano', precio: 3422, peso: 410 },
+  { id: 'novillo_pes', label: 'Novillo pesado',  precio: 3552, peso: 490 },
+  { id: 'vaquillona',  label: 'Vaquillona',     precio: 4344, peso: 330 },
+  { id: 'vaca_buena',  label: 'Vaca buena',     precio: 3144, peso: 420 },
+  { id: 'vaca',        label: 'Vaca (refugo)',  precio: 3003, peso: 430 },
+  { id: 'conserva',    label: 'Conserva',       precio: 2608, peso: 400 },
+  { id: 'toro',        label: 'Toro',           precio: 3437, peso: 650 },
 ];
 
-// Mapa categoría -> palabra clave + peso de referencia.
+// Categoría -> cómo reconocer la fila de la tabla (orden importa: lo más
+// específico primero, para que "Novillitos" no caiga en "Novillos").
 const CATS = [
-  { id: 'ternero',     label: 'Ternero',        kw: /\bterneros?\b/i,     peso: 170 },
-  { id: 'ternera',     label: 'Ternera',        kw: /\bterneras?\b/i,     peso: 160 },
-  { id: 'mej',         label: 'MEJ',            kw: /\bm\.?e\.?j\.?\b/i, peso: 340 },
-  { id: 'novillito',   label: 'Novillito',      kw: /\bnovillitos?\b/i,   peso: 300 },
-  { id: 'novillo_liv', label: 'Novillo liviano', kw: /novillos?\s*livianos?/i, peso: 410 },
-  { id: 'novillo_pes', label: 'Novillo pesado',  kw: /novillos?\s*pesados?/i,  peso: 490 },
-  { id: 'vaquillona',  label: 'Vaquillona',     kw: /\bvaquillonas?\b/i,  peso: 330 },
-  { id: 'vaca_buena',  label: 'Vaca buena',     kw: /vacas?\s*buenas?/i,   peso: 420 },
-  { id: 'conserva',    label: 'Conserva',       kw: /\bconservas?\b/i,    peso: 400 },
-  { id: 'vaca',        label: 'Vaca (refugo)',  kw: /\bvacas?\b/i,        peso: 430 },
-  { id: 'toro',        label: 'Toro',           kw: /\btoros?\b/i,        peso: 650 },
-  { id: 'buey',        label: 'Buey',           kw: /\bbueyes?\b/i,       peso: 700 },
+  { id: 'ternero',     label: 'Ternero',        kw: /\bterneros?\b/i,               peso: 170 },
+  { id: 'ternera',     label: 'Ternera',        kw: /\bterneras?\b/i,               peso: 160 },
+  { id: 'mej',         label: 'MEJ',            kw: /\bm\.?\s?e\.?\s?j\.?\b/i,      peso: 340 },
+  { id: 'novillito',   label: 'Novillito',      kw: /\bnovillitos?\b/i,             peso: 300 },
+  { id: 'vaquillona',  label: 'Vaquillona',     kw: /\bvaquillonas?\b/i,            peso: 330 },
+  { id: 'conserva',    label: 'Conserva',       kw: /\bconservas?\b/i,              peso: 400 },
+  { id: 'vaca_buena',  label: 'Vaca buena',     kw: /\bvacas?\b.*\bbuenas?\b/i,     peso: 420 },
+  { id: 'vaca',        label: 'Vaca (refugo)',  kw: /\bvacas?\b/i,                  peso: 430 },
+  { id: 'toro',        label: 'Toro',           kw: /\btoros?\b/i,                  peso: 650 },
+  { id: 'novillo',     label: 'Novillo',        kw: /\bnovillos?\b/i,               peso: 450 },
 ];
 
 // "1.234,56" (es-AR) -> 1234.56
 function parseNum(s) {
   if (!s) return 0;
-  return parseFloat(String(s).replace(/\./g, '').replace(',', '.')) || 0;
+  return parseFloat(String(s).replace(/\$/g, '').replace(/\./g, '').replace(',', '.')) || 0;
+}
+function limpiar(t) {
+  return String(t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').replace(/\s+/g, ' ').trim();
 }
 
-// Heurística: pasa el HTML a texto plano y, para cada categoría, busca la
-// palabra clave y toma el primer valor numérico "de precio" (> 500) cercano.
-// >>> Es un punto de arranque. Ajustá los selectores/regex al HTML real de tu
-//     fuente (inspeccioná la página y mapeá las filas de la tabla por categoría).
-function parsearHacienda(html) {
-  const texto = html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/\s+/g, ' ');
-
-  const out = [];
-  for (const c of CATS) {
-    const m = c.kw.exec(texto);
-    if (!m) continue;
-    // ventana de 120 caracteres tras la palabra clave
-    const ventana = texto.slice(m.index, m.index + 120);
-    // primer número con formato de precio (admite miles y decimales)
-    const precios = (ventana.match(/\d{1,3}(?:\.\d{3})*(?:,\d+)?/g) || [])
-      .map(parseNum)
-      .filter((n) => n > 500); // descartá pesos/cabezas chicos
-    if (precios.length) {
-      out.push({ id: c.id, label: c.label, precio: Math.round(precios[0]), peso: c.peso });
+// Saca las filas de la tabla de precios: <table> HTML o grilla "a | b | c".
+function filasDeTabla(html) {
+  const filas = [];
+  const tablas = html.match(/<table[\s\S]*?<\/table>/gi) || [];
+  for (const t of tablas) {
+    for (const tr of t.match(/<tr[\s\S]*?<\/tr>/gi) || []) {
+      filas.push((tr.match(/<t[hd][\s\S]*?<\/t[hd]>/gi) || []).map(limpiar));
     }
   }
+  if (!filas.length) {
+    for (const linea of html.replace(/<br\s*\/?>|<\/p>|<\/li>/gi, '\n').split('\n').map(limpiar)) {
+      if (linea.includes('|')) filas.push(linea.split('|').map((c) => c.trim()).filter(Boolean));
+    }
+  }
+  return filas;
+}
+
+// Lee la tabla Categoría | Mínimo | Máximo | Promedio y toma el PROMEDIO
+// (la versión vieja tomaba el primer número, que es el mínimo).
+function parsearHacienda(html) {
+  const filas = filasDeTabla(html);
+  let col = -1;
+  for (const f of filas) {
+    const i = f.findIndex((c) => /promedio/i.test(c));
+    if (i > 0) { col = i; break; }
+  }
+  const acum = {};
+  for (const f of filas) {
+    if (f.length < 2) continue;
+    const nombre = f[0];
+    if (/categor/i.test(nombre)) continue;
+    const celda = col > 0 && f[col] != null ? f[col] : f[f.length - 1];
+    const precio = parseNum(celda);
+    if (!(precio > 500 && precio < 100000)) continue;
+    const cat = CATS.find((c) => c.kw.test(nombre));
+    if (!cat) continue;
+    let id = cat.id;
+    if (id === 'novillo') {
+      const kg = (nombre.match(/(\d{3})\s*(?:kg|a|-)/i) || [])[1];
+      id = kg && Number(kg) >= 461 ? 'novillo_pes' : 'novillo_liv';
+    }
+    const buena = /especial|buen/i.test(nombre) && !/regular|inferior/i.test(nombre);
+    (acum[id] = acum[id] || []).push({ precio, buena });
+  }
+  const out = [];
+  for (const c of REFERENCIA) {
+    const xs = acum[c.id];
+    if (!xs || !xs.length) continue;
+    const usar = xs.some((x) => x.buena) && c.id !== 'vaca' && c.id !== 'conserva' ? xs.filter((x) => x.buena) : xs;
+    const prom = usar.reduce((s, x) => s + x.precio, 0) / usar.length;
+    out.push({ id: c.id, label: c.label, precio: Math.round(prom), peso: c.peso });
+  }
   return out;
+}
+
+async function traer(url) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (AGROGESTOR price proxy)' } });
+    return r.ok ? await r.text() : '';
+  } finally { clearTimeout(t); }
 }
 
 module.exports = async function handler(req, res) {
@@ -93,32 +137,33 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') { res.status(204).end(); return; }
 
   try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 8000);
-    const r = await fetch(SOURCE_URL, {
-      signal: ctrl.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (AGROGESTOR price proxy)' },
-    });
-    clearTimeout(t);
-    const html = await r.text();
-    const categorias = parsearHacienda(html);
-
-    if (categorias.length >= 3) {
-      res.status(200).json({
-        source: 'live',
-        origen: 'Mercado Agroganadero de Cañuelas',
-        actualizado: new Date().toISOString(),
-        categorias,
-      });
-      return;
+    const hoy = new Date(Date.now() - 3 * 3600 * 1000); // hora de Buenos Aires
+    // Se piden los 8 días a la vez (Vercel corta a los 10 s) y gana el más reciente legible.
+    const dias = Array.from({ length: 8 }, (_, i) => new Date(hoy.getTime() - i * 86400000));
+    const htmls = await Promise.all(dias.map((d) => traer(urlDelDia(d)).catch(() => '')));
+    for (let i = 0; i < dias.length; i++) {
+      if (!htmls[i]) continue;
+      const categorias = parsearHacienda(htmls[i]);
+      if (categorias.length >= 3) {
+        res.status(200).json({
+          source: 'live',
+          origen: 'Mercado Agroganadero de Cañuelas (vía Ruralnet)',
+          fecha: dias[i].toISOString().slice(0, 10),
+          url: urlDelDia(dias[i]),
+          actualizado: new Date().toISOString(),
+          categorias,
+        });
+        return;
+      }
     }
-    throw new Error('No se pudieron parsear suficientes categorías (' + categorias.length + ').');
+    throw new Error('No se encontró una rueda de Cañuelas legible en los últimos 7 días.');
   } catch (err) {
     // Fallback honesto: devolvemos referencia con source:"ref" para que la app
     // muestre el estado correcto en vez de datos inventados.
     res.status(200).json({
       source: 'ref',
-      origen: 'valores de referencia',
+      origen: 'valores de referencia (Cañuelas ' + REFERENCIA_FECHA + ')',
+      fecha: REFERENCIA_FECHA,
       actualizado: new Date().toISOString(),
       error: String((err && err.message) || err),
       categorias: REFERENCIA,
