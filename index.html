@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -43,6 +43,23 @@
     .ag-hide-sm { display:none !important; }
     .ag-topbar { padding:0 12px !important; gap:10px !important; }
     .ag-main { padding:16px 14px !important; }
+    .ag-kpi { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:10px !important; }
+    .ag-search { width:100% !important; }
+    .ag-thead { display:none !important; }
+    .ag-row { display:grid !important; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:8px 12px; padding:14px 16px !important; }
+    .ag-row > span { width:auto !important; text-align:left !important; }
+    .ag-c-id { grid-column:1; grid-row:1; font-size:16px !important; }
+    .ag-c-est { grid-column:2; grid-row:1; text-align:right !important; }
+    .ag-c-cat { grid-column:1; grid-row:2; }
+    .ag-c-peso { grid-column:2; grid-row:2; text-align:right !important; }
+    .ag-c-pot { grid-column:1; grid-row:3; }
+    .ag-c-edad { grid-column:2; grid-row:3; text-align:right !important; }
+    .ag-only-sm { display:inline !important; }
+  }
+  .ag-only-sm { display:none; }
+  @media (max-width: 420px) {
+    .ag-auth-wrap { padding:16px !important; align-items:flex-start !important; }
+    .ag-auth-card { padding:24px 20px !important; }
   }
 </style>
 </helmet>
@@ -68,7 +85,7 @@
       <div style="flex:1; overflow:hidden;">
         <div style="display:flex; width:max-content; animation:ag-marquee 26s linear infinite; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#9DB2A4;">
           <span style="display:flex; gap:30px; padding:8px 30px;">
-            <span>TERNERO <b style="color:#E8EEE9;">$4.488/kg</b> <b style="color:#4ADE80;">▲2,0%</b></span>
+            <span>TERNERO <b style="color:#E8EEE9;">{{ tern.precio }}/kg</b> <b style="color:{{ tern.color }};">{{ tern.flecha }}{{ tern.pctAbs }}</b></span>
             <span>DÓLAR BLUE <b style="color:#E8EEE9;">$1.200</b></span>
             <span>MERCADO LINIERS <b style="color:#4ADE80;">ACTIVO</b></span>
             <span>CLIMA GUALEGUAYCHÚ <b style="color:#E8EEE9;">18°C</b></span>
@@ -76,7 +93,7 @@
             <span>EV/HA REGIÓN <b style="color:#E8EEE9;">0,82</b></span>
           </span>
           <span style="display:flex; gap:30px; padding:8px 30px;">
-            <span>TERNERO <b style="color:#E8EEE9;">$4.488/kg</b> <b style="color:#4ADE80;">▲2,0%</b></span>
+            <span>TERNERO <b style="color:#E8EEE9;">{{ tern.precio }}/kg</b> <b style="color:{{ tern.color }};">{{ tern.flecha }}{{ tern.pctAbs }}</b></span>
             <span>DÓLAR BLUE <b style="color:#E8EEE9;">$1.200</b></span>
             <span>MERCADO LINIERS <b style="color:#4ADE80;">ACTIVO</b></span>
             <span>CLIMA GUALEGUAYCHÚ <b style="color:#E8EEE9;">18°C</b></span>
@@ -139,7 +156,7 @@
           <div style="background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:13px;">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
               <span style="font-size:11px; font-weight:700; color:#C7D2C9;">Precio ternero — 6 meses</span>
-              <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:#4ADE80;">$4.488 ▲</span>
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:{{ tern.color }};">{{ tern.precio }} {{ tern.flecha }}</span>
             </div>
             <svg viewBox="0 0 360 90" preserveAspectRatio="none" style="width:100%; height:78px; display:block;">
               <defs><linearGradient id="hf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ADE80" stop-opacity=".28"></stop><stop offset="100%" stop-color="#4ADE80" stop-opacity="0"></stop></linearGradient></defs>
@@ -275,10 +292,10 @@
           <div>
             <div style="display:flex; align-items:flex-end; justify-content:space-between;">
               <div>
-                <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:30px; color:#F3F7F3;">$4.488<span style="font-size:15px; color:#8FA396;">/kg</span></div>
-                <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#8FA396; margin-top:3px;">U$S 3,74/kg · TC blue $1.200</div>
+                <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:30px; color:#F3F7F3;">{{ tern.precio }}<span style="font-size:15px; color:#8FA396;">/kg</span></div>
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:#8FA396; margin-top:3px;">U$S {{ tern.usd }}/kg · TC blue {{ tern.tc }}</div>
               </div>
-              <span style="display:inline-flex; align-items:center; gap:4px; padding:4px 11px; background:rgba(74,222,128,.12); color:#6EE7A0; border-radius:20px; font-size:13px; font-weight:700; font-family:'IBM Plex Mono',monospace;">▲ +2,3%</span>
+              <span style="display:inline-flex; align-items:center; gap:4px; padding:4px 11px; background:rgba(74,222,128,.12); color:#6EE7A0; border-radius:20px; font-size:13px; font-weight:700; font-family:'IBM Plex Mono',monospace;">{{ tern.flecha }} {{ tern.pct }}</span>
             </div>
             <svg viewBox="0 0 360 90" preserveAspectRatio="none" style="width:100%; height:170px; margin-top:14px; display:block;">
               <defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ADE80" stop-opacity=".26"></stop><stop offset="100%" stop-color="#4ADE80" stop-opacity="0"></stop></linearGradient></defs>
@@ -420,7 +437,7 @@
             <div style="align-self:flex-end; max-width:78%; padding:12px 15px; background:#4ADE80; color:#0C1410; border-radius:14px 14px 4px 14px; font-size:13.5px; font-weight:500;">¿Cuándo me conviene vender los terneros?</div>
             <div style="display:flex; gap:10px; align-items:flex-start; max-width:88%;">
               <div style="width:30px; height:30px; flex:none; border-radius:9px; background:rgba(74,222,128,.12); display:flex; align-items:center; justify-content:center;"><i data-lucide="sprout" style="width:16px;height:16px;color:#4ADE80;"></i></div>
-              <div style="padding:12px 15px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); color:#D7DED8; border-radius:14px 14px 14px 4px; font-size:13.5px; line-height:1.5;">Hoy el ternero está a <b style="color:#6EE7A0;">$4.488/kg</b>, un 17,7% sobre el promedio histórico. Es un buen momento para vender. Si esperás, el clima seco previsto podría bajar el peso de venta.</div>
+              <div style="padding:12px 15px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); color:#D7DED8; border-radius:14px 14px 14px 4px; font-size:13.5px; line-height:1.5;">Hoy el ternero está a <b style="color:#6EE7A0;">{{ tern.precio }}/kg</b> ({{ tern.pct }} contra el mes anterior, {{ tern.mes }}). Te muestro la serie y, con tu costo, si conviene vender ahora o esperar.</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
               <span style="padding:7px 13px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); border-radius:18px; font-size:12.5px; color:#9DB2A4;">Vacunas obligatorias</span>
@@ -533,8 +550,8 @@
 </sc-if>
 
 <sc-if value="{{ showAuthGate }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex; align-items:center; justify-content:center; height:100vh; width:100%; background:#192821; font-family:'Public Sans', system-ui, sans-serif;">
-  <div style="width:380px; background:#fff; border-radius:18px; padding:32px;">
+<div class="ag-auth-wrap" style="display:flex; align-items:center; justify-content:center; min-height:100vh; min-height:100dvh; width:100%; padding:24px 16px; box-sizing:border-box; background:#192821; font-family:'Public Sans', system-ui, sans-serif;">
+  <div class="ag-auth-card" style="width:100%; max-width:380px; box-sizing:border-box; background:#fff; border-radius:18px; padding:32px;">
     <div style="display:flex; align-items:center; gap:10px; margin-bottom:22px;">
       <div style="width:34px; height:34px; border-radius:9px; background:linear-gradient(150deg,#3E8E5A,#2E6B43); display:flex; align-items:center; justify-content:center;"><i data-lucide="sprout" style="width:19px;height:19px;color:#fff;"></i></div>
       <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:16px; letter-spacing:.05em; color:#1F2A22;">AGROGESTOR</div>
@@ -555,8 +572,11 @@
       </div>
     </sc-if>
 
-    <sc-if value="{{ authHasMsg }}" hint-placeholder-val="{{ false }}">
-      <div style="padding:10px 13px; background:#F7F5EF; border-radius:9px; margin-bottom:14px; font-size:12.5px; color:#5E6B5E;">{{ authMsg }}</div>
+    <sc-if value="{{ authMsgError }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="display:flex; align-items:flex-start; gap:9px; padding:11px 13px; background:#FBEDEA; border:1px solid #EBC5BC; border-radius:9px; margin-bottom:14px; font-size:13px; line-height:1.45; color:#8A3B2A;"><i data-lucide="circle-alert" style="width:16px; height:16px; flex:none; margin-top:1px; color:#8A3B2A;"></i><span>{{ authMsg }}</span></div>
+    </sc-if>
+    <sc-if value="{{ authMsgInfo }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="display:flex; align-items:flex-start; gap:9px; padding:11px 13px; background:#EAF1EA; border:1px solid #C9DCCB; border-radius:9px; margin-bottom:14px; font-size:13px; line-height:1.45; color:#24573A;"><i data-lucide="mail-check" style="width:16px; height:16px; flex:none; margin-top:1px; color:#24573A;"></i><span>{{ authMsg }}</span></div>
     </sc-if>
 
     <button onClick="{{ authSubmit }}" style="width:100%; height:46px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-size:14px; font-weight:700; color:#fff;">{{ authSubmitLabel }}</button>
@@ -682,7 +702,7 @@
     <div style="padding:12px 14px; border-top:1px solid rgba(255,255,255,.07); display:flex; align-items:center; gap:11px;">
       <div style="width:36px; height:36px; flex:none; border-radius:50%; background:#C99A3A; color:#192821; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">LE</div>
       <div style="flex:1; line-height:1.15; min-width:0;">
-        <div style="font-size:13px; font-weight:600; color:#EDF0EC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">La Esperanza</div>
+        <div style="font-size:13px; font-weight:600; color:#EDF0EC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ ini.campoNombre }}</div>
         <div style="font-size:11px; color:#7E9484; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ authUserLabel }}</div>
       </div>
       <i data-lucide="settings" onClick="{{ goDb }}" style="width:16px; height:16px; color:#7E9484; cursor:pointer;"></i>
@@ -697,7 +717,7 @@
       <button class="ag-menu-btn" onClick="{{ abrirMenu }}" aria-label="Abrir menú" style="width:44px; height:44px; flex:none; align-items:center; justify-content:center; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer;"><i data-lucide="menu" style="width:20px; height:20px; color:#1F2A22;"></i></button>
       <div style="flex:1; min-width:0;">
         <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; color:#1F2A22; line-height:1.1;">{{ pageTitle }}</div>
-        <div style="font-size:12px; color:#8A9389; margin-top:1px;">Martes 1 de julio, 2026</div>
+        <div style="font-size:12px; color:#8A9389; margin-top:1px;">{{ hoyTxt }}</div>
       </div>
       <div class="ag-hide-sm" style="display:flex; align-items:center; gap:8px; height:38px; padding:0 13px; background:#fff; border:1px solid #E2DED1; border-radius:10px; width:240px;">
         <i data-lucide="search" style="width:15px; height:15px; color:#A6AC9E;"></i>
@@ -717,6 +737,16 @@
       <sc-if value="{{ syncAviso }}" hint-placeholder-val="{{ false }}">
         <div role="status" style="margin:-8px 0 16px; padding:10px 14px; border-radius:10px; background:#FFF4DC; border:1px solid #E8C77A; color:#6B4E12; font-size:13px; font-weight:600;">{{ syncAvisoTexto }}</div>
       </sc-if>
+      <sc-if value="{{ localImportable }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="margin:-8px 0 16px; padding:12px 14px; border-radius:10px; background:#EAF3EC; border:1px solid #B9D6C1; color:#1F4A2E; font-size:13px; line-height:1.45;">
+          <div style="font-weight:700; margin-bottom:4px;">Tenés datos de prueba en este navegador</div>
+          <div style="margin-bottom:10px;">Los cargaste en modo local ({{ localImportResumen }}). Tu cuenta todavía está vacía: ¿los pasamos a tu cuenta para no cargarlos de nuevo?</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button onClick="{{ importarLocal }}" style="height:40px; padding:0 16px; background:#2E6B43; border:0; border-radius:9px; cursor:pointer; font-size:13px; font-weight:700; color:#fff;">Pasar mis datos de prueba a mi cuenta</button>
+            <button onClick="{{ descartarImportLocal }}" style="height:40px; padding:0 14px; background:transparent; border:1px solid #B9D6C1; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#1F4A2E;">No, gracias</button>
+          </div>
+        </div>
+      </sc-if>
 
       <!-- ===== DASHBOARD VIEW ===== -->
       <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
@@ -726,10 +756,10 @@
         <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
           <div>
             <div style="display:flex; align-items:center; gap:9px;">
-              <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Establecimiento La Esperanza</span>
-              <span style="display:inline-flex; align-items:center; gap:5px; padding:3px 9px; background:#EAF1EA; color:#2E6B43; border-radius:20px; font-size:11.5px; font-weight:600;"><i data-lucide="map-pin" style="width:12px; height:12px;"></i> Ruta 14 km 11 · Gualeguaychú, Entre Ríos</span>
+              <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">{{ ini.campoNombre }}</span>
+              <sc-if value="{{ ini.campoChipVer }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex; align-items:center; gap:5px; padding:3px 9px; background:#EAF1EA; color:#2E6B43; border-radius:20px; font-size:11.5px; font-weight:600;"><i data-lucide="map-pin" style="width:12px; height:12px;"></i> {{ ini.campoChip }}</span></sc-if>
             </div>
-            <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">Cría intensiva + IATF · inicio de recría 2026 · Aberdeen Angus · 980 ha de campo natural</div>
+            <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">{{ ini.campoSub }}</div>
           </div>
           <div style="display:flex; gap:9px;">
             <button onClick="{{ goCalendario }}" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#3A4A40;" style-hover="border-color:#2E6B43; color:#2E6B43;"><i data-lucide="calendar-plus" style="width:16px;height:16px;"></i> Nuevo evento</button>
@@ -788,11 +818,11 @@
 
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
             <div style="display:flex; align-items:center; justify-content:space-between;">
-              <span style="font-size:12.5px; font-weight:600; color:#8A9389;">Vacas en servicio</span>
+              <span style="font-size:12.5px; font-weight:600; color:#8A9389;">{{ ini.vacasLabel }}</span>
               <span style="width:30px; height:30px; border-radius:8px; background:#EAF1EA; display:flex; align-items:center; justify-content:center;"><i data-lucide="beef" style="width:16px; height:16px; color:#2E6B43;"></i></span>
             </div>
-            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">477</div>
-            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:#8A9389;"><i data-lucide="beef" style="width:13px;height:13px;"></i> 954 cabezas <span style="color:#A6AC9E;">· rodeo completo</span></div>
+            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.vacas }}</div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:#8A9389;"><i data-lucide="beef" style="width:13px;height:13px;"></i> {{ ini.cabezasTxt }} <span style="color:#A6AC9E;">{{ ini.cabezasSub }}</span></div>
           </div>
 
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
@@ -800,8 +830,8 @@
               <span style="font-size:12.5px; font-weight:600; color:#8A9389;">Tasa de preñez</span>
               <span style="width:30px; height:30px; border-radius:8px; background:#FBEFD8; display:flex; align-items:center; justify-content:center;"><i data-lucide="heart-pulse" style="width:16px; height:16px; color:#B9852A;"></i></span>
             </div>
-            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">85<span style="font-size:19px; color:#A6AC9E;">%</span></div>
-            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:#2E8B57;"><i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i> +3 pts <span style="color:#A6AC9E;">· vs. región 82%</span></div>
+            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.prenez }}<span style="font-size:19px; color:#A6AC9E;">{{ ini.prenezUnit }}</span></div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.prenezColor }};"><i data-lucide="{{ ini.prenezIcon }}" style="width:13px;height:13px;"></i> {{ ini.prenezSub }} <span style="color:#A6AC9E;">{{ ini.prenezSub2 }}</span></div>
           </div>
 
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
@@ -809,8 +839,8 @@
               <span style="font-size:12.5px; font-weight:600; color:#8A9389;">Resultado neto</span>
               <span style="width:30px; height:30px; border-radius:8px; background:#EAF1EA; display:flex; align-items:center; justify-content:center;"><i data-lucide="trending-up" style="width:16px; height:16px; color:#2E6B43;"></i></span>
             </div>
-            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">$119,1<span style="font-size:19px; color:#A6AC9E;">M</span></div>
-            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:#2E8B57;"><i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i> +$12,9M <span style="color:#A6AC9E;">· con precio real $4.488</span></div>
+            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.neto }}</div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.netoColor }};"><i data-lucide="{{ ini.netoIcon }}" style="width:13px;height:13px;"></i> {{ ini.netoSub }} <span style="color:#A6AC9E;">{{ ini.netoSub2 }}</span></div>
           </div>
 
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
@@ -818,8 +848,8 @@
               <span style="font-size:12.5px; font-weight:600; color:#8A9389;">Alertas activas</span>
               <span style="width:30px; height:30px; border-radius:8px; background:#F6E2D9; display:flex; align-items:center; justify-content:center;"><i data-lucide="triangle-alert" style="width:16px; height:16px; color:#C25738;"></i></span>
             </div>
-            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">2</div>
-            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:#C25738;"><i data-lucide="clock" style="width:13px;height:13px;"></i> 1 vence pronto <span style="color:#A6AC9E;">· requieren atención</span></div>
+            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.alertasN }}</div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.alertasColor }};"><i data-lucide="clock" style="width:13px;height:13px;"></i> {{ ini.alertasSub }} <span style="color:#A6AC9E;">{{ ini.alertasSub2 }}</span></div>
           </div>
 
         </div>
@@ -839,16 +869,11 @@
                     <span style="font-size:11px; color:#A6AC9E;">· últimos 12 meses</span>
                   </div>
                   <div style="display:flex; align-items:baseline; gap:10px; margin-top:9px;">
-                    <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:27px; color:#1F2A22; letter-spacing:-.01em;">$4.488</span>
+                    <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:27px; color:#1F2A22; letter-spacing:-.01em;">{{ tern.precio }}</span>
                     <span style="font-size:13px; color:#8A9389;">/kg</span>
-                    <span style="display:inline-flex; align-items:center; gap:3px; padding:2px 8px; background:#EAF1EA; color:#2E8B57; border-radius:20px; font-size:12px; font-weight:700; font-family:'IBM Plex Mono',monospace;"><i data-lucide="arrow-up-right" style="width:12px;height:12px;"></i> +2,0%</span>
+                    <span style="display:inline-flex; align-items:center; gap:3px; padding:2px 8px; background:{{ tern.bgApp }}; color:{{ tern.colorApp }}; border-radius:20px; font-size:12px; font-weight:700; font-family:'IBM Plex Mono',monospace;"><i data-lucide="{{ tern.icono }}" style="width:12px;height:12px;"></i> {{ tern.pct }}</span>
                   </div>
-                  <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#A6AC9E; margin-top:4px;">Mercado Agroganadero Cañuelas · jun 2026</div>
-                </div>
-                <div style="display:flex; gap:4px; background:#F4F2EB; border-radius:9px; padding:3px;">
-                  <span style="padding:4px 11px; font-size:12px; font-weight:600; color:#8A9389; border-radius:6px;">3m</span>
-                  <span style="padding:4px 11px; font-size:12px; font-weight:600; color:#8A9389; border-radius:6px;">6m</span>
-                  <span style="padding:4px 11px; font-size:12px; font-weight:700; color:#1F2A22; background:#fff; border-radius:6px; box-shadow:0 1px 2px rgba(0,0,0,.06);">12m</span>
+                  <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#A6AC9E; margin-top:4px;">{{ tern.fuente }}</div>
                 </div>
               </div>
 
@@ -867,41 +892,35 @@
                 <circle cx="{{ lastX }}" cy="{{ lastY }}" r="5" fill="#fff" stroke="#2E6B43" stroke-width="2.5"></circle>
               </svg>
               <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#B0B5A8; margin-top:2px;">
-                <span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dic</span><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span>
+                <sc-for list="{{ tern.meses }}" as="tm" hint-placeholder-count="12"><span>{{ tm.mes }}</span></sc-for>
               </div>
 
+              <sc-if value="{{ ini.usabasVer }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex; align-items:center; gap:9px; margin-top:14px; padding:11px 14px; background:#EAF1EA; border-radius:11px;">
                 <i data-lucide="circle-check" style="width:17px; height:17px; color:#2E8B57; flex:none;"></i>
-                <span style="font-size:13px; color:#2E6B43; font-weight:600;">Usabas $4.000/kg — el precio real es $4.488/kg.</span>
-                <span style="font-size:12px; color:#5E8068; margin-left:auto;">+$488/kg · ≈ +$26,7M por campaña</span>
+                <span style="font-size:13px; color:#2E6B43; font-weight:600;">{{ ini.usabasTxt }}</span>
+                <span style="font-size:12px; color:#5E8068; margin-left:auto;">{{ ini.usabasSub }}</span>
               </div>
+              </sc-if>
             </div>
 
             <!-- composition -->
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
                 <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15.5px; color:#1F2A22;">Composición del rodeo</span>
-                <span style="font-size:12px; color:#A6AC9E;">954 cabezas</span>
+                <span style="font-size:12px; color:#A6AC9E;">{{ ini.cabezasTxt }}</span>
               </div>
+              <sc-if value="{{ ini.compVacio }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:13px; color:#6B7568; line-height:1.5;">Cargá tu rodeo para ver acá cuántas vacas, terneros, vaquillonas y toros tenés.</div>
+                <button onClick="{{ goRodeoAdd }}" style="margin-top:12px; display:inline-flex; align-items:center; gap:7px; height:44px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff;"><i data-lucide="plus" style="width:16px;height:16px;"></i> Cargá tu rodeo</button>
+              </sc-if>
               <div style="display:flex; flex-direction:column; gap:14px;">
-
+                <sc-for list="{{ ini.comp }}" as="c" hint-placeholder-count="4">
                 <div>
-                  <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;"><span style="font-weight:600; color:#3A4A40;">Vacas</span><span style="font-family:'IBM Plex Mono',monospace; color:#8A9389;">477 · 50%</span></div>
-                  <div style="height:9px; background:#F0EEE4; border-radius:6px; overflow:hidden;"><div style="height:100%; width:50%; background:#2E6B43; border-radius:6px;"></div></div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;"><span style="font-weight:600; color:#3A4A40;">{{ c.nombre }} <span style="font-weight:500; color:#A6AC9E;">{{ c.extra }}</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#8A9389;">{{ c.n }}</span></div>
+                  <div style="height:9px; background:#F0EEE4; border-radius:6px; overflow:hidden;"><div style="height:100%; width:{{ c.w }}; background:{{ c.color }}; border-radius:6px;"></div></div>
                 </div>
-                <div>
-                  <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;"><span style="font-weight:600; color:#3A4A40;">Terneros</span><span style="font-family:'IBM Plex Mono',monospace; color:#8A9389;">372 · 39%</span></div>
-                  <div style="height:9px; background:#F0EEE4; border-radius:6px; overflow:hidden;"><div style="height:100%; width:39%; background:#4F9E6C; border-radius:6px;"></div></div>
-                </div>
-                <div>
-                  <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;"><span style="font-weight:600; color:#3A4A40;">Vaquillonas <span style="font-weight:500; color:#A6AC9E;">· recría</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#8A9389;">95 · 10%</span></div>
-                  <div style="height:9px; background:#F0EEE4; border-radius:6px; overflow:hidden;"><div style="height:100%; width:10%; background:#C99A3A; border-radius:6px;"></div></div>
-                </div>
-                <div>
-                  <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;"><span style="font-weight:600; color:#3A4A40;">Toros</span><span style="font-family:'IBM Plex Mono',monospace; color:#8A9389;">10 · 1%</span></div>
-                  <div style="height:9px; background:#F0EEE4; border-radius:6px; overflow:hidden;"><div style="height:100%; width:2%; background:#8A6A2A; border-radius:6px;"></div></div>
-                </div>
-
+                </sc-for>
               </div>
             </div>
 
@@ -914,23 +933,21 @@
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
                 <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15.5px; color:#1F2A22;">Alertas prioritarias</span>
-                <span style="display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; background:#F6E2D9; color:#C25738; border-radius:10px; font-size:11px; font-weight:700;">2</span>
+                <span style="display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; background:#F6E2D9; color:#C25738; border-radius:10px; font-size:11px; font-weight:700;">{{ ini.alertasN }}</span>
               </div>
+              <sc-if value="{{ ini.alertasVacio }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:13px; color:#6B7568; margin-bottom:10px;">Sin alertas todavía. Cuando cargues tu rodeo y tus datos, acá van a aparecer los avisos de tu campo.</div>
+              </sc-if>
               <div style="display:flex; flex-direction:column; gap:10px;">
-                <div style="display:flex; gap:11px; padding:12px; background:#FCF3EE; border:1px solid #F1D9CC; border-radius:11px;">
-                  <i data-lucide="syringe" style="width:17px; height:17px; color:#C25738; flex:none; margin-top:1px;"></i>
+                <sc-for list="{{ ini.alertas }}" as="a" hint-placeholder-count="2">
+                <div style="display:flex; gap:11px; padding:12px; background:{{ a.bg }}; border:1px solid {{ a.border }}; border-radius:11px;">
+                  <i data-lucide="{{ a.icon }}" style="width:17px; height:17px; color:{{ a.color }}; flex:none; margin-top:1px;"></i>
                   <div style="flex:1;">
-                    <div style="font-size:13px; font-weight:600; color:#1F2A22;">Control venéreo de toros sin fecha registrada</div>
-                    <div style="font-size:11.5px; color:#9C8478; margin-top:2px;">Sanidad · 30 días antes del servicio · 10 toros</div>
+                    <div style="font-size:13px; font-weight:600; color:#1F2A22;">{{ a.titulo }}</div>
+                    <div style="font-size:11.5px; color:#7C8579; margin-top:2px;">{{ a.sub }}</div>
                   </div>
                 </div>
-                <div style="display:flex; gap:11px; padding:12px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:11px;">
-                  <i data-lucide="clipboard-list" style="width:17px; height:17px; color:#B9852A; flex:none; margin-top:1px;"></i>
-                  <div style="flex:1;">
-                    <div style="font-size:13px; font-weight:600; color:#1F2A22;">Recría sin peso de entrada cargado</div>
-                    <div style="font-size:11.5px; color:#9C8E6A; margin-top:2px;">Recría · 95 vaquillonas a registrar</div>
-                  </div>
-                </div>
+                </sc-for>
               </div>
             </div>
 
@@ -940,19 +957,16 @@
                 <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15.5px; color:#1F2A22;">Próximos eventos</span>
                 <i data-lucide="calendar" style="width:16px; height:16px; color:#A6AC9E;"></i>
               </div>
+              <sc-if value="{{ ini.eventosVacio }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:13px; color:#6B7568;">Sin eventos todavía.</div>
+              </sc-if>
               <div style="display:flex; flex-direction:column;">
+                <sc-for list="{{ ini.eventos }}" as="ev" hint-placeholder-count="3">
                 <div style="display:flex; align-items:center; gap:13px; padding:11px 0; border-bottom:1px solid #F0EEE4;">
-                  <div style="width:42px; flex:none; text-align:center;"><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; color:#2E6B43; line-height:1;">24</div><div style="font-size:10px; color:#A6AC9E; text-transform:uppercase; letter-spacing:.05em;">Jun</div></div>
-                  <div style="flex:1;"><div style="font-size:13px; font-weight:600; color:#1F2A22;">Diagnóstico venéreo de toros</div><div style="font-size:11.5px; color:#8A9389; margin-top:1px;">Sanidad · 10 toros · antes del servicio</div></div>
+                  <div style="width:42px; flex:none; text-align:center;"><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; color:#2E6B43; line-height:1;">{{ ev.dia }}</div><div style="font-size:10px; color:#A6AC9E; text-transform:uppercase; letter-spacing:.05em;">{{ ev.mes }}</div></div>
+                  <div style="flex:1;"><div style="font-size:13px; font-weight:600; color:#1F2A22;">{{ ev.titulo }}</div><div style="font-size:11.5px; color:#8A9389; margin-top:1px;">{{ ev.sub }}</div></div>
                 </div>
-                <div style="display:flex; align-items:center; gap:13px; padding:11px 0; border-bottom:1px solid #F0EEE4;">
-                  <div style="width:42px; flex:none; text-align:center;"><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; color:#2E6B43; line-height:1;">02</div><div style="font-size:10px; color:#A6AC9E; text-transform:uppercase; letter-spacing:.05em;">Jul</div></div>
-                  <div style="flex:1;"><div style="font-size:13px; font-weight:600; color:#1F2A22;">Pesada del lote de recría</div><div style="font-size:11.5px; color:#8A9389; margin-top:1px;">Recría · 95 vaquillonas</div></div>
-                </div>
-                <div style="display:flex; align-items:center; gap:13px; padding:11px 0;">
-                  <div style="width:42px; flex:none; text-align:center;"><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; color:#2E6B43; line-height:1;">11</div><div style="font-size:10px; color:#A6AC9E; text-transform:uppercase; letter-spacing:.05em;">Jul</div></div>
-                  <div style="flex:1;"><div style="font-size:13px; font-weight:600; color:#1F2A22;">Aftosa — 2º ciclo</div><div style="font-size:11.5px; color:#8A9389; margin-top:1px;">Sanidad · obligatoria SENASA · todo el rodeo</div></div>
-                </div>
+                </sc-for>
               </div>
             </div>
 
@@ -963,20 +977,24 @@
         <div style="background:#192821; border-radius:16px; padding:20px 24px; margin-top:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
           <div>
             <div style="font-size:12px; color:#7E9484; font-weight:600;">Ingreso bruto</div>
-            <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#fff; margin-top:6px;">$300,2M</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#fff; margin-top:6px;">{{ ini.ingreso }}</div>
           </div>
           <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;">
             <div style="font-size:12px; color:#7E9484; font-weight:600;">Egreso total</div>
-            <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#fff; margin-top:6px;">$181,1M</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#fff; margin-top:6px;">{{ ini.egreso }}</div>
           </div>
           <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;">
             <div style="font-size:12px; color:#7E9484; font-weight:600;">Resultado neto</div>
-            <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#7BCF9A; margin-top:6px;">$119,1M</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#7BCF9A; margin-top:6px;">{{ ini.netoEco }}</div>
           </div>
           <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;">
             <div style="font-size:12px; color:#7E9484; font-weight:600;">Neto / ha</div>
-            <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#C99A3A; margin-top:6px;">$121,5k</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#C99A3A; margin-top:6px;">{{ ini.netoHa }}</div>
           </div>
+        </div>
+        <sc-if value="{{ ini.ecoVacio }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12.5px; color:#6B7568; margin-top:8px;">El resultado sale de la calculadora: cargá hectáreas, vacas, preñez y costos para verlo.</div>
+        </sc-if>
         </div>
 
       </div>
@@ -992,14 +1010,14 @@
             <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Rodeo</div>
             <div style="font-size:13.5px; color:#5E6B5E; margin-top:7px;">Registro de animales por caravana, categoría y estado.</div>
           </div>
-          <div style="display:flex; gap:9px;">
+          <div style="display:flex; flex-wrap:wrap; gap:9px;">
             <button onClick="{{ goDb }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 14px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#3A4A40;" style-hover="border-color:#2E6B43; color:#2E6B43;"><i data-lucide="upload" style="width:16px;height:16px;"></i> Importar Excel</button>
             <button onClick="{{ openAdd }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; box-shadow:0 3px 10px rgba(46,107,67,.25);" style-hover="background:#256038;"><i data-lucide="plus" style="width:16px;height:16px;"></i> Agregar animal</button>
           </div>
         </div>
 
         <!-- KPI strip -->
-        <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:18px;">
+        <div class="ag-kpi" style="display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:18px;">
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#5E6B5E; font-weight:600;">Total rodeo</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:26px; margin-top:6px;">{{ rodeoTotal }}</div></div>
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#5E6B5E; font-weight:600;">Vacas</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:26px; margin-top:6px;">{{ rodeoVacas }}</div></div>
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#5E6B5E; font-weight:600;">Terneros</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:26px; margin-top:6px;">{{ rodeoTerneros }}</div></div>
@@ -1016,7 +1034,7 @@
               </button>
             </sc-for>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; height:44px; padding:0 13px; background:#fff; border:1px solid #E2DED1; border-radius:10px; width:240px; max-width:100%;">
+          <div class="ag-search" style="display:flex; align-items:center; gap:8px; height:44px; padding:0 13px; background:#fff; border:1px solid #E2DED1; border-radius:10px; width:240px; max-width:100%;">
             <i data-lucide="search" style="width:15px; height:15px; color:#A6AC9E;"></i>
             <input type="search" aria-label="Buscar caravana" value="{{ rodeoSearch }}" onInput="{{ onSearch }}" placeholder="Buscar caravana…" style="border:0; outline:0; background:transparent; font-family:'Public Sans',sans-serif; font-size:16px; color:#1F2A22; width:100%;" />
           </div>
@@ -1024,7 +1042,7 @@
 
         <!-- table -->
         <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; overflow:hidden;">
-          <div style="display:flex; align-items:center; padding:13px 20px; background:#FBFAF6; border-bottom:1px solid #EEEBE0; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; letter-spacing:.05em; color:#5E6B5E; text-transform:uppercase;">
+          <div class="ag-thead" style="display:flex; align-items:center; padding:13px 20px; background:#FBFAF6; border-bottom:1px solid #EEEBE0; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; letter-spacing:.05em; color:#5E6B5E; text-transform:uppercase;">
             <span style="flex:1;">Caravana</span>
             <span style="width:130px;">Categoría</span>
             <span style="width:90px; text-align:right;">Peso</span>
@@ -1034,13 +1052,13 @@
           </div>
           <sc-if value="{{ hasAnimals }}" hint-placeholder-val="{{ true }}">
           <sc-for list="{{ filteredAnimals }}" as="a" hint-placeholder-count="10">
-            <div style="display:flex; align-items:center; padding:13px 20px; border-bottom:1px solid #F2F0E7;" style-hover="background:#FBFAF6;">
-              <span style="flex:1; font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:600; color:#1F2A22;">{{ a.id }}</span>
-              <span style="width:130px;"><span style="padding:3px 10px; background:{{ a.catBg }}; color:{{ a.catFg }}; border-radius:14px; font-size:12px; font-weight:600;">{{ a.cat }}</span></span>
-              <span style="width:90px; text-align:right; font-family:'IBM Plex Mono',monospace; font-size:13.5px; color:#3A4A40;">{{ a.pesoStr }}</span>
-              <span style="width:80px; text-align:center; font-size:13px; color:#5E6B5E;">{{ a.potrero }}</span>
-              <span style="width:70px; text-align:center; font-size:13px; color:#5E6B5E;">{{ a.edad }}</span>
-              <span style="width:130px; text-align:right;"><span style="padding:3px 10px; background:{{ a.estBg }}; color:{{ a.estFg }}; border-radius:14px; font-size:12px; font-weight:600;">{{ a.estado }}</span></span>
+            <div class="ag-row" style="display:flex; align-items:center; padding:13px 20px; border-bottom:1px solid #F2F0E7;" style-hover="background:#FBFAF6;">
+              <span class="ag-c-id" style="flex:1; font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:600; color:#1F2A22;">{{ a.id }}</span>
+              <span class="ag-c-cat" style="width:130px;"><span style="padding:3px 10px; background:{{ a.catBg }}; color:{{ a.catFg }}; border-radius:14px; font-size:12px; font-weight:600;">{{ a.cat }}</span></span>
+              <span class="ag-c-peso" style="width:90px; text-align:right; font-family:'IBM Plex Mono',monospace; font-size:13.5px; color:#3A4A40;">{{ a.pesoStr }}</span>
+              <span class="ag-c-pot" style="width:80px; text-align:center; font-size:13px; color:#5E6B5E;"><span class="ag-only-sm">Potrero </span>{{ a.potrero }}</span>
+              <span class="ag-c-edad" style="width:70px; text-align:center; font-size:13px; color:#5E6B5E;"><span class="ag-only-sm">Edad </span>{{ a.edad }}</span>
+              <span class="ag-c-est" style="width:130px; text-align:right;"><span style="padding:3px 10px; background:{{ a.estBg }}; color:{{ a.estFg }}; border-radius:14px; font-size:12px; font-weight:600;">{{ a.estado }}</span></span>
             </div>
           </sc-for>
           </sc-if>
@@ -1708,7 +1726,7 @@
       <div style="max-width:640px; margin:0 auto;">
         <div style="margin-bottom:20px;">
           <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Mi cuenta</div>
-          <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">Tus datos (potreros, aguadas, eventos) se guardan en la nube y son privados de tu cuenta — los ves iguales en cualquier dispositivo donde inicies sesión.</div>
+          <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">{{ miCuentaTexto }}</div>
         </div>
 
         <div style="display:flex; align-items:center; gap:11px; padding:15px 18px; background:#fff; border:1px solid #E9E5D9; border-radius:14px; margin-bottom:16px;">
@@ -1717,9 +1735,20 @@
           <i data-lucide="user-check" style="width:18px; height:18px; color:#B6BBAD;"></i>
         </div>
 
+        <!-- ===== AYUDA: PRIMEROS PASOS EN EL CAMPO (Francisco, aprobado por Salva 14/12) ===== -->
+        <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:22px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:8px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:6px;"><i data-lucide="life-buoy" style="width:17px;height:17px;color:#2E6B43;"></i>Ayuda: primeros pasos en el campo</div>
+          <div style="font-size:12.5px; color:#5E6B5E; margin-bottom:14px;">Tocá una pregunta para ver la respuesta.</div>
+          <details style="border-top:1px solid #EFEBE0; padding:11px 0;"><summary style="cursor:pointer; font-size:13.5px; font-weight:600; color:#1F2A22;">¿Cómo entro por primera vez?</summary><div style="font-size:13px; color:#3A4A40; line-height:1.55; margin-top:8px;">En la página de inicio tocá <b>Ingresar al sistema</b> → <b>Creá una</b>. Poné tu email y una contraseña y tocá <b>Crear cuenta</b>. Te llega un mail de AGROGESTOR: confirmalo antes de entrar (si no lo ves, mirá en Spam). Después entrás siempre con email, contraseña e <b>Ingresar</b>.</div></details>
+          <details style="border-top:1px solid #EFEBE0; padding:11px 0;"><summary style="cursor:pointer; font-size:13.5px; font-weight:600; color:#1F2A22;">Soy empleado, ¿cómo me sumo al campo?</summary><div style="font-size:13px; color:#3A4A40; line-height:1.55; margin-top:8px;">Entrá por la página de inicio → <b>Ingresar al sistema</b> → <b>Creá una</b>. Completá <b>Tu nombre</b> y el <b>Código de campo</b> que te pasa el dueño (él lo ve en Equipo, en "Código de invitación"). Si sos el dueño, dejá esos dos campos vacíos.</div></details>
+          <details style="border-top:1px solid #EFEBE0; padding:11px 0;"><summary style="cursor:pointer; font-size:13.5px; font-weight:600; color:#1F2A22;">¿Qué pasa si abro la app en el campo sin señal?</summary><div style="font-size:13px; color:#3A4A40; line-height:1.55; margin-top:8px;">Si la app te avisa <b>"Sin señal: estás viendo la copia de este celular"</b>, podés seguir cargando: lo que cargues se sube solo cuando vuelva la señal. Si dice <b>"Sin señal y sin copia en este celular"</b>, <b>no cargues nada todavía</b>: la app reintenta sola cada 15 segundos. Consejo: abrí la app una vez con señal antes de salir al campo, así queda la copia guardada en el celular.</div></details>
+          <details style="border-top:1px solid #EFEBE0; padding:11px 0;"><summary style="cursor:pointer; font-size:13.5px; font-weight:600; color:#1F2A22;">No me deja entrar, ¿qué hago?</summary><div style="font-size:13px; color:#3A4A40; line-height:1.55; margin-top:8px;">Si dice <b>"Email o contraseña incorrectos"</b>, revisalos y probá de nuevo. Si dice <b>"Falta confirmar tu email"</b>, buscá el mail de AGROGESTOR (mirá en Spam) y tocá el enlace. Si dice <b>"No se pudo conectar"</b>, probá cuando tengas señal.</div></details>
+          <details style="border-top:1px solid #EFEBE0; padding:11px 0;"><summary style="cursor:pointer; font-size:13.5px; font-weight:600; color:#1F2A22;">¿Qué es el modo local (sin cuenta)?</summary><div style="font-size:13px; color:#3A4A40; line-height:1.55; margin-top:8px;">Sirve para probar la app sin registrarte. Todo queda guardado <b>solo en ese navegador</b>: no lo ves en otro celular y no lo ve tu equipo. Si después creás tu cuenta en este mismo navegador, la app te ofrece <b>Pasar mis datos de prueba a mi cuenta</b>.</div></details>
+          <details style="border-top:1px solid #EFEBE0; padding:11px 0 0;"><summary style="cursor:pointer; font-size:13.5px; font-weight:600; color:#1F2A22;">¿Cómo salgo?</summary><div style="font-size:13px; color:#3A4A40; line-height:1.55; margin-top:8px;">Con <b>Salir</b> arriba, o acá abajo en <b>Cerrar sesión</b>.</div></details>
+        </div>
         <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:22px;">
           <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:14px;">Cerrar sesión</div>
-          <div style="font-size:12.5px; color:#8A9389; margin-bottom:16px;">Vas a volver a la pantalla de inicio de sesión. Tus datos quedan guardados en la nube.</div>
+          <div style="font-size:12.5px; color:#8A9389; margin-bottom:16px;">{{ logoutTexto }}</div>
           <button onClick="{{ authLogout }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 18px; background:transparent; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#C25738;"><i data-lucide="log-out" style="width:16px;height:16px;"></i> Cerrar sesión</button>
         </div>
       </div>
@@ -2547,7 +2576,7 @@
 
         </div>
 
-        <div style="display:flex; gap:9px; margin-top:16px; padding:14px 18px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;"><i data-lucide="info" style="width:16px;height:16px;color:#B9852A;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#7A6A38; line-height:1.5;">Valores de la campaña 2026 según el informe técnico, con precio de referencia $4.488/kg (Cañuelas, jun 2026). El personal es el egreso más pesado (≈ 49%): revisar su eficiencia es la mayor palanca de rentabilidad.</span></div>
+        <div style="display:flex; gap:9px; margin-top:16px; padding:14px 18px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;"><i data-lucide="info" style="width:16px;height:16px;color:#B9852A;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#7A6A38; line-height:1.5;">{{ eco.nota }}</span></div>
 
       </div>
       </sc-if>
@@ -2741,7 +2770,7 @@
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Vencimiento crítico</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; margin-top:6px; color:#C25738;">{{ san.criticos }}</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">sin fecha registrada</div></div>
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Eventos pendientes</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; margin-top:6px;">{{ san.pendientes }}</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">en lo que resta del año</div></div>
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Próximo aviso</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:15px; margin-top:8px; line-height:1.2;">{{ san.proximoTitulo }}</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">{{ san.proximoAviso }}</div></div>
-          <div style="background:#192821; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Riesgo evitable</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:22px; margin-top:6px; color:#E0876A;">$58,2M</div><div style="font-size:11.5px; color:#5E7466; margin-top:4px;">Trícomonosis sin control</div></div>
+          <div style="background:#192821; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Riesgo evitable</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:22px; margin-top:6px; color:#E0876A;">{{ san.riesgo }}</div><div style="font-size:11.5px; color:#5E7466; margin-top:4px;">{{ san.riesgoSub }}</div></div>
         </div>
 
         <!-- calendar list -->
@@ -2788,6 +2817,9 @@
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Total</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:26px; color:#1F2A22; margin-top:6px;">{{ alertas.total }}</div></div>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
+          <sc-if value="{{ alertas.sinPropias }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:18px 20px; margin-bottom:12px; font-size:13.5px; color:#6B7568;">Sin alertas todavía. Cuando cargues tu rodeo y tus datos, acá van a aparecer los avisos de tu campo. Abajo queda la alerta de mercado, con el precio real del ternero.</div>
+          </sc-if>
           <sc-for list="{{ alertas.lista }}" as="a" hint-placeholder-count="5">
             <div style="display:flex; gap:14px; padding:16px 18px; background:{{ a.bg }}; border:1px solid {{ a.border }}; border-radius:13px;">
               <div style="width:40px; height:40px; flex:none; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center;"><i data-lucide="{{ a.icon }}" style="width:19px;height:19px;color:{{ a.color }};"></i></div>
@@ -2809,6 +2841,9 @@
           <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Calendario</div>
           <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">El año productivo de un vistazo: sanidad, reproducción y manejo. {{ cal.total }} eventos planificados.</div>
         </div>
+        <sc-if value="{{ cal.vacio }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:24px; font-size:13.5px; color:#6B7568;">Sin eventos todavía. Cuando cargues servicios, tactos o sanidad de tu rodeo, van a aparecer acá.</div>
+        </sc-if>
         <div style="display:flex; flex-direction:column; gap:14px;">
           <sc-for list="{{ cal.meses }}" as="m" hint-placeholder-count="4">
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:18px 20px;">
@@ -2837,17 +2872,20 @@
         </div>
         <div style="display:flex; align-items:center; gap:10px; height:52px; background:#fff; border:1px solid #E2DED1; border-radius:13px; padding:0 16px; margin-bottom:16px;">
           <i data-lucide="search" style="width:18px;height:18px;color:#A6AC9E;"></i>
-          <input value="{{ hist.busqueda }}" onInput="{{ onHistBusqueda }}" placeholder="Buscá por caravana… (ej: 0341)" style="flex:1; border:0; outline:0; background:transparent; font-family:'IBM Plex Mono',monospace; font-size:15px; color:#1F2A22;" />
+          <input value="{{ hist.busqueda }}" onInput="{{ onHistBusqueda }}" placeholder="Buscá por caravana…" style="flex:1; border:0; outline:0; background:transparent; font-family:'IBM Plex Mono',monospace; font-size:15px; color:#1F2A22;" />
         </div>
         <sc-if value="{{ hist.buscando }}" hint-placeholder-val="{{ false }}">
           <sc-if value="{{ hist.encontrado }}" hint-placeholder-val="{{ false }}">
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:22px;">
               <div style="display:flex; align-items:center; gap:14px; padding-bottom:16px; border-bottom:1px solid #F0EEE4; margin-bottom:16px;">
                 <div style="width:52px; height:52px; flex:none; border-radius:13px; background:#EAF1EA; display:flex; align-items:center; justify-content:center;"><i data-lucide="beef" style="width:26px;height:26px;color:#2E6B43;"></i></div>
-                <div style="flex:1;"><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:20px; color:#1F2A22;">#{{ hist.animal.caravana }}</div><div style="font-size:12.5px; color:#7C8579; margin-top:2px;">{{ hist.animal.cat }} · {{ hist.animal.edad }} · {{ hist.animal.peso }} · {{ hist.animal.partos }} partos</div></div>
+                <div style="flex:1;"><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:20px; color:#1F2A22;">#{{ hist.animal.caravana }}</div><div style="font-size:12.5px; color:#7C8579; margin-top:2px;">{{ hist.animal.cat }} · {{ hist.animal.edad }} · {{ hist.animal.peso }}{{ hist.animal.partosTxt }}</div></div>
                 <span style="padding:6px 14px; border-radius:20px; background:#F1F6F1; color:#2E6B43; font-size:13px; font-weight:700;">{{ hist.animal.estado }}</span>
               </div>
               <div style="font-size:12px; font-weight:700; color:#8A9389; text-transform:uppercase; letter-spacing:.04em; margin-bottom:14px;">Línea de tiempo</div>
+              <sc-if value="{{ hist.sinTimeline }}" hint-placeholder-val="{{ false }}">
+                <div style="font-size:13px; color:#6B7568;">Todavía no hay eventos registrados para este animal.</div>
+              </sc-if>
               <div style="display:flex; flex-direction:column;">
                 <sc-for list="{{ hist.timeline }}" as="t" hint-placeholder-count="4">
                   <div style="display:flex; gap:14px; padding-bottom:16px;">
@@ -3748,6 +3786,30 @@ class Component extends DCLogic {
   }
   computeEconomia() {
     const f = this.fmtM.bind(this);
+    if (this.esCuenta()) {
+      const C = this.state.calc || {}, n = (x) => parseFloat(x) || 0;
+      const ha = n(C.ha), vacas = n(C.vacas), toros = n(C.toros);
+      const terneros = Math.round(vacas * n(C.prenez) / 100 * n(C.destete) / 100 * (1 - n(C.mortandad) / 100));
+      const kg = terneros * n(C.pesoDestete);
+      const ing = [{ cat: 'Terneros', detalle: terneros + ' cab × ' + n(C.pesoDestete) + ' kg × $' + n(C.precio).toLocaleString('es-AR'), monto: kg * n(C.precio), color: '#2E6B43' }].filter(x => x.monto > 0);
+      const totalAnim = vacas + toros + terneros;
+      const egr = [
+        { cat: 'Personal y mano de obra', detalle: 'según tu calculadora', monto: n(C.personal), color: '#C25738' },
+        { cat: 'Sanidad', detalle: totalAnim + ' cab × $' + n(C.sanidadCab).toLocaleString('es-AR'), monto: totalAnim * n(C.sanidadCab), color: '#D07A5A' },
+        { cat: 'Suplementación', detalle: (vacas + toros) + ' cab × $' + n(C.suplCab).toLocaleString('es-AR'), monto: (vacas + toros) * n(C.suplCab), color: '#DB9179' },
+        { cat: 'Toros (amortización)', detalle: toros + ' toros', monto: toros * n(C.amortToro), color: '#E5A897' },
+        { cat: 'Otros costos', detalle: ha + ' ha × $' + n(C.otrosHa).toLocaleString('es-AR'), monto: ha * n(C.otrosHa), color: '#EFC0B4' },
+      ].filter(x => x.monto > 0);
+      const tI = ing.reduce((a, b) => a + b.monto, 0), tE = egr.reduce((a, b) => a + b.monto, 0), neto = tI - tE;
+      const mk = (arr, total) => arr.map(x => ({ ...x, monto: f(x.monto), w: (total ? (x.monto / total) * 100 : 0).toFixed(1) + '%', pct: (total ? (x.monto / total) * 100 : 0).toFixed(0) + '%' }));
+      const hay = tI > 0 || tE > 0;
+      return {
+        ingresos: mk(ing, tI), egresos: mk(egr, tE),
+        totalIng: hay ? f(tI) : '—', totalEgr: hay ? f(tE) : '—', neto: hay ? f(neto) : '—',
+        netoHa: hay && ha ? f(Math.round(neto / ha)) : '—', margen: hay && tI ? ((neto / tI) * 100).toFixed(0) + '%' : '—',
+        nota: hay ? 'Calculado con los datos de tu calculadora y el precio que cargaste ahí.' : 'Todavía no hay datos: cargá hectáreas, vacas, preñez, precio y costos en la calculadora y acá ves ingresos, egresos y resultado.',
+      };
+    }
     // Ingresos por categoría (campaña 2026 · La Esperanza, precio $4.488/kg base)
     const ingresos = [
       { cat:'Terneros',    detalle:'186 cab × 180 kg × $4.488',      monto:150220000, color:'#2E6B43' },
@@ -3775,6 +3837,7 @@ class Component extends DCLogic {
       neto: f(neto),
       netoHa: f(Math.round(neto / 980)),
       margen: margen.toFixed(0) + '%',
+      nota: 'Valores de la campaña 2026 según el informe técnico, con precio de referencia $4.488/kg (Cañuelas, jun 2026). El personal es el egreso más pesado (≈ 49%): revisar su eficiencia es la mayor palanca de rentabilidad.',
     };
   }
   updServicio(k, e) { const v = e.target.value; this.setState(s => ({ servicio: { ...s.servicio, [k]: v } })); }
@@ -3791,21 +3854,21 @@ class Component extends DCLogic {
   delCampania(id) {
     this.setState(s => ({ campanias: s.campanias.filter(c => c.id !== id) }), () => this.saveCampanias());
   }
-  saveCampanias() { try { localStorage.setItem('agrogestor_campanias', JSON.stringify(this.state.campanias)); } catch (e) {} }
+  saveCampanias() { if (this.esCuenta()) return; try { localStorage.setItem('agrogestor_campanias', JSON.stringify(this.state.campanias)); } catch (e) {} }
   loadCampanias() {
     try { const r = localStorage.getItem('agrogestor_campanias'); if (r) { const a = JSON.parse(r); if (Array.isArray(a)) this.setState({ campanias: a }); } } catch (e) {}
   }
   computeDiagnostico() {
     // Diagnóstico técnico en 5 áreas, cada una con puntaje 0-100 según los datos reales del campo.
-    const areas = [
+    const areas = this.esCuenta() ? this.diagnosticoCuenta() : [
       { area: 'Reproducción', icon: 'heart-pulse', puntaje: 85, detalle: 'Preñez 85% y destete 92% — por encima de la zona (82%). El uso de IATF y el servicio estacionado están dando resultado.', mejora: 'Apuntar a 88-90% de preñez ajustando la condición corporal al entore.' },
       { area: 'Nutrición y forraje', icon: 'wheat', puntaje: 72, detalle: 'Carga 0,57 EV/ha sobre capacidad 0,88 — hay margen. Pastizal natural sin pasturas implantadas.', mejora: 'Sumar verdeos de invierno y mejorar la rotación de potreros para subir la receptividad.' },
       { area: 'Sanidad', icon: 'syringe', puntaje: 68, detalle: 'Plan de aftosa y brucelosis al día, pero el control venéreo de toros no tiene fecha registrada — riesgo alto.', mejora: 'Hacer el raspaje prepucial de los toros 30 días antes del servicio.' },
       { area: 'Recría', icon: 'sprout', puntaje: 78, detalle: 'GDP de 0,49 kg/día en las vaquillonas de reposición. Proyección de entore razonable a 320-340 kg.', mejora: 'Reforzar la nutrición en invierno para no atrasar la edad de entore.' },
       { area: 'Gestión económica', icon: 'bar-chart-3', puntaje: 82, detalle: 'Margen de $122k/ha, muy por encima de la zona ($95k). Buen registro de costos e ingresos.', mejora: 'Aprovechar el precio alto del ternero para planificar ventas y recomponer capital.' },
     ];
-    const prom = Math.round(areas.reduce((a, b) => a + b.puntaje, 0) / areas.length);
-    const nivel = prom >= 80 ? 'Muy bueno' : prom >= 65 ? 'Bueno' : prom >= 50 ? 'Regular' : 'A mejorar';
+    const prom = areas.length ? Math.round(areas.reduce((a, b) => a + b.puntaje, 0) / areas.length) : 0;
+    const nivel = !areas.length ? 'Sin datos todavía' : prom >= 80 ? 'Muy bueno' : prom >= 65 ? 'Bueno' : prom >= 50 ? 'Regular' : 'A mejorar';
     const nivelColor = prom >= 80 ? '#2E8B57' : prom >= 65 ? '#7FB894' : prom >= 50 ? '#B9852A' : '#C25738';
     const col = (p) => p >= 80 ? '#2E8B57' : p >= 65 ? '#7FB894' : p >= 50 ? '#B9852A' : '#C25738';
     // arco del gauge (semicírculo)
@@ -3820,6 +3883,19 @@ class Component extends DCLogic {
         color: col(a.puntaje), w: a.puntaje + '%',
       })),
     };
+  }
+  diagnosticoCuenta() {
+    const C = this.state.calc || {}, n = (x) => parseFloat(x) || 0;
+    const cl = (x) => Math.max(0, Math.min(100, Math.round(x)));
+    const out = [];
+    const r = this.resumenRodeo();
+    const pren = r.tactadas ? (r.prenadas / r.tactadas) * 100 : n(C.prenez);
+    if (pren > 0) out.push({ area: 'Reproducción', icon: 'heart-pulse', puntaje: cl(pren), detalle: 'Preñez ' + Math.round(pren) + '%' + (n(C.destete) ? ', destete ' + Math.round(n(C.destete)) + '%' : '') + ' (zona: 82%).', mejora: pren >= 82 ? 'Sostener el servicio estacionado y el tacto anual.' : 'Revisar condición corporal al servicio, toros y sanidad reproductiva con tu veterinario.' });
+    const ha = n(C.ha), ev = n(C.vacas) * 1 + n(C.toros) * 1.2;
+    if (ha > 0 && ev > 0) { const carga = ev / ha; out.push({ area: 'Nutrición y forraje', icon: 'wheat', puntaje: carga <= 0.88 ? 80 : cl(80 - (carga - 0.88) * 100), detalle: 'Carga ' + carga.toFixed(2).replace('.', ',') + ' EV/ha (referencia de la zona: 0,80-0,88).', mejora: carga <= 0.88 ? 'Hay margen: planificá la rotación de potreros.' : 'Carga alta: revisá la oferta de pasto o la cantidad de animales.' }); }
+    const cc = this.computeCalc();
+    if (ha > 0 && n(C.vacas) > 0 && n(C.precio) > 0) { const mh = parseFloat(String(cc.margenHa).replace(/[^0-9,-]/g, '').replace(',', '.')) || 0; out.push({ area: 'Gestión económica', icon: 'bar-chart-3', puntaje: cc.margenPos ? 75 : 40, detalle: 'Margen ' + cc.margenHa + '/ha según tu calculadora.', mejora: cc.margenPos ? 'Seguir registrando costos reales para afinar el número.' : 'El margen da negativo: revisá costos y precio de venta en la calculadora.' }); }
+    return out;
   }
   computeReportes() {
     // Campañas editables (persisten en localStorage / nube).
@@ -4297,7 +4373,8 @@ class Component extends DCLogic {
   }
   computeSanidad() {
     // Calendario sanitario de "La Esperanza" — basado en el informe técnico (SENASA + INTA).
-    const E = [
+    const cuenta = this.esCuenta();
+    const E = cuenta ? this.sanidadCuenta() : [
       { mes:'SEP', dia:'—', titulo:'Control venéreo de toros', cat:'Toros en servicio · 10 cab', aviso:'30 días antes del servicio', impacto:'Pérdida de preñez silenciosa', norma:'SENASA Res. 422/2003 · Trícomonosis y Vibriosis', estado:'critico', detalle:'El campo no tiene fecha de último control registrada. Raspaje prepucial: $35.000/toro × 10 = $350.000. Con Trícomonosis activa la pérdida puede superar los $58,2M en una campaña.' },
       { mes:'JUL', dia:'15', titulo:'Pesada del lote de recría', cat:'Vaquillonas · 95 cab', aviso:'Cada 60–90 días', impacto:'Sin ganancia diaria no se decide el entore', norma:'Manejo de recría · INTA C. del Uruguay', estado:'proximo', detalle:'Registrar el peso para calcular la ganancia diaria y saber cuándo el lote llega a los 320–340 kg de entore.' },
       { mes:'SEP', dia:'—', titulo:'Aftosa — 2º ciclo', cat:'Todo el rodeo · 954 cab', aviso:'15 días antes', impacto:'Clausura del campo', norma:'SENASA · obligatoria · 2 ciclos/año', estado:'programado', detalle:'Vacunación obligatoria de todo el rodeo. El primer ciclo ya se aplicó en otoño.' },
@@ -4322,7 +4399,19 @@ class Component extends DCLogic {
       totalEventos: E.length,
       proximoTitulo: lista[0] ? lista[0].titulo : '',
       proximoAviso: lista[0] ? lista[0].aviso : '',
+      riesgo: cuenta ? '—' : '$58,2M',
+      riesgoSub: cuenta ? 'se calcula con tus datos' : 'Trícomonosis sin control',
     };
+  }
+  sanidadCuenta() {
+    // Agenda real de la zona (la carga Sofía con fuente) aplicada a las cabezas que cargó el productor.
+    const S = (this.DATOS && this.DATOS.sanidad && this.DATOS.sanidad.items) || [];
+    const tot = (this.state.animals || []).length;
+    return S.slice(0, 6).map(x => ({
+      mes: '', dia: '', titulo: String(x.titulo || ''), cat: tot ? 'Tu rodeo · ' + tot + ' cab' : 'Cargá tu rodeo para ver a cuántos animales aplica',
+      aviso: x.cuando ? String(x.cuando) : 'según la campaña', impacto: 'Consultá con tu veterinario', norma: String(x.fuente || 'SENASA'),
+      estado: 'programado', detalle: String(x.detalle || ''),
+    }));
   }
   computeIatf() {
     const I = this.state.iatf;
@@ -4818,9 +4907,16 @@ class Component extends DCLogic {
     if (!pregunta || this.state.chatCargando) return;
     const historial = this.state.chatMsgs.concat([{ rol: 'user', texto: pregunta }]);
     this.setState({ chatMsgs: historial, chatInput: '', chatCargando: true }, () => this.chatScroll());
-    const contexto = 'Sos el asistente ganadero de AGROGESTOR para el establecimiento "La Esperanza" (Gualeguaychú, Entre Ríos, Argentina). '
-      + 'Cría intensiva + IATF, Aberdeen Angus, 980 ha de campo natural, 477 vacas en servicio, 954 cabezas totales. '
-      + 'Preñez 85%, destete 92%, 372 terneros, precio ternero $' + (Number((this.PRECIO_ARS || []).slice(-1)[0]) || 0).toLocaleString('es-AR') + '/kg (' + ((this.PRECIO_MESES || []).slice(-1)[0] || 'último dato') + ', Índice Ternero Rosgan), carga 0,57 EV/ha, capacidad 0,88 EV/ha. '
+    const R = this.resumenRodeo(), Cc = this.state.calc || {}, nn = (x) => parseFloat(x) || 0;
+    const campoTxt = this.esCuenta()
+      ? 'Sos el asistente ganadero de AGROGESTOR para el campo del usuario (Argentina). '
+        + 'Datos que cargó en la app: ' + (R.total ? R.total + ' cabezas (' + R.vacas + ' vacas, ' + R.terneros + ' terneros, ' + R.vaq + ' vaquillonas, ' + R.toros + ' toros, ' + R.nov + ' novillos)' : 'todavía no cargó animales') + '; '
+        + (nn(Cc.ha) ? nn(Cc.ha) + ' ha; ' : 'hectáreas sin cargar; ') + (R.tactadas ? 'preñez ' + Math.round(R.prenadas / R.tactadas * 100) + '% (' + R.tactadas + ' vacas tactadas); ' : (nn(Cc.prenez) ? 'preñez ' + nn(Cc.prenez) + '% (calculadora); ' : ''))
+        + 'No inventes datos del campo que no estén acá: si hacen falta, pedíselos. '
+      : 'Sos el asistente ganadero de AGROGESTOR para el establecimiento "La Esperanza" (Gualeguaychú, Entre Ríos, Argentina). '
+        + 'Cría intensiva + IATF, Aberdeen Angus, 980 ha de campo natural, 477 vacas en servicio, 954 cabezas totales. Preñez 85%, destete 92%, 372 terneros, carga 0,57 EV/ha, capacidad 0,88 EV/ha. ';
+    const contexto = campoTxt
+      + 'Precio ternero $' + (Number((this.PRECIO_ARS || []).slice(-1)[0]) || 0).toLocaleString('es-AR') + '/kg (' + ((this.PRECIO_MESES || []).slice(-1)[0] || 'último dato') + ', Índice Ternero Rosgan). '
       + 'CONOCÉS A FONDO LA ZONA: Gualeguaychú está en el sur de Entre Ríos, región Litoral/Mesopotamia, clima templado húmedo (~1.000-1.100 mm/año), campos de pastizal natural sobre lomadas y bajos, con riesgo de anegamiento en zonas bajas y de seca estival. Referencias locales: INTA C. del Uruguay y Concepción del Uruguay, CREA Litoral Sur, Mercado Agroganadero de Cañuelas. Especies forrajeras típicas de la zona (raigrás, lotus, trébol blanco, festuca en implantadas; flechilla y pasto miel en el natural). '
       + 'TRAÉ IDEAS DE OTRAS ZONAS Y SISTEMAS cuando sea útil: qué hacen en la Cuenca del Salado (Buenos Aires) con la cría sobre pastizal, cómo manejan la recría intensiva en el área pampeana, el uso de verdeos y silo en la zona núcleo, planteos de la Patagonia o el NEA/NOA, y experiencias de productores CREA/INTA de otras regiones. Compará y adaptá esas ideas a las condiciones reales de Entre Ríos (clima, suelo, mercado), aclarando qué conviene y qué no por las diferencias de zona. '
       + 'Respondé en español rioplatense, claro y práctico, como un asesor de campo argentino profesional. Tuteá (vos) pero mantené un tono respetuoso: NO uses insultos ni lunfardo fuerte (nada de "boludo", "che", etc.). Sé conciso (máx 4-5 oraciones salvo que pidan detalle o comparación entre zonas). '
@@ -4859,14 +4955,126 @@ class Component extends DCLogic {
     if (pct <= -1) return { nivel: 'info', area: 'Mercado', titulo: 'Precio del ternero en baja', detalle: p + ', -' + v + ' contra el mes anterior. Revisá el momento de venta.', icon: 'trending-down' };
     return { nivel: 'info', area: 'Mercado', titulo: 'Precio del ternero estable', detalle: p + ', sin cambios grandes contra el mes anterior.', icon: 'minus' };
   }
+  // ===== Cuenta real vs. demo =====
+  // Con sesión iniciada (no modo local) todo sale de los datos de la cuenta: nada de campo de ejemplo.
+  esCuenta() { return !!(this.state.authUser && !this.state.localMode); }
+  resumenRodeo() {
+    const A = this.state.animals || [];
+    const c = (cat) => A.filter(a => a.cat === cat).length;
+    const vacas = c('Vaca'), terneros = c('Ternero') + c('Ternera'), vaq = c('Vaquillona'), toros = c('Toro'), nov = c('Novillo');
+    const total = A.length;
+    const otros = Math.max(0, total - vacas - terneros - vaq - toros - nov);
+    const vacasA = A.filter(a => a.cat === 'Vaca');
+    const prenadas = vacasA.filter(a => /preñ/i.test(a.estado || '')).length;
+    const vacias = vacasA.filter(a => /vac[ií]a/i.test(a.estado || '')).length;
+    return { total, vacas, terneros, vaq, toros, nov, otros, prenadas, vacias, tactadas: prenadas + vacias };
+  }
+  ternInfo() {
+    const s = this.PRECIO_ARS || [], m = this.PRECIO_MESES || [];
+    const n = s.length, ult = Number(s[n - 1]) || 0, ant = Number(s[n - 2]) || 0;
+    const pct = ant > 0 ? ((ult - ant) / ant) * 100 : 0;
+    const sube = pct >= 0.05, baja = pct <= -0.05;
+    const T = (this.DATOS && this.DATOS.ternero) || {};
+    const tc = Number((this.state.tcVals || {}).blue) || 0;
+    const pctAbs = Math.abs(pct).toFixed(1).replace('.', ',') + '%';
+    return {
+      ult,
+      precio: '$' + ult.toLocaleString('es-AR'),
+      pct: (pct >= 0 ? '+' : '-') + pctAbs,
+      pctAbs,
+      flecha: sube ? '▲' : baja ? '▼' : '=',
+      color: sube ? '#4ADE80' : baja ? '#F59E8B' : '#C7D2C9',
+      colorApp: sube ? '#2E8B57' : baja ? '#C25738' : '#7C8579',
+      bgApp: sube ? '#EAF1EA' : baja ? '#FCF3EE' : '#F0EEE4',
+      icono: sube ? 'arrow-up-right' : baja ? 'arrow-down-right' : 'minus',
+      mes: m[n - 1] || '',
+      fuente: (T.fuente || 'Índice Ternero Rosgan') + (m[n - 1] ? ' · ' + m[n - 1] : '') + ' · vs. mes anterior',
+      meses: m.map(x => ({ mes: x || '' })),
+      usd: tc > 0 ? (ult / tc).toFixed(2).replace('.', ',') : '—',
+      tc: tc > 0 ? '$' + tc.toLocaleString('es-AR') : '—',
+    };
+  }
+  computeInicio() {
+    const t = this.ternInfo();
+    const al = this.computeAlertas();
+    const st = { critico: ['#C25738', '#FCF3EE', '#F1D9CC'], medio: ['#B9852A', '#FBF6EA', '#EFE2C4'], info: ['#2E6B43', '#F1F6F1', '#DCE7DD'] };
+    if (!this.esCuenta()) {
+      const dif = t.ult - 4000;
+      return {
+        campoNombre: 'Establecimiento La Esperanza', campoChip: 'Ruta 14 km 11 · Gualeguaychú, Entre Ríos', campoChipVer: true,
+        campoSub: 'Cría intensiva + IATF · inicio de recría 2026 · Aberdeen Angus · 980 ha de campo natural',
+        vacasLabel: 'Vacas en servicio', vacas: '477', cabezasTxt: '954 cabezas', cabezasSub: '· rodeo completo',
+        prenez: '85', prenezUnit: '%', prenezSub: '+3 pts', prenezSub2: '· vs. región 82%', prenezColor: '#2E8B57', prenezIcon: 'arrow-up-right',
+        neto: '$119,1M', netoSub: '+$12,9M', netoSub2: '· con precio real ' + t.precio, netoColor: '#2E8B57', netoIcon: 'arrow-up-right',
+        alertasN: '2', alertasSub: '1 vence pronto', alertasSub2: '· requieren atención', alertasColor: '#C25738', alertasVacio: false,
+        usabasVer: true, usabasTxt: 'Usabas $4.000/kg — el último dato es ' + t.precio + '/kg.', usabasSub: (dif >= 0 ? '+' : '-') + '$' + Math.abs(dif).toLocaleString('es-AR') + '/kg',
+        compVacio: false,
+        comp: [
+          { nombre: 'Vacas', extra: '', n: '477 · 50%', w: '50%', color: '#2E6B43' },
+          { nombre: 'Terneros', extra: '', n: '372 · 39%', w: '39%', color: '#4F9E6C' },
+          { nombre: 'Vaquillonas', extra: '· recría', n: '95 · 10%', w: '10%', color: '#C99A3A' },
+          { nombre: 'Toros', extra: '', n: '10 · 1%', w: '2%', color: '#8A6A2A' },
+        ],
+        alertas: [
+          { icon: 'syringe', titulo: 'Control venéreo de toros sin fecha registrada', sub: 'Sanidad · 30 días antes del servicio · 10 toros', color: '#C25738', bg: '#FCF3EE', border: '#F1D9CC' },
+          { icon: 'clipboard-list', titulo: 'Recría sin peso de entrada cargado', sub: 'Recría · 95 vaquillonas a registrar', color: '#B9852A', bg: '#FBF6EA', border: '#EFE2C4' },
+        ],
+        eventosVacio: false,
+        eventos: [
+          { dia: '24', mes: 'Jun', titulo: 'Diagnóstico venéreo de toros', sub: 'Sanidad · 10 toros · antes del servicio' },
+          { dia: '02', mes: 'Jul', titulo: 'Pesada del lote de recría', sub: 'Recría · 95 vaquillonas' },
+          { dia: '11', mes: 'Jul', titulo: 'Aftosa — 2º ciclo', sub: 'Sanidad · obligatoria SENASA · todo el rodeo' },
+        ],
+        ingreso: '$300,2M', egreso: '$181,1M', netoEco: '$119,1M', netoHa: '$121,5k', ecoVacio: false,
+      };
+    }
+    const r = this.resumenRodeo();
+    const C = this.state.calc || {}, num = (x) => parseFloat(x) || 0;
+    const hayCalc = num(C.ha) > 0 && num(C.vacas) > 0;
+    const cc = this.computeCalc();
+    const pct = (x) => r.total ? Math.round((x / r.total) * 100) : 0;
+    const comp = [
+      { nombre: 'Vacas', extra: '', k: r.vacas, color: '#2E6B43' },
+      { nombre: 'Terneros', extra: '', k: r.terneros, color: '#4F9E6C' },
+      { nombre: 'Vaquillonas', extra: '', k: r.vaq, color: '#C99A3A' },
+      { nombre: 'Novillos', extra: '', k: r.nov, color: '#7FB894' },
+      { nombre: 'Toros', extra: '', k: r.toros, color: '#8A6A2A' },
+      { nombre: 'Otros', extra: '', k: r.otros, color: '#A6AC9E' },
+    ].filter(x => x.k > 0).map(x => ({ nombre: x.nombre, extra: x.extra, n: x.k + ' · ' + pct(x.k) + '%', w: Math.max(2, pct(x.k)) + '%', color: x.color }));
+    let prenez = '—', prenezUnit = '', prenezSub = 'Cargá el estado de tus vacas (preñada / vacía)', prenezSub2 = '';
+    if (r.tactadas > 0) { prenez = String(Math.round((r.prenadas / r.tactadas) * 100)); prenezUnit = '%'; prenezSub = r.prenadas + ' de ' + r.tactadas + ' vacas tactadas'; prenezSub2 = '· zona 82%'; }
+    else if (num(C.prenez) > 0) { prenez = String(Math.round(num(C.prenez))); prenezUnit = '%'; prenezSub = 'de tu calculadora'; prenezSub2 = '· zona 82%'; }
+    const propias = al.lista.filter(a => a.area !== 'Mercado');
+    const lista = (propias.length ? propias : al.lista).slice(0, 2).map(a => ({ icon: a.icon, titulo: a.titulo, sub: a.area + ' · ' + a.detalle, color: a.color, bg: a.bg, border: a.border }));
+    const cal = this.computeCalendario();
+    const eventos = [];
+    (cal.meses || []).forEach(m => (m.eventos || []).forEach(e => eventos.push({ dia: String(e.dia), mes: String(m.nombre).slice(0, 3), titulo: e.titulo, sub: e.area })));
+    const precioCalc = num(C.precio);
+    const dif = t.ult - precioCalc;
+    const nombre = (this.state.campoNombre || '').trim();
+    return {
+      campoNombre: nombre || 'Mi campo', campoChip: '', campoChipVer: false,
+      campoSub: num(C.ha) > 0 ? (num(C.ha).toLocaleString('es-AR') + ' ha · ' + r.total + ' cabezas cargadas') : (r.total ? r.total + ' cabezas cargadas' : 'Empezá cargando tu rodeo y los datos de tu campo.'),
+      vacasLabel: 'Vacas', vacas: String(r.vacas), cabezasTxt: r.total + ' cabezas', cabezasSub: r.total ? '· rodeo cargado' : '· cargá tu rodeo',
+      prenez, prenezUnit, prenezSub, prenezSub2, prenezColor: '#8A9389', prenezIcon: 'info',
+      neto: hayCalc ? cc.margen : '—', netoSub: hayCalc ? 'margen de tu calculadora' : 'Cargá la calculadora', netoSub2: hayCalc ? '· ' + cc.margenHa + '/ha' : '', netoColor: hayCalc ? (cc.margenPos ? '#2E8B57' : '#C25738') : '#8A9389', netoIcon: hayCalc ? (cc.margenPos ? 'arrow-up-right' : 'arrow-down-right') : 'info',
+      alertasN: String(propias.length), alertasSub: propias.length ? 'de tu campo' : 'Sin alertas todavía', alertasSub2: '', alertasColor: propias.length ? '#C25738' : '#8A9389', alertasVacio: propias.length === 0,
+      usabasVer: precioCalc > 0 && t.ult > 0, usabasTxt: 'En la calculadora usás $' + precioCalc.toLocaleString('es-AR') + '/kg — el último dato es ' + t.precio + '/kg.', usabasSub: (dif >= 0 ? '+' : '-') + '$' + Math.abs(Math.round(dif)).toLocaleString('es-AR') + '/kg',
+      compVacio: r.total === 0, comp,
+      alertas: lista,
+      eventosVacio: eventos.length === 0, eventos: eventos.slice(0, 3),
+      ingreso: hayCalc ? cc.ingreso : '—', egreso: hayCalc ? cc.costoTotal : '—', netoEco: hayCalc ? cc.margen : '—', netoHa: hayCalc ? cc.margenHa : '—', ecoVacio: !hayCalc,
+    };
+  }
   computeAlertas() {
-    const items = [
+    const items = this.esCuenta() ? [this.alertaMercado()] : [
       { nivel: 'critico', area: 'Sanidad', titulo: 'Control venéreo de toros sin fecha', detalle: 'Riesgo de Trícomonosis: pérdida potencial de $58,2M en la campaña. Hacer raspaje 30 días antes del servicio.', icon: 'syringe' },
       { nivel: 'critico', area: 'Sanidad', titulo: 'Vacunación aftosa vence pronto', detalle: '2º ciclo obligatorio SENASA. Todo el rodeo (954 cabezas).', icon: 'shield-alert' },
       { nivel: 'medio', area: 'Reproducción', titulo: '3 vacas para descarte', detalle: 'Vacías dos años seguidos. Separar para venta en el 2º tacto.', icon: 'circle-x' },
       { nivel: 'medio', area: 'Forraje', titulo: 'Potrero con pastizal bajo', detalle: 'Revisar rotación. Hay margen de carga (0,57 de 0,88 EV/ha).', icon: 'wheat' },
       this.alertaMercado(),
     ];
+    const propias = items.filter(i => i.area !== 'Mercado').length;
     const st = {
       critico: { color: '#C25738', bg: '#FCF3EE', border: '#F1D9CC', label: 'Crítico' },
       medio: { color: '#B9852A', bg: '#FBF6EA', border: '#EFE2C4', label: 'Atención' },
@@ -4877,6 +5085,8 @@ class Component extends DCLogic {
       criticas: items.filter(i => i.nivel === 'critico').length,
       medias: items.filter(i => i.nivel === 'medio').length,
       total: items.length,
+      propias,
+      sinPropias: this.esCuenta() && propias === 0,
     };
   }
 
@@ -4889,7 +5099,7 @@ class Component extends DCLogic {
       { mes: 9, dia: 10, titulo: 'Brucelosis vaquillonas', area: 'Sanidad', color: '#B9852A' },
       { mes: 10, dia: 15, titulo: 'Inicio de servicio (IATF)', area: 'Reproducción', color: '#2E6B43' },
       { mes: 11, dia: 5, titulo: 'Tacto general', area: 'Reproducción', color: '#B9852A' },
-    ];
+    ].filter(() => !this.esCuenta());
     const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const porMes = meses.map((nombre, i) => ({
       nombre,
@@ -4897,7 +5107,7 @@ class Component extends DCLogic {
       eventos: ev.filter(e => e.mes === i).map(e => ({ dia: e.dia, titulo: e.titulo, area: e.area, color: e.color })),
       vacio: ev.filter(e => e.mes === i).length === 0,
     })).filter(m => m.eventos.length > 0);
-    return { meses: porMes, total: ev.length };
+    return { meses: porMes, total: ev.length, vacio: ev.length === 0 };
   }
 
   computeHistorial() {
@@ -4915,6 +5125,15 @@ class Component extends DCLogic {
         { fecha: 'Mar 2024', ev: 'Destete de ternero (175 kg)', color: '#C99A3A' },
       ] },
     };
+    const cuenta = this.esCuenta();
+    if (cuenta) {
+      Object.keys(animales).forEach(k => delete animales[k]);
+      (this.state.animals || []).forEach(a => {
+        const id = String(a.id || '').trim(); if (!id) return;
+        animales[id] = { caravana: id, cat: a.cat || '—', edad: a.edad || 'edad sin cargar', peso: parseFloat(a.peso) > 0 ? a.peso + ' kg' : 'sin peso', estado: a.estado || '—', potrero: a.potrero || '', partos: '', timeline: Array.isArray(a.historial) ? a.historial : [] };
+      });
+    }
+    Object.keys(animales).forEach(k => { const x = animales[k]; x.partosTxt = (x.partos === '' || x.partos == null) ? '' : ' · ' + x.partos + ' partos'; });
     const q = (this.state.histBusqueda || '').trim().replace(/^#/, '');
     let encontrado = null;
     if (q) {
@@ -4931,20 +5150,23 @@ class Component extends DCLogic {
       animal: encontrado,
       timeline: encontrado ? encontrado.timeline : [],
       noExiste: !!q && !encontrado,
-      ejemplos: '0341 (preñada) · 0142 (vacía)',
+      ejemplos: cuenta ? (Object.keys(animales).slice(0, 2).join(' · ') || 'todavía no cargaste animales en Rodeo') : '0341 (preñada) · 0142 (vacía)',
+      sinTimeline: !!encontrado && (!encontrado.timeline || encontrado.timeline.length === 0),
     };
   }
 
   computeImpacto() {
     const iatf = this.state.impactoIatf;   // % preñez IATF
     const carga = this.state.impactoCarga; // EV/ha × 100
-    const vacas = 477;
+    const R = this.esCuenta() ? this.resumenRodeo() : null;
+    const vacas = R ? (parseFloat((this.state.calc || {}).vacas) || R.vacas || 0) : 477;
+    const precioT = R ? (Number((this.PRECIO_ARS || []).slice(-1)[0]) || 0) : 4488;
     const preniatf = Math.round(vacas * iatf / 100);
     const prenRepaso = Math.round((vacas - preniatf) * 0.88);
     const terneros = preniatf + prenRepaso;
-    const prenTotal = Math.round(terneros / vacas * 100);
+    const prenTotal = vacas ? Math.round(terneros / vacas * 100) : 0;
     const cargaEV = (carga / 100).toFixed(2).replace('.', ',');
-    const ingresoM = ((terneros * 180 * 4488) / 1e6).toFixed(1);
+    const ingresoM = ((terneros * 180 * precioT) / 1e6).toFixed(1);
     return {
       iatf, carga,
       cargaEV,
@@ -5000,13 +5222,14 @@ class Component extends DCLogic {
     const s = DB.refreshSession ? await DB.refreshSession() : DB.getSession();
     let local = false; try { local = localStorage.getItem('agrogestor_modo_local') === '1'; } catch (e) {}
     if (!s && local) { this.setState({ authChecking: false }); this.entrarModoLocal(); return; }
-    this.setState({ authUser: s ? s.user : null, authChecking: false });
+    this.setState(s ? { ...this.EMPTY_DATA, authUser: s.user, authChecking: false } : { authUser: null, authChecking: false });
     if (s) this.afterLogin();
   }
   entrarModoLocal() {
     let data = null;
     try { data = JSON.parse(localStorage.getItem('agrogestor_local_data') || 'null'); localStorage.setItem('agrogestor_modo_local', '1'); } catch (e) {}
     const applied = data ? { lluvias: [], ...data } : {};
+    if (!data) { this.loadPotreros(); this.loadAguadas(); this.loadCampanias(); } // modo local viejo: claves sueltas de este navegador
     this.setState({ ...applied, localMode: true, rol: 'dueno', authUser: { id: 'local', email: 'Modo local (sin cuenta)' }, authMsg: '', authBusy: false, authChecking: false });
     this._cloudLoaded = true;
     this._lastCloudSnap = null;
@@ -5379,9 +5602,31 @@ class Component extends DCLogic {
     if (backup && backup.pendiente && backup.data) { applied = { lluvias: [], ...backup.data }; pendiente = true; }
     this.setState({ ...applied, syncEstado: pendiente ? 'pendiente' : 'ok' });
     this._cloudLoaded = true;
+    if (!pendiente) this.chequearImportLocal(applied);
     this._lastCloudSnap = pendiente ? null : JSON.stringify(this.cloudSnapshot(applied));
     if (pendiente) this.scheduleCloudSave();
     else { try { localStorage.setItem(this.backupKey(), JSON.stringify({ pendiente: false, data: this.cloudSnapshot(applied), t: Date.now() })); } catch (e) {} }
+  }
+  datosVacios(d) {
+    d = d || {};
+    return !['animals', 'potreros', 'aguadas', 'campanias', 'lluvias'].some(k => Array.isArray(d[k]) && d[k].length > 0);
+  }
+  chequearImportLocal(cloud) {
+    let local = null, visto = false;
+    try { local = JSON.parse(localStorage.getItem('agrogestor_local_data') || 'null'); visto = localStorage.getItem('agrogestor_local_importado') === '1'; } catch (e) {}
+    const ok = !visto && this.state.rol === 'dueno' && local && !this.datosVacios(local) && this.datosVacios(cloud);
+    this.setState({ localImportable: !!ok });
+  }
+  async importarLocal() {
+    let local = null;
+    try { local = JSON.parse(localStorage.getItem('agrogestor_local_data') || 'null'); } catch (e) {}
+    if (!local || !this._cloudLoaded || !this.datosVacios(this.cloudSnapshot())) { this.setState({ localImportable: false }); return; }
+    this.setState({ ...this.EMPTY_DATA, lluvias: [], ...local, localImportable: false }, () => this.persistCloud());
+    try { localStorage.setItem('agrogestor_local_importado', '1'); } catch (e) {}
+  }
+  descartarImportLocal() {
+    try { localStorage.setItem('agrogestor_local_importado', '1'); } catch (e) {}
+    this.setState({ localImportable: false });
   }
   cloudSnapshot(s) {
     s = s || this.state;
@@ -5434,12 +5679,12 @@ class Component extends DCLogic {
         const j = await DB.unirseCampo(codigo, nombre);
         if (!j.ok) { this.setState({ authMsg: 'Tu cuenta se creó, pero no se pudo unir al campo: ' + (j.msg || 'error') }); }
       }
-      this.setState({ authBusy: false, authUser: s ? s.user : null });
+      this.setState(s ? { ...this.EMPTY_DATA, authBusy: false, authUser: s.user } : { authBusy: false, authUser: null });
       if (s) this.afterLogin();
     } else {
       const r = await DB.signIn(authEmail.trim(), authPassword.trim());
       if (!r.ok) { this.setState({ authBusy: false, authMsg: r.msg }); return; }
-      this.setState({ authBusy: false, authUser: r.user, authMsg: '' });
+      this.setState({ ...this.EMPTY_DATA, authBusy: false, authUser: r.user, authMsg: '' });
       this.afterLogin();
     }
   }
@@ -5450,7 +5695,7 @@ class Component extends DCLogic {
     if (this.state.localMode) { clearTimeout(this._cloudTimer); await this.persistCloud(); try { localStorage.removeItem('agrogestor_modo_local'); } catch (e) {} }
     this.setState({ localMode: false, rol: null, miembro: null, equipo: [], equipoCodigo: '', equipoSel: null, equipoRecorrido: [], empJornada: false, empPos: null, empUltimoEnvio: null, empMsg: '', empAviso: '', authNombre: '', authCodigo: '' });
     this._cloudLoaded = false; this._lastCloudSnap = null; clearTimeout(this._cloudTimer); clearTimeout(this._saveRetry); clearTimeout(this._loadRetry);
-    this.setState({ authUser: null, authEmail: '', authPassword: '', authMsg: '', active: 'dashboard', ...this.EMPTY_DATA });
+    this.setState({ authUser: null, authEmail: '', authPassword: '', authMsg: '', active: 'dashboard', localImportable: false, ...this.EMPTY_DATA });
   }
 
   // ===== MAPA SATELITAL =====
@@ -5551,6 +5796,7 @@ class Component extends DCLogic {
       .catch(() => this.setState({ caminosEstado: 'error' }));
   }
   savePotreros() {
+    if (this.esCuenta()) return;
     try { localStorage.setItem('agrogestor_potreros', JSON.stringify(this.state.potreros)); } catch (e) {}
   }
   loadPotreros() {
@@ -5733,7 +5979,7 @@ class Component extends DCLogic {
   eliminarAguada(id) {
     this.setState(s => ({ aguadas: s.aguadas.filter(a => a.id !== id) }), () => { this.saveAguadas(); this.redrawAguadas(); });
   }
-  saveAguadas() { try { localStorage.setItem('agrogestor_aguadas', JSON.stringify(this.state.aguadas)); } catch (e) {} }
+  saveAguadas() { if (this.esCuenta()) return; try { localStorage.setItem('agrogestor_aguadas', JSON.stringify(this.state.aguadas)); } catch (e) {} }
   loadAguadas() {
     try {
       const raw = localStorage.getItem('agrogestor_aguadas');
@@ -5865,7 +6111,7 @@ class Component extends DCLogic {
     this.generarPDF(el, 'Informe-Mapa-La-Esperanza.pdf');
   }
 
-  componentDidMount() { try { if (location.hash === '#app') this.setState({ vista: 'app' }); } catch (e) {} this.aplicarDatos(); this.renderIcons(); this.fetchTC(); this.fetchPrecios(); this.fetchClima(); this.loadPotreros(); this.loadAguadas(); this.trabLoadEventos(); this.authInit(); this._eqTimer = setInterval(() => { if (this.state.active === 'trabajadores') this.loadEquipo(); }, 60000); document.addEventListener('visibilitychange', () => { if (this.state.empJornada && document.visibilityState === 'visible') { this.empWake(); this.empEnviar(true); } }); this.loadCampanias(); }
+  componentDidMount() { try { if (location.hash === '#app') this.setState({ vista: 'app' }); } catch (e) {} this.aplicarDatos(); this.renderIcons(); this.fetchTC(); this.fetchPrecios(); this.fetchClima(); this.trabLoadEventos(); this.authInit(); this._eqTimer = setInterval(() => { if (this.state.active === 'trabajadores') this.loadEquipo(); }, 60000); document.addEventListener('visibilitychange', () => { if (this.state.empJornada && document.visibilityState === 'visible') { this.empWake(); this.empEnviar(true); } }); }
   componentDidUpdate() {
     this.renderIcons(); this.ensureMapa(); this.scheduleCloudSave(); this.ensureEquipoMapa(); this.ensureEmpMapa();
     if (this.state.active === 'trabajadores' && this._prevActive !== 'trabajadores') this.loadEquipo();
@@ -5902,9 +6148,11 @@ class Component extends DCLogic {
   }
 
   buildChart() {
-    const data = [3150,3280,3400,3520,3650,3780,3900,4050,4180,4300,4400,4488];
+    const data = (this.PRECIO_ARS || []).map(Number).filter(v => v > 0);
+    if (data.length < 2) data.push(data[0] || 1, data[0] || 1);
     const W = 580, H = 180, top = 20, bot = 30;
-    const min = 3000, max = 4600;
+    const lo = Math.min(...data), hi = Math.max(...data), pad = ((hi - lo) || hi * 0.1) * 0.1;
+    const min = lo - pad, max = hi + pad;
     const pts = data.map((v,i) => {
       const x = (i/(data.length-1))*W;
       const y = top + (1-(v-min)/(max-min))*(H-top-bot);
@@ -6311,7 +6559,12 @@ class Component extends DCLogic {
       nFg: c.id === this.state.rodeoFilter ? '#FFFFFF' : '#8A9389',
     }));
     const chart = this.buildChart();
+    let hoyTxt = '';
+    try { hoyTxt = new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/^./, (c) => c.toUpperCase()); } catch (e) {}
     return {
+      hoyTxt,
+      ini: this.computeInicio(),
+      tern: this.ternInfo(),
       datos: this.computeDatos(),
       ...this.lpVals(),
       showLanding: this.state.vista !== 'app',
@@ -6446,6 +6699,12 @@ class Component extends DCLogic {
       showAuthGate: this.state.vista === 'app' && !this.state.authChecking && !this.state.authUser,
       authUserLabel: this.state.authUser ? this.state.authUser.email : '',
       syncAviso: !this.state.localMode && this.state.syncEstado !== 'ok',
+      localImportable: !this.state.localMode && !!this.state.localImportable,
+      localImportResumen: !this.state.localImportable ? '' : (() => { let d = null; try { d = JSON.parse(localStorage.getItem('agrogestor_local_data') || 'null'); } catch (e) {} d = d || {}; const n = (k) => (Array.isArray(d[k]) ? d[k].length : 0); return n('animals') + ' animales, ' + n('potreros') + ' potreros'; })(),
+      importarLocal: () => this.importarLocal(),
+      descartarImportLocal: () => this.descartarImportLocal(),
+      miCuentaTexto: this.state.localMode ? 'Estás en modo local: tus datos quedan guardados solo en este navegador. No los ves en otro celular ni los ve tu equipo. Para tenerlos en la nube, creá una cuenta.' : 'Tus datos (potreros, aguadas, eventos) se guardan en la nube y son privados de tu cuenta — los ves iguales en cualquier dispositivo donde inicies sesión.',
+      logoutTexto: this.state.localMode ? 'Vas a volver a la pantalla de inicio de sesión. Tus datos de prueba quedan guardados en este navegador.' : 'Vas a volver a la pantalla de inicio de sesión. Tus datos quedan guardados en la nube.',
       syncAvisoTexto: this.state.syncEstado === 'offline-vacio' ? 'Sin señal y sin copia en este celular: no cargues nada todavía. Reintentando cada 15 s…'
         : this.state.syncEstado === 'offline' ? 'Sin señal: estás viendo la copia de este celular. Lo que cargues se sube solo cuando vuelva la señal.'
         : 'Hay cambios sin subir a la nube. Se suben solos cuando vuelva la señal.',
@@ -6478,6 +6737,8 @@ class Component extends DCLogic {
       onEmpCaravana: (e) => this.setState({ empCaravana: e.target.value }),
       onEmpNota: (e) => this.setState({ empNota: e.target.value }),
       authHasMsg: !!this.state.authMsg,
+      authMsgError: !!this.state.authMsg && !this.state.authNeedsConfirm,
+      authMsgInfo: !!this.state.authMsg && !!this.state.authNeedsConfirm,
       authMsg: this.state.authMsg,
       authSubmitLabel: this.state.authBusy ? 'Un momento…' : (this.state.authMode === 'login' ? 'Ingresar' : 'Crear cuenta'),
       authSubmit: () => this.authSubmit(),
