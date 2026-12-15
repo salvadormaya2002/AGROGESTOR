@@ -49,7 +49,7 @@ const CATS = [
   { id: 'novillito',   label: 'Novillito',      kw: /\bnovillitos?\b/i,             peso: 300 },
   { id: 'vaquillona',  label: 'Vaquillona',     kw: /\bvaquillonas?\b/i,            peso: 330 },
   { id: 'conserva',    label: 'Conserva',       kw: /\bconservas?\b/i,              peso: 400 },
-  { id: 'vaca_buena',  label: 'Vaca buena',     kw: /\bvacas?\b.*\bbuenas?\b/i,     peso: 420 },
+  { id: 'vaca_buena',  label: 'Vaca buena',     kw: /\bvacas?\b.*\b(?:buenas?|especial(?:es)?)\b/i, peso: 420 },
   { id: 'vaca',        label: 'Vaca (refugo)',  kw: /\bvacas?\b/i,                  peso: 430 },
   { id: 'toro',        label: 'Toro',           kw: /\btoros?\b/i,                  peso: 650 },
   { id: 'novillo',     label: 'Novillo',        kw: /\bnovillos?\b/i,               peso: 450 },
@@ -83,6 +83,9 @@ function filasDeTabla(html) {
 
 // Lee la tabla Categoría | Mínimo | Máximo | Promedio y toma el PROMEDIO
 // (la versión vieja tomaba el primer número, que es el mínimo).
+// Si la página no trae columna Promedio, NO se usa ese día (antes tomaba la
+// última celda, que es el Máximo, y lo mostraba como 'live'): devuelve [] y
+// el handler prueba el día anterior o cae a la referencia.
 function parsearHacienda(html) {
   const filas = filasDeTabla(html);
   let col = -1;
@@ -90,16 +93,20 @@ function parsearHacienda(html) {
     const i = f.findIndex((c) => /promedio/i.test(c));
     if (i > 0) { col = i; break; }
   }
+  if (col < 0) return [];
   const acum = {};
   for (const f of filas) {
     if (f.length < 2) continue;
     const nombre = f[0];
     if (/categor/i.test(nombre)) continue;
-    const celda = col > 0 && f[col] != null ? f[col] : f[f.length - 1];
+    if (f[col] == null) continue;
+    const celda = f[col];
     const precio = parseNum(celda);
     if (!(precio > 500 && precio < 100000)) continue;
     const cat = CATS.find((c) => c.kw.test(nombre));
     if (!cat) continue;
+    // Refugo: nunca promediar vacas especiales o buenas (van a vaca_buena).
+    if (cat.id === 'vaca' && /especial|buen/i.test(nombre)) continue;
     let id = cat.id;
     if (id === 'novillo') {
       const kg = (nombre.match(/(\d{3})\s*(?:kg|a|-)/i) || [])[1];

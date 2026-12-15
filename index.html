@@ -2237,7 +2237,7 @@
 
         <!-- KPIs -->
         <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px;">
-          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Superficie dibujada</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#1F2A22;">{{ mapa.totalHa }} <span style="font-size:13px; color:#A6AC9E;">ha</span></div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">{{ mapa.pctCampo }} de las 980 ha</div></div>
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Superficie dibujada</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#1F2A22;">{{ mapa.totalHa }} <span style="font-size:13px; color:#A6AC9E;">ha</span></div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">{{ mapa.campoTxt }}</div></div>
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Potreros</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#1F2A22;">{{ mapa.count }}</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">{{ aguadasCount }} aguadas · prom. {{ mapa.promHa }} ha</div></div>
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Capacidad total</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#2E6B43;">{{ mapa.evTotal }} <span style="font-size:13px; color:#A6AC9E;">EV</span></div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">≈ vacas con cría · a 0,88 EV/ha</div></div>
           <div style="background:#192821; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Imagen</div><div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; margin-top:8px; color:#fff; line-height:1.2;">Satélite Esri</div><div style="font-size:11.5px; color:#5E7466; margin-top:4px;">World Imagery · alta resolución</div></div>
@@ -2596,20 +2596,20 @@
             <div>
               <div style="font-size:12.5px; color:#7E9484; font-weight:600;">Carga actual · rodeo completo</div>
               <div style="display:flex; align-items:baseline; gap:10px; margin-top:8px;">
-                <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:38px; color:#fff; line-height:1;">0,57</span>
+                <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:38px; color:#fff; line-height:1;">{{ forr.carga }}</span>
                 <span style="font-size:15px; color:#7E9484;">EV/ha</span>
               </div>
-              <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5E7466; margin-top:6px;">561 EV sobre 980 ha · capacidad 0,88 EV/ha (862 EV)</div>
+              <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#5E7466; margin-top:6px;">{{ forr.detalle }}</div>
             </div>
             <div style="text-align:right;">
               <div style="font-size:12.5px; color:#7E9484; font-weight:600;">Margen disponible</div>
-              <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#7BCF9A; margin-top:6px;">301 EV</div>
-              <div style="font-size:12px; color:#5E7466; margin-top:4px;">alcanza para la recría incluida</div>
+              <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:{{ forr.margenColor }}; margin-top:6px;">{{ forr.margen }}</div>
+              <div style="font-size:12px; color:#5E7466; margin-top:4px;">{{ forr.margenSub }}</div>
             </div>
           </div>
           <div style="margin-top:20px;">
-            <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#5E7466; margin-bottom:6px;"><span>0 EV</span><span>65% de la capacidad usada</span><span>862 EV · máximo</span></div>
-            <div style="height:12px; background:rgba(255,255,255,.08); border-radius:7px; overflow:hidden;"><div style="height:100%; width:65%; background:linear-gradient(90deg,#3E8E5A,#C99A3A); border-radius:7px;"></div></div>
+            <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#5E7466; margin-bottom:6px;"><span>0 EV</span><span>{{ forr.usoTxt }}</span><span>{{ forr.maxTxt }}</span></div>
+            <div style="height:12px; background:rgba(255,255,255,.08); border-radius:7px; overflow:hidden;"><div style="height:100%; width:{{ forr.uso }}; background:linear-gradient(90deg,#3E8E5A,#C99A3A); border-radius:7px;"></div></div>
           </div>
         </div>
 
@@ -2617,12 +2617,12 @@
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px;">
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:18px;">
             <div style="font-size:12px; color:#8A9389; font-weight:600;">Carga estimada <span style="color:#C25738;">(solo vacas)</span></div>
-            <div style="display:flex; align-items:baseline; gap:7px; margin-top:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:26px; color:#8A9389;">0,49</span><span style="font-size:13px; color:#A6AC9E;">EV/ha</span></div>
-            <div style="font-size:11.5px; color:#A6AC9E; margin-top:6px;">477 vacas ÷ 980 ha — subestima la presión</div>
+            <div style="display:flex; align-items:baseline; gap:7px; margin-top:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:26px; color:#8A9389;">{{ forr.estimada }}</span><span style="font-size:13px; color:#A6AC9E;">EV/ha</span></div>
+            <div style="font-size:11.5px; color:#A6AC9E; margin-top:6px;">{{ forr.estimadaSub }}</div>
           </div>
           <div style="background:#fff; border:1px solid #C6E0CE; border-radius:14px; padding:18px;">
             <div style="font-size:12px; color:#2E6B43; font-weight:600;">Carga real <span style="color:#8A9389;">(rodeo completo)</span></div>
-            <div style="display:flex; align-items:baseline; gap:7px; margin-top:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:26px; color:#2E6B43;">0,57</span><span style="font-size:13px; color:#A6AC9E;">EV/ha</span></div>
+            <div style="display:flex; align-items:baseline; gap:7px; margin-top:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:26px; color:#2E6B43;">{{ forr.real }}</span><span style="font-size:13px; color:#A6AC9E;">EV/ha</span></div>
             <div style="font-size:11.5px; color:#8A9389; margin-top:6px;">incluye toros y vaquillonas de reposición</div>
           </div>
         </div>
@@ -2644,9 +2644,9 @@
 
         <!-- condiciones -->
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
-          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Superficie productiva</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; margin-top:6px;">980 ha</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">campo natural, sin pasturas</div></div>
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Superficie productiva</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; margin-top:6px;">{{ forr.ha }}</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">campo natural, sin pasturas</div></div>
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Precipitaciones</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; margin-top:6px;">1.100 mm</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">anuales · zona húmeda</div></div>
-          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Capacidad de carga</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; margin-top:6px;">0,88 EV/ha</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">862 EV · fórmula INTA por lluvia</div></div>
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Capacidad de carga</div><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; margin-top:6px;">0,88 EV/ha</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">{{ forr.capTxt }}</div></div>
         </div>
 
         <div style="display:flex; gap:9px; margin-top:16px; padding:14px 18px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;"><i data-lucide="info" style="width:16px;height:16px;color:#B9852A;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#7A6A38; line-height:1.5;">Capacidad estimada con la fórmula de EV por región (INTA C. del Uruguay) según 1.100 mm anuales y campo natural. Registrá las lluvias reales para ajustar la carga objetivo de cada temporada.</span></div>
@@ -3078,28 +3078,28 @@
       <div style="width:440px; max-width:100%; background:#FBFAF6; border-radius:18px; box-shadow:0 30px 70px -20px rgba(25,40,33,.5); overflow:hidden;" onClick="{{ stop }}">
         <div style="display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid #EEEBE0;">
           <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:17px; color:#1F2A22;">Agregar animal</span>
-          <button onClick="{{ closeAdd }}" aria-label="Cerrar" style="width:44px; height:44px; border:0; background:#F0EEE4; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;"><i data-lucide="x" style="width:16px; height:16px; color:#7C8579;"></i></button>
+          <button onClick="{{ closeAdd }}" aria-label="Cerrar" style="width:44px; height:44px; border:0; background:#F0EEE4; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;"><i data-lucide="x" style="width:16px; height:16px; color:#5E6B5E;"></i></button>
         </div>
         <div style="padding:22px; display:flex; flex-direction:column; gap:16px;">
           <div>
             <label style="display:block; font-size:12.5px; font-weight:600; color:#5E6B5E; margin-bottom:7px;">Caravana / ID</label>
-            <input aria-label="Caravana / ID" value="{{ form.caravana }}" onInput="{{ onFormCaravana }}" placeholder="Ej: AR-0500" style="width:100%; height:42px; padding:0 14px; border:1px solid #E2DED1; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:16px; color:#1F2A22; outline:none; background:#fff;" />
+            <input aria-label="Caravana / ID" value="{{ form.caravana }}" onInput="{{ onFormCaravana }}" placeholder="Ej: AR-0500" style="width:100%; height:44px; padding:0 14px; border:1px solid #E2DED1; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:16px; color:#1F2A22; outline:none; background:#fff;" />
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
             <div>
               <label style="display:block; font-size:12.5px; font-weight:600; color:#5E6B5E; margin-bottom:7px;">Categoría</label>
-              <select value="{{ form.categoria }}" onChange="{{ onFormCategoria }}" style="width:100%; height:42px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:16px; color:#1F2A22; outline:none; background:#fff;">
+              <select value="{{ form.categoria }}" onChange="{{ onFormCategoria }}" style="width:100%; height:44px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:16px; color:#1F2A22; outline:none; background:#fff;">
                 <option>Vaca</option><option>Vaquillona</option><option>Ternero</option><option>Toro</option><option>Novillo</option>
               </select>
             </div>
             <div>
               <label style="display:block; font-size:12.5px; font-weight:600; color:#5E6B5E; margin-bottom:7px;">Peso (kg)</label>
-              <input aria-label="Peso (kg)" inputmode="decimal" value="{{ form.peso }}" onInput="{{ onFormPeso }}" placeholder="0" style="width:100%; height:42px; padding:0 14px; border:1px solid #E2DED1; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:16px; color:#1F2A22; outline:none; background:#fff;" />
+              <input aria-label="Peso (kg)" inputmode="decimal" value="{{ form.peso }}" onInput="{{ onFormPeso }}" placeholder="0" style="width:100%; height:44px; padding:0 14px; border:1px solid #E2DED1; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:16px; color:#1F2A22; outline:none; background:#fff;" />
             </div>
           </div>
           <div>
             <label style="display:block; font-size:12.5px; font-weight:600; color:#5E6B5E; margin-bottom:7px;">Estado</label>
-            <select value="{{ form.estado }}" onChange="{{ onFormEstado }}" style="width:100%; height:42px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:16px; color:#1F2A22; outline:none; background:#fff;">
+            <select value="{{ form.estado }}" onChange="{{ onFormEstado }}" style="width:100%; height:44px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:16px; color:#1F2A22; outline:none; background:#fff;">
               <option>Activa</option><option>Preñada</option><option>Vacía</option><option>En servicio</option><option>Al pie</option><option>En recría</option>
             </select>
           </div>
@@ -3277,7 +3277,7 @@ class Component extends DCLogic {
   // Los cargan los agentes de la oficina (Lucía: precios, ternero y dólar; Sofía: clima y sanidad; Tomás: novedades).
   // Se reemplaza SOLO la línea entre las dos marcas, con JSON válido y la misma forma.
   /* DATOS-REALES:INICIO */
-  DATOS = {"actualizado":"2026-12-11T21:49:40.652Z","precios":{"fecha":"2026-12-10","fuente":"MAG Cañuelas (vía Ruralnet)","url":"https://ruralnet.com.ar/canuelas-precios-hacienda-10-diciembre-2026/","categorias":{"mej":3849,"novillito":4502,"novillo_liv":3422,"novillo_pes":3552,"vaquillona":4344,"vaca_buena":3144,"vaca":3003,"conserva":2608,"toro":3437}},"ternero":{"fecha":"2026-11-11","fuente":"Índice Ternero Rosgan (BCR; Infobae; Pregonando)","meses":["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],"serie":[6809,6410,6285,5758,6211,6187,6135,5759,5797]},"dolar":{"fecha":"2026-12-11","fuente":"Ámbito (cierre)","oficial":1655,"blue":1680,"mep":1660.82},"clima":{"fecha":null,"zona":"","resumen":"","alertas":[],"fuente":""},"sanidad":{"fecha":null,"items":[]},"novedades":{"fecha":"2026-12-11T20:43:05.575Z","items":[{"titulo":"Cupo de carne a EE.UU. y Hilton 2027: piden un año exportando","resumen":"La Resolución 252/26 exige experiencia exportadora propia también a los proyectos conjuntos; la inscripción para 2027 abrió el 11/12 por 15 días. Puede concentrar los cupos en menos frigoríficos que compran novillo pesado.","fuente":"Noticias AgroPecuarias","url":"https://www.noticiasagropecuarias.com/2026/12/11/exportaciones-de-carne-el-gobierno-endurecio-los-requisitos-para-acceder-a-los-cupos-de-estados-unidos-y-europa/","fecha":"2026-12-11"},{"titulo":"Se afirma la retención: las hembras bajaron al 42,9% de la faena","resumen":"En noviembre la faena de hembras fue 42,9% contra 48,3% un año atrás (Consorcio ABC). Más vientres guardados hoy es más terneros en 2027-28: dato clave para planificar cría y precio futuro del ternero.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/se-consolida-la-retencion-de-vientres-en-un-ano-la-faena-de-hembras-cayo-del-483-al-429/","fecha":"2026-12-10"},{"titulo":"Carne al mostrador: +45% en un año y diciembre sin saltos","resumen":"Según el IPCVA la carne subió 45,4% interanual y bajó 0,3% en noviembre; se espera estabilidad para las fiestas. Un consumo frenado le pone techo a la suba de la hacienda de consumo.","fuente":"iProfesional","url":"https://iprofesional.com/economia/471834-precio-carne-hoy-cuanto-cuesta-corte-baja-donde-conviene-comprarlo-diciembre-2026","fecha":"2026-12-11"},{"titulo":"INTA Entre Ríos achica su extensión rural","resumen":"Pasó de más de 350 a 240 agentes y de 77 a 16 extensionistas; el norte entrerriano perdió tres técnicos ganaderos. Menos asistencia técnica pública para el productor chico y mediano de la provincia.","fuente":"Elonce","url":"https://www.elonce.com/sociedad/inta-entre-rios-reduccion-de-personal-reestructuracion-y-desafios-para-2027.htm","fecha":"2026-12-10"},{"titulo":"Juramento pide terminar por ley con la media res","resumen":"Miguel de Achával planteó en Agro Management 2026 que el fin de la media res es un tema de inocuidad y debe ser obligatorio. Si avanza, cambia la logística y los costos de la cadena de consumo interno.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/el-fin-de-la-media-res-es-un-tema-de-inocuidad-tiene-que-imponerse-por-ley/","fecha":"2026-12-10"}]}};
+  DATOS = {"actualizado":"2026-12-15T21:49:31.776Z","precios":{"fecha":"2026-12-14","fuente":"MAG Cañuelas (vía Ganadería y Negocios)","url":"https://ganaderiaynegocios.com/precios-mercado-agroganadero-canuelas/","categorias":{"ternera":3200,"mej":4187,"novillito":4722,"novillo_liv":4532,"novillo_pes":4404,"vaquillona":4643,"vaca_buena":3168,"conserva":2190,"toro":3504}},"ternero":{"fecha":"2026-11-11","fuente":"Índice Ternero Rosgan (BCR; Infobae; Pregonando)","meses":["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],"serie":[6809,6410,6285,5758,6211,6187,6135,5759,5797]},"dolar":{"fecha":"2026-12-15","fuente":"Ámbito (cierre)","oficial":1650,"blue":1705,"mep":1661.23},"clima":{"fecha":null,"zona":"","resumen":"","alertas":[],"fuente":""},"sanidad":{"fecha":null,"items":[]},"novedades":{"fecha":"2026-12-11T20:43:05.575Z","items":[{"titulo":"Cupo de carne a EE.UU. y Hilton 2027: piden un año exportando","resumen":"La Resolución 252/26 exige experiencia exportadora propia también a los proyectos conjuntos; la inscripción para 2027 abrió el 11/12 por 15 días. Puede concentrar los cupos en menos frigoríficos que compran novillo pesado.","fuente":"Noticias AgroPecuarias","url":"https://www.noticiasagropecuarias.com/2026/12/11/exportaciones-de-carne-el-gobierno-endurecio-los-requisitos-para-acceder-a-los-cupos-de-estados-unidos-y-europa/","fecha":"2026-12-11"},{"titulo":"Se afirma la retención: las hembras bajaron al 42,9% de la faena","resumen":"En noviembre la faena de hembras fue 42,9% contra 48,3% un año atrás (Consorcio ABC). Más vientres guardados hoy es más terneros en 2027-28: dato clave para planificar cría y precio futuro del ternero.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/se-consolida-la-retencion-de-vientres-en-un-ano-la-faena-de-hembras-cayo-del-483-al-429/","fecha":"2026-12-10"},{"titulo":"Carne al mostrador: +45% en un año y diciembre sin saltos","resumen":"Según el IPCVA la carne subió 45,4% interanual y bajó 0,3% en noviembre; se espera estabilidad para las fiestas. Un consumo frenado le pone techo a la suba de la hacienda de consumo.","fuente":"iProfesional","url":"https://iprofesional.com/economia/471834-precio-carne-hoy-cuanto-cuesta-corte-baja-donde-conviene-comprarlo-diciembre-2026","fecha":"2026-12-11"},{"titulo":"INTA Entre Ríos achica su extensión rural","resumen":"Pasó de más de 350 a 240 agentes y de 77 a 16 extensionistas; el norte entrerriano perdió tres técnicos ganaderos. Menos asistencia técnica pública para el productor chico y mediano de la provincia.","fuente":"Elonce","url":"https://www.elonce.com/sociedad/inta-entre-rios-reduccion-de-personal-reestructuracion-y-desafios-para-2027.htm","fecha":"2026-12-10"},{"titulo":"Juramento pide terminar por ley con la media res","resumen":"Miguel de Achával planteó en Agro Management 2026 que el fin de la media res es un tema de inocuidad y debe ser obligatorio. Si avanza, cambia la logística y los costos de la cadena de consumo interno.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/el-fin-de-la-media-res-es-un-tema-de-inocuidad-tiene-que-imponerse-por-ley/","fecha":"2026-12-10"}]}};
   /* DATOS-REALES:FIN */
 
   aplicarDatos() {
@@ -3507,7 +3507,7 @@ class Component extends DCLogic {
     el.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;padding:24px 44px;background:#0F1A14">
         <div style="display:flex;align-items:center;gap:11px;font-family:Archivo,sans-serif;font-weight:800;font-size:17px;letter-spacing:.08em;color:#fff"><span style="width:30px;height:30px;border-radius:8px;background:linear-gradient(150deg,#3E8E5A,#2E6B43);display:inline-block"></span> AGROGESTOR</div>
-        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7E9484;line-height:1.7;letter-spacing:.04em">INFORME TÉCNICO · IATF<br>Establecimiento La Esperanza · ${hoy}</div>
+        <div style="text-align:right;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#7E9484;line-height:1.7;letter-spacing:.04em">INFORME TÉCNICO · IATF<br>${this.nombreCampo()} · ${hoy}</div>
       </div>
 
       <div style="padding:34px 44px 30px">
@@ -3572,7 +3572,7 @@ class Component extends DCLogic {
 
       <div style="padding:16px 44px;background:#0F1A14;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#5E7466;display:flex;justify-content:space-between;letter-spacing:.04em"><span>AGROGESTOR · GESTIÓN GANADERA</span><span>GENERADO ${hoy.toUpperCase()}</span></div>`;
 
-    this.generarPDF(el, 'Informe-IATF-La-Esperanza.pdf');
+    this.generarPDF(el, 'Informe-IATF-' + this.archivoCampo() + '.pdf');
   }
 
   generarPDF(el, filename) {
@@ -3617,7 +3617,7 @@ class Component extends DCLogic {
     el.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;padding:26px 40px;border-bottom:1px solid #EEEBE0">
         <div style="display:flex;align-items:center;gap:11px;font-family:Archivo,sans-serif;font-weight:800;font-size:18px;letter-spacing:.05em;color:#192821"><span style="width:34px;height:34px;border-radius:9px;background:#2E6B43;display:inline-block"></span> AGROGESTOR</div>
-        <div style="text-align:right;font-size:12px;color:#8A9389;line-height:1.5">${titulo}<br>Establecimiento La Esperanza · ${hoy}</div>
+        <div style="text-align:right;font-size:12px;color:#8A9389;line-height:1.5">${titulo}<br>${this.nombreCampo()} · ${hoy}</div>
       </div>
       <div style="padding:30px 40px">
         <div style="font-family:Archivo,sans-serif;font-weight:800;font-size:23px;margin-bottom:4px;text-align:center">${titulo}</div>
@@ -3664,7 +3664,7 @@ class Component extends DCLogic {
     const datos = `<div style="background:#F7F5EF;border-radius:12px;padding:15px 17px;font-size:12px;color:#5E6B5E;margin-bottom:16px;line-height:1.6"><b style="color:#1F2A22">Datos usados:</b> ${r(C.ha)} ha · ${r(C.vacas)} vacas · preñez ${r(C.prenez)}% · destete ${r(C.destete)}% · peso ${r(C.pesoDestete)} kg · precio $${r(C.precio)}/kg · mortandad ${r(C.mortandad)}% · ${r(C.toros)} toros.</div>
       <div style="font-size:11.5px;color:#7A6A38;background:#FBF6EA;border:1px solid #EFE2C4;border-radius:10px;padding:13px 15px;line-height:1.5">Modelo de margen bruto de cría (INTA/CREA). Costos y promedios son referencias a validar con tu asesor.</div>`;
     const el = this.reportShell('Rentabilidad del campo', 'Modelo de cría · margen bruto y costo de producción', 'Margen bruto por hectárea', x.margenHa, '#7BCF9A', cards + eco + cmp + datos);
-    this.generarPDF(el, 'Informe-Rentabilidad-La-Esperanza.pdf');
+    this.generarPDF(el, 'Informe-Rentabilidad-' + this.archivoCampo() + '.pdf');
   }
 
   descargarInformePrecio() {
@@ -3735,7 +3735,7 @@ class Component extends DCLogic {
     const fuente = this.state.climaFuente;
     const geoEstado = this.state.climaGeoEstado;
     const ubic = fuente === 'campo'
-      ? 'La Esperanza · Gualeguaychú, ER'
+      ? (this.esCuenta() ? 'Gualeguaychú, ER · zona de referencia' : 'La Esperanza · Gualeguaychú, ER')
       : (this.state.climaGeo ? 'Tu ubicación actual (GPS)' : 'Tu ubicación');
     const base = {
       fuente,
@@ -4958,6 +4958,36 @@ class Component extends DCLogic {
   // ===== Cuenta real vs. demo =====
   // Con sesión iniciada (no modo local) todo sale de los datos de la cuenta: nada de campo de ejemplo.
   esCuenta() { return !!(this.state.authUser && !this.state.localMode); }
+  // Nombre del campo para PDF y rótulos: con cuenta, el de la cuenta; sin cuenta, el campo de ejemplo.
+  nombreCampo() { return this.esCuenta() ? ((this.state.campoNombre || '').trim() || 'Mi campo') : 'Establecimiento La Esperanza'; }
+  archivoCampo() { return this.nombreCampo().replace(/^Establecimiento\s+/i, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'Mi-campo'; }
+  // Forraje: sin cuenta, el campo de ejemplo; con cuenta, las ha de la calculadora y el rodeo cargado.
+  computeForraje() {
+    const CAP = 0.88;
+    const nf = (x, d) => Number(x).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    if (!this.esCuenta()) {
+      return { carga: '0,57', detalle: '561 EV sobre 980 ha · capacidad 0,88 EV/ha (862 EV)', margen: '301 EV', margenSub: 'alcanza para la recría incluida', margenColor: '#7BCF9A',
+        usoTxt: '65% de la capacidad usada', maxTxt: '862 EV · máximo', uso: '65%', estimada: '0,49', estimadaSub: '477 vacas ÷ 980 ha — subestima la presión',
+        real: '0,57', ha: '980 ha', capTxt: '862 EV · fórmula INTA por lluvia' };
+    }
+    const R = this.resumenRodeo(), C = this.state.calc || {};
+    const ha = parseFloat(C.ha) || 0;
+    const F = this.EV_FACTOR;
+    const ev = R.vacas * F['Vacas'] + R.vaq * F['Vaquillonas'] + R.terneros * F['Terneros'] + R.toros * F['Toros'] + R.nov * F['Novillos'] + R.otros * 1;
+    if (!ha) {
+      return { carga: '—', detalle: Math.round(ev).toLocaleString('es-AR') + ' EV en tu rodeo · cargá las hectáreas en la calculadora', margen: '—', margenSub: 'falta la superficie del campo', margenColor: '#7E9484',
+        usoTxt: 'sin superficie cargada', maxTxt: '—', uso: '0%', estimada: '—', estimadaSub: R.vacas + ' vacas · faltan las hectáreas', real: '—', ha: '—', capTxt: 'cargá las ha en la calculadora' };
+    }
+    const cap = ha * CAP, margen = cap - ev, uso = cap > 0 ? Math.min(100, (ev / cap) * 100) : 0;
+    const haTxt = Math.round(ha).toLocaleString('es-AR');
+    return {
+      carga: nf(ev / ha, 2), detalle: Math.round(ev).toLocaleString('es-AR') + ' EV sobre ' + haTxt + ' ha · capacidad 0,88 EV/ha (' + Math.round(cap).toLocaleString('es-AR') + ' EV)',
+      margen: (margen >= 0 ? '' : '-') + Math.abs(Math.round(margen)).toLocaleString('es-AR') + ' EV', margenSub: margen >= 0 ? 'lugar libre para más hacienda' : 'el campo está sobrecargado', margenColor: margen >= 0 ? '#7BCF9A' : '#E0876A',
+      usoTxt: Math.round(uso) + '% de la capacidad usada', maxTxt: Math.round(cap).toLocaleString('es-AR') + ' EV · máximo', uso: uso.toFixed(0) + '%',
+      estimada: nf(R.vacas / ha, 2), estimadaSub: R.vacas + ' vacas ÷ ' + haTxt + ' ha — subestima la presión',
+      real: nf(ev / ha, 2), ha: haTxt + ' ha', capTxt: Math.round(cap).toLocaleString('es-AR') + ' EV · referencia INTA 1.100 mm',
+    };
+  }
   resumenRodeo() {
     const A = this.state.animals || [];
     const c = (cat) => A.filter(a => a.cat === cat).length;
@@ -6005,7 +6035,7 @@ class Component extends DCLogic {
   computeMapa() {
     const arr = this.state.potreros;
     const totalHa = arr.reduce((a, b) => a + b.areaHa, 0);
-    const CAMPO = 980, CAP = 0.88;
+    const CAMPO = this.esCuenta() ? (parseFloat((this.state.calc || {}).ha) || 0) : 980, CAP = 0.88;
     const r1 = (x) => x.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const evPot = (p) => (parseFloat(p.animales) || 0) * (this.EV_FACTOR[p.categoria] || 1);
     const evTotalCap = totalHa * CAP;
@@ -6020,7 +6050,8 @@ class Component extends DCLogic {
       vacio: arr.length === 0,
       count: arr.length,
       totalHa: r1(totalHa),
-      pctCampo: totalHa > 0 ? Math.round((totalHa / CAMPO) * 100) + '%' : '0%',
+      pctCampo: totalHa > 0 && CAMPO > 0 ? Math.round((totalHa / CAMPO) * 100) + '%' : '0%',
+      campoTxt: CAMPO > 0 ? (totalHa > 0 ? Math.round((totalHa / CAMPO) * 100) + '%' : '0%') + ' de las ' + Math.round(CAMPO).toLocaleString('es-AR') + ' ha' : 'cargá las ha del campo en la calculadora',
       promHa: arr.length ? r1(totalHa / arr.length) : '0,0',
       evTotal: Math.round(evTotalCap).toLocaleString('es-AR'),
       animalesTot: Math.round(animalesTot).toLocaleString('es-AR'),
@@ -6108,7 +6139,7 @@ class Component extends DCLogic {
     </div>`;
     const nota = `<div style="font-size:11.5px;color:#7A6A38;background:#FBF6EA;border:1px solid #EFE2C4;border-radius:10px;padding:13px 15px;line-height:1.5"><b>EV = Equivalente Vaca</b> (vaca de 400 kg con cría, ~3.000 kg MS/año). Superficie geodésica exacta. Días de pastoreo y capacidad son estimaciones agronómicas orientativas (INTA) a validar a campo.</div>`;
     const el = this.reportShell('Mapa y potreros', m.count + ' potreros · ' + m.totalHa + ' ha relevadas', 'Balance forrajero del campo', m.balance + ' EV', m.balancePos ? '#7BCF9A' : '#E0876A', cards + tabla + nota);
-    this.generarPDF(el, 'Informe-Mapa-La-Esperanza.pdf');
+    this.generarPDF(el, 'Informe-Mapa-' + this.archivoCampo() + '.pdf');
   }
 
   componentDidMount() { try { if (location.hash === '#app') this.setState({ vista: 'app' }); } catch (e) {} this.aplicarDatos(); this.renderIcons(); this.fetchTC(); this.fetchPrecios(); this.fetchClima(); this.trabLoadEventos(); this.authInit(); this._eqTimer = setInterval(() => { if (this.state.active === 'trabajadores') this.loadEquipo(); }, 60000); document.addEventListener('visibilitychange', () => { if (this.state.empJornada && document.visibilityState === 'visible') { this.empWake(); this.empEnviar(true); } }); }
@@ -6183,8 +6214,12 @@ class Component extends DCLogic {
   ];
 
   lpBuildChart() {
-    const data = [3520,3650,3780,3900,4050,4180,4300,4400,4488];
-    const W = 360, H = 90, top = 8, bot = 10, min = 3000, max = 4700;
+    // Últimos 6 meses de la serie real del ternero (PRECIO_ARS, la misma que usa buildChart).
+    const data = (this.PRECIO_ARS || []).map(Number).filter(v => v > 0).slice(-6);
+    if (data.length < 2) data.push(data[0] || 1, data[0] || 1);
+    const W = 360, H = 90, top = 8, bot = 10;
+    const lo = Math.min(...data), hi = Math.max(...data), pad = ((hi - lo) || hi * 0.1) * 0.15;
+    const min = lo - pad, max = hi + pad;
     const pts = data.map((v,i) => [ (i/(data.length-1))*W, top + (1-(v-min)/(max-min))*(H-top-bot) ]);
     const linePoints = pts.map(p => p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
     let area = 'M '+pts[0][0].toFixed(1)+','+(H-bot);
@@ -6584,6 +6619,7 @@ class Component extends DCLogic {
       recria: this.state.recria,
       rec: this.computeRecria(),
       isForraje,
+      forr: this.computeForraje(),
       isEconomia,
       eco: this.computeEconomia(),
       isClima,
