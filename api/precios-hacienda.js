@@ -22,22 +22,24 @@ function urlDelDia(d) {
   return SOURCE_BASE + d.getUTCDate() + '-' + MESES[d.getUTCMonth()] + '-' + d.getUTCFullYear() + '/';
 }
 
-// Valores de referencia: rueda de Cañuelas del 10/12/2026 (vía Ruralnet) y
-// ternero/ternera del Índice Ternero Rosgan de noviembre 2026.
+// Valores de referencia: promedios del MAG Cañuelas del 14/12/2026 (Ganadería y
+// Negocios) para MEJ, novillito, vaquillona, vaca buena y toro; el resto sigue con
+// la rueda del 10/12 (en el 14/12 cambió el lote de referencia) y ternero/ternera
+// del Índice Ternero Rosgan de noviembre 2026.
 // Se usan solo si la fuente no responde. Actualizalos junto con DATOS-REALES.
-const REFERENCIA_FECHA = '2026-12-10';
+const REFERENCIA_FECHA = '2026-12-14';
 const REFERENCIA = [
   { id: 'ternero',     label: 'Ternero',        precio: 5797, peso: 170 },
   { id: 'ternera',     label: 'Ternera',        precio: 5500, peso: 160 },
-  { id: 'mej',         label: 'MEJ',            precio: 3849, peso: 340 },
-  { id: 'novillito',   label: 'Novillito',      precio: 4502, peso: 300 },
+  { id: 'mej',         label: 'MEJ',            precio: 4187, peso: 340 },
+  { id: 'novillito',   label: 'Novillito',      precio: 4722, peso: 300 },
   { id: 'novillo_liv', label: 'Novillo liviano', precio: 3422, peso: 410 },
   { id: 'novillo_pes', label: 'Novillo pesado',  precio: 3552, peso: 490 },
-  { id: 'vaquillona',  label: 'Vaquillona',     precio: 4344, peso: 330 },
-  { id: 'vaca_buena',  label: 'Vaca buena',     precio: 3144, peso: 420 },
+  { id: 'vaquillona',  label: 'Vaquillona',     precio: 4643, peso: 330 },
+  { id: 'vaca_buena',  label: 'Vaca buena',     precio: 3168, peso: 420 },
   { id: 'vaca',        label: 'Vaca (refugo)',  precio: 3003, peso: 430 },
   { id: 'conserva',    label: 'Conserva',       precio: 2608, peso: 400 },
-  { id: 'toro',        label: 'Toro',           precio: 3437, peso: 650 },
+  { id: 'toro',        label: 'Toro',           precio: 3504, peso: 650 },
 ];
 
 // Categoría -> cómo reconocer la fila de la tabla (orden importa: lo más

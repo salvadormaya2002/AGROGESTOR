@@ -55,6 +55,14 @@
     .ag-c-pot { grid-column:1; grid-row:3; }
     .ag-c-edad { grid-column:2; grid-row:3; text-align:right !important; }
     .ag-only-sm { display:inline !important; }
+    .ag-ini-acc { width:100%; }
+    .ag-ini-acc > button { flex:1 1 0; justify-content:center; }
+    .ag-ini-grid { grid-template-columns:minmax(0, 1fr) !important; }
+    .ag-ini-left { order:2; }
+    .ag-ini-right { order:1; }
+    .ag-ini-eco { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:16px !important; padding:18px !important; }
+    .ag-ini-eco > div:nth-child(3) { border-left:0 !important; padding-left:0 !important; }
+    .ag-ini-eco > div > div:last-child { font-size:19px !important; overflow-wrap:anywhere; }
   }
   .ag-only-sm { display:none; }
   @media (max-width: 420px) {
@@ -757,13 +765,13 @@
           <div>
             <div style="display:flex; align-items:center; gap:9px;">
               <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">{{ ini.campoNombre }}</span>
-              <sc-if value="{{ ini.campoChipVer }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex; align-items:center; gap:5px; padding:3px 9px; background:#EAF1EA; color:#2E6B43; border-radius:20px; font-size:11.5px; font-weight:600;"><i data-lucide="map-pin" style="width:12px; height:12px;"></i> {{ ini.campoChip }}</span></sc-if>
+              <sc-if value="{{ ini.campoChipVer }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex; align-items:center; gap:5px; padding:3px 9px; background:#EAF1EA; color:#2E6B43; border-radius:20px; font-size:12px; font-weight:600;"><i data-lucide="map-pin" style="width:12px; height:12px;"></i> {{ ini.campoChip }}</span></sc-if>
             </div>
-            <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">{{ ini.campoSub }}</div>
+            <div style="font-size:13.5px; color:#5E6B5E; margin-top:7px;">{{ ini.campoSub }}</div>
           </div>
-          <div style="display:flex; gap:9px;">
-            <button onClick="{{ goCalendario }}" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#3A4A40;" style-hover="border-color:#2E6B43; color:#2E6B43;"><i data-lucide="calendar-plus" style="width:16px;height:16px;"></i> Nuevo evento</button>
-            <button onClick="{{ goRodeoAdd }}" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; box-shadow:0 3px 10px rgba(46,107,67,.25);" style-hover="background:#256038;"><i data-lucide="plus" style="width:16px;height:16px;"></i> Registrar animal</button>
+          <div class="ag-ini-acc" style="display:flex; gap:9px;">
+            <button onClick="{{ goCalendario }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 16px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#3A4A40;" style-hover="border-color:#2E6B43; color:#2E6B43;"><i data-lucide="calendar-plus" style="width:16px;height:16px;"></i> Nuevo evento</button>
+            <button onClick="{{ goRodeoAdd }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; box-shadow:0 3px 10px rgba(46,107,67,.25);" style-hover="background:#256038;"><i data-lucide="plus" style="width:16px;height:16px;"></i> Registrar animal</button>
           </div>
         </div>
 
@@ -793,7 +801,7 @@
                   <div style="padding:7px 0; border-bottom:1px solid #F2F0E7;">
                     <div style="font-size:13px; font-weight:600; color:#1F2A22;">{{ sa.titulo }} <span style="font-weight:500; color:#6B7568;">· {{ sa.cuando }}</span></div>
                     <div style="font-size:12.5px; color:#5E6B5E; margin-top:2px;">{{ sa.detalle }}</div>
-                    <sc-if value="{{ sa.conUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ sa.url }}" target="_blank" rel="noopener" style="font-size:11.5px; color:#2E6B43;">{{ sa.fuente }}</a></sc-if>
+                    <sc-if value="{{ sa.conUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ sa.url }}" target="_blank" rel="noopener" style="display:inline-block; padding:6px 0; font-size:12px; color:#2E6B43;">{{ sa.fuente }}</a></sc-if>
                   </div>
                 </sc-for>
               </div>
@@ -805,7 +813,7 @@
                   <div style="padding:7px 0; border-bottom:1px solid #F2F0E7;">
                     <div style="font-size:13px; font-weight:600; color:#1F2A22;">{{ nv.titulo }}</div>
                     <div style="font-size:12.5px; color:#5E6B5E; margin-top:2px;">{{ nv.resumen }}</div>
-                    <div style="font-size:11.5px; color:#6B7568; margin-top:2px;">{{ nv.fecha }} · <sc-if value="{{ nv.conUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ nv.url }}" target="_blank" rel="noopener" style="color:#2E6B43;">{{ nv.fuente }}</a></sc-if></div>
+                    <div style="font-size:12px; color:#6B7568; margin-top:2px;">{{ nv.fecha }} · <sc-if value="{{ nv.conUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ nv.url }}" target="_blank" rel="noopener" style="display:inline-block; padding:6px 0; color:#2E6B43;">{{ nv.fuente }}</a></sc-if></div>
                   </div>
                 </sc-for>
               </div>
@@ -814,51 +822,51 @@
         </section>
 
         <!-- KPI row -->
-        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px;">
+        <div class="ag-kpi" style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px;">
 
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
             <div style="display:flex; align-items:center; justify-content:space-between;">
-              <span style="font-size:12.5px; font-weight:600; color:#8A9389;">{{ ini.vacasLabel }}</span>
+              <span style="font-size:12.5px; font-weight:600; color:#5E6B5E;">{{ ini.vacasLabel }}</span>
               <span style="width:30px; height:30px; border-radius:8px; background:#EAF1EA; display:flex; align-items:center; justify-content:center;"><i data-lucide="beef" style="width:16px; height:16px; color:#2E6B43;"></i></span>
             </div>
             <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.vacas }}</div>
-            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:#8A9389;"><i data-lucide="beef" style="width:13px;height:13px;"></i> {{ ini.cabezasTxt }} <span style="color:#A6AC9E;">{{ ini.cabezasSub }}</span></div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:#5E6B5E;"><i data-lucide="beef" style="width:13px;height:13px;"></i> {{ ini.cabezasTxt }} <span style="color:#6B7568;">{{ ini.cabezasSub }}</span></div>
           </div>
 
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
             <div style="display:flex; align-items:center; justify-content:space-between;">
-              <span style="font-size:12.5px; font-weight:600; color:#8A9389;">Tasa de preñez</span>
+              <span style="font-size:12.5px; font-weight:600; color:#5E6B5E;">Tasa de preñez</span>
               <span style="width:30px; height:30px; border-radius:8px; background:#FBEFD8; display:flex; align-items:center; justify-content:center;"><i data-lucide="heart-pulse" style="width:16px; height:16px; color:#B9852A;"></i></span>
             </div>
-            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.prenez }}<span style="font-size:19px; color:#A6AC9E;">{{ ini.prenezUnit }}</span></div>
-            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.prenezColor }};"><i data-lucide="{{ ini.prenezIcon }}" style="width:13px;height:13px;"></i> {{ ini.prenezSub }} <span style="color:#A6AC9E;">{{ ini.prenezSub2 }}</span></div>
+            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.prenez }}<span style="font-size:19px; color:#6B7568;">{{ ini.prenezUnit }}</span></div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.prenezColor }};"><i data-lucide="{{ ini.prenezIcon }}" style="width:13px;height:13px;"></i> {{ ini.prenezSub }} <span style="color:#6B7568;">{{ ini.prenezSub2 }}</span></div>
           </div>
 
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
             <div style="display:flex; align-items:center; justify-content:space-between;">
-              <span style="font-size:12.5px; font-weight:600; color:#8A9389;">Resultado neto</span>
+              <span style="font-size:12.5px; font-weight:600; color:#5E6B5E;">Resultado neto</span>
               <span style="width:30px; height:30px; border-radius:8px; background:#EAF1EA; display:flex; align-items:center; justify-content:center;"><i data-lucide="trending-up" style="width:16px; height:16px; color:#2E6B43;"></i></span>
             </div>
             <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.neto }}</div>
-            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.netoColor }};"><i data-lucide="{{ ini.netoIcon }}" style="width:13px;height:13px;"></i> {{ ini.netoSub }} <span style="color:#A6AC9E;">{{ ini.netoSub2 }}</span></div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.netoColor }};"><i data-lucide="{{ ini.netoIcon }}" style="width:13px;height:13px;"></i> {{ ini.netoSub }} <span style="color:#6B7568;">{{ ini.netoSub2 }}</span></div>
           </div>
 
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
             <div style="display:flex; align-items:center; justify-content:space-between;">
-              <span style="font-size:12.5px; font-weight:600; color:#8A9389;">Alertas activas</span>
+              <span style="font-size:12.5px; font-weight:600; color:#5E6B5E;">Alertas activas</span>
               <span style="width:30px; height:30px; border-radius:8px; background:#F6E2D9; display:flex; align-items:center; justify-content:center;"><i data-lucide="triangle-alert" style="width:16px; height:16px; color:#C25738;"></i></span>
             </div>
             <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:32px; color:#1F2A22; margin-top:10px; line-height:1;">{{ ini.alertasN }}</div>
-            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.alertasColor }};"><i data-lucide="clock" style="width:13px;height:13px;"></i> {{ ini.alertasSub }} <span style="color:#A6AC9E;">{{ ini.alertasSub2 }}</span></div>
+            <div style="display:flex; align-items:center; gap:5px; margin-top:9px; font-size:12px; color:{{ ini.alertasColor }};"><i data-lucide="clock" style="width:13px;height:13px;"></i> {{ ini.alertasSub }} <span style="color:#6B7568;">{{ ini.alertasSub2 }}</span></div>
           </div>
 
         </div>
 
         <!-- main grid -->
-        <div style="display:grid; grid-template-columns:1.55fr 1fr; gap:16px; align-items:start;">
+        <div class="ag-ini-grid" style="display:grid; grid-template-columns:1.55fr 1fr; gap:16px; align-items:start;">
 
           <!-- left column -->
-          <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="ag-ini-left" style="display:flex; flex-direction:column; gap:16px;">
 
             <!-- price card -->
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
@@ -866,14 +874,14 @@
                 <div>
                   <div style="display:flex; align-items:center; gap:8px;">
                     <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15.5px; color:#1F2A22;">Precio del ternero</span>
-                    <span style="font-size:11px; color:#A6AC9E;">· últimos 12 meses</span>
+                    <span style="font-size:12px; color:#6B7568;">· últimos 12 meses</span>
                   </div>
                   <div style="display:flex; align-items:baseline; gap:10px; margin-top:9px;">
                     <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:27px; color:#1F2A22; letter-spacing:-.01em;">{{ tern.precio }}</span>
-                    <span style="font-size:13px; color:#8A9389;">/kg</span>
+                    <span style="font-size:13px; color:#5E6B5E;">/kg</span>
                     <span style="display:inline-flex; align-items:center; gap:3px; padding:2px 8px; background:{{ tern.bgApp }}; color:{{ tern.colorApp }}; border-radius:20px; font-size:12px; font-weight:700; font-family:'IBM Plex Mono',monospace;"><i data-lucide="{{ tern.icono }}" style="width:12px;height:12px;"></i> {{ tern.pct }}</span>
                   </div>
-                  <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#A6AC9E; margin-top:4px;">{{ tern.fuente }}</div>
+                  <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B7568; margin-top:4px;">{{ tern.fuente }}</div>
                 </div>
               </div>
 
@@ -891,7 +899,7 @@
                 <polyline points="{{ linePoints }}" fill="none" stroke="#2E6B43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
                 <circle cx="{{ lastX }}" cy="{{ lastY }}" r="5" fill="#fff" stroke="#2E6B43" stroke-width="2.5"></circle>
               </svg>
-              <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#B0B5A8; margin-top:2px;">
+              <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B7568; margin-top:2px;">
                 <sc-for list="{{ tern.meses }}" as="tm" hint-placeholder-count="12"><span>{{ tm.mes }}</span></sc-for>
               </div>
 
@@ -899,7 +907,7 @@
               <div style="display:flex; align-items:center; gap:9px; margin-top:14px; padding:11px 14px; background:#EAF1EA; border-radius:11px;">
                 <i data-lucide="circle-check" style="width:17px; height:17px; color:#2E8B57; flex:none;"></i>
                 <span style="font-size:13px; color:#2E6B43; font-weight:600;">{{ ini.usabasTxt }}</span>
-                <span style="font-size:12px; color:#5E8068; margin-left:auto;">{{ ini.usabasSub }}</span>
+                <span style="font-size:12px; color:#3F6A4E; margin-left:auto;">{{ ini.usabasSub }}</span>
               </div>
               </sc-if>
             </div>
@@ -908,7 +916,7 @@
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
                 <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15.5px; color:#1F2A22;">Composición del rodeo</span>
-                <span style="font-size:12px; color:#A6AC9E;">{{ ini.cabezasTxt }}</span>
+                <span style="font-size:12px; color:#6B7568;">{{ ini.cabezasTxt }}</span>
               </div>
               <sc-if value="{{ ini.compVacio }}" hint-placeholder-val="{{ false }}">
                 <div style="font-size:13px; color:#6B7568; line-height:1.5;">Cargá tu rodeo para ver acá cuántas vacas, terneros, vaquillonas y toros tenés.</div>
@@ -917,7 +925,7 @@
               <div style="display:flex; flex-direction:column; gap:14px;">
                 <sc-for list="{{ ini.comp }}" as="c" hint-placeholder-count="4">
                 <div>
-                  <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;"><span style="font-weight:600; color:#3A4A40;">{{ c.nombre }} <span style="font-weight:500; color:#A6AC9E;">{{ c.extra }}</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#8A9389;">{{ c.n }}</span></div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;"><span style="font-weight:600; color:#3A4A40;">{{ c.nombre }} <span style="font-weight:500; color:#6B7568;">{{ c.extra }}</span></span><span style="font-family:'IBM Plex Mono',monospace; color:#5E6B5E;">{{ c.n }}</span></div>
                   <div style="height:9px; background:#F0EEE4; border-radius:6px; overflow:hidden;"><div style="height:100%; width:{{ c.w }}; background:{{ c.color }}; border-radius:6px;"></div></div>
                 </div>
                 </sc-for>
@@ -927,13 +935,13 @@
           </div>
 
           <!-- right column -->
-          <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="ag-ini-right" style="display:flex; flex-direction:column; gap:16px;">
 
             <!-- alerts -->
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
                 <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15.5px; color:#1F2A22;">Alertas prioritarias</span>
-                <span style="display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; background:#F6E2D9; color:#C25738; border-radius:10px; font-size:11px; font-weight:700;">{{ ini.alertasN }}</span>
+                <span style="display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; background:#F6E2D9; color:#C25738; border-radius:10px; font-size:12px; font-weight:700;">{{ ini.alertasN }}</span>
               </div>
               <sc-if value="{{ ini.alertasVacio }}" hint-placeholder-val="{{ false }}">
                 <div style="font-size:13px; color:#6B7568; margin-bottom:10px;">Sin alertas todavía. Cuando cargues tu rodeo y tus datos, acá van a aparecer los avisos de tu campo.</div>
@@ -944,7 +952,7 @@
                   <i data-lucide="{{ a.icon }}" style="width:17px; height:17px; color:{{ a.color }}; flex:none; margin-top:1px;"></i>
                   <div style="flex:1;">
                     <div style="font-size:13px; font-weight:600; color:#1F2A22;">{{ a.titulo }}</div>
-                    <div style="font-size:11.5px; color:#7C8579; margin-top:2px;">{{ a.sub }}</div>
+                    <div style="font-size:12px; color:#5E6B5E; margin-top:2px;">{{ a.sub }}</div>
                   </div>
                 </div>
                 </sc-for>
@@ -955,7 +963,7 @@
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
                 <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15.5px; color:#1F2A22;">Próximos eventos</span>
-                <i data-lucide="calendar" style="width:16px; height:16px; color:#A6AC9E;"></i>
+                <i data-lucide="calendar" style="width:16px; height:16px; color:#6B7568;"></i>
               </div>
               <sc-if value="{{ ini.eventosVacio }}" hint-placeholder-val="{{ false }}">
                 <div style="font-size:13px; color:#6B7568;">Sin eventos todavía.</div>
@@ -963,8 +971,8 @@
               <div style="display:flex; flex-direction:column;">
                 <sc-for list="{{ ini.eventos }}" as="ev" hint-placeholder-count="3">
                 <div style="display:flex; align-items:center; gap:13px; padding:11px 0; border-bottom:1px solid #F0EEE4;">
-                  <div style="width:42px; flex:none; text-align:center;"><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; color:#2E6B43; line-height:1;">{{ ev.dia }}</div><div style="font-size:10px; color:#A6AC9E; text-transform:uppercase; letter-spacing:.05em;">{{ ev.mes }}</div></div>
-                  <div style="flex:1;"><div style="font-size:13px; font-weight:600; color:#1F2A22;">{{ ev.titulo }}</div><div style="font-size:11.5px; color:#8A9389; margin-top:1px;">{{ ev.sub }}</div></div>
+                  <div style="width:42px; flex:none; text-align:center;"><div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; color:#2E6B43; line-height:1;">{{ ev.dia }}</div><div style="font-size:12px; color:#6B7568; text-transform:uppercase; letter-spacing:.05em;">{{ ev.mes }}</div></div>
+                  <div style="flex:1;"><div style="font-size:13px; font-weight:600; color:#1F2A22;">{{ ev.titulo }}</div><div style="font-size:12px; color:#5E6B5E; margin-top:1px;">{{ ev.sub }}</div></div>
                 </div>
                 </sc-for>
               </div>
@@ -974,7 +982,7 @@
         </div>
 
         <!-- economy strip -->
-        <div style="background:#192821; border-radius:16px; padding:20px 24px; margin-top:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+        <div class="ag-ini-eco" style="background:#192821; border-radius:16px; padding:20px 24px; margin-top:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
           <div>
             <div style="font-size:12px; color:#7E9484; font-weight:600;">Ingreso bruto</div>
             <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; color:#fff; margin-top:6px;">{{ ini.ingreso }}</div>
@@ -3201,13 +3209,13 @@ class Component extends DCLogic {
     authMsg: '',
     authBusy: false,
     authNeedsConfirm: false,
-    authNombre: '', authCodigo: '',
+    authNombre: '', authCodigo: '', authPideCodigo: false,
     rol: null, miembro: null,
     equipo: [], equipoCodigo: '', equipoSel: null, equipoRecorrido: [], equipoCopiado: false,
     lluvias: [], lluFecha: '', lluMm: '', lluAviso: '', empLluMm: '', empLluAviso: '', empLluBusy: false,
     empJornada: false, empPos: null, empUltimoEnvio: null, empMsg: '', empTipo: 'Parición', empCaravana: '', empNota: '', empAviso: '', empBusy: false,
     chatMsgs: [
-      { rol: 'ia', texto: '¡Hola! Soy tu asistente ganadero. Preguntame sobre manejo, sanidad, reproducción, forraje o el precio de la hacienda. Estoy al tanto de los datos de La Esperanza.' },
+      { rol: 'ia', saludo: true, texto: '¡Hola! Soy tu asistente ganadero. Preguntame sobre manejo, sanidad, reproducción, forraje o el precio de la hacienda. Estoy al tanto de los datos de La Esperanza.' },
     ],
     chatInput: '',
     chatCargando: false,
@@ -3277,7 +3285,7 @@ class Component extends DCLogic {
   // Los cargan los agentes de la oficina (Lucía: precios, ternero y dólar; Sofía: clima y sanidad; Tomás: novedades).
   // Se reemplaza SOLO la línea entre las dos marcas, con JSON válido y la misma forma.
   /* DATOS-REALES:INICIO */
-  DATOS = {"actualizado":"2026-12-15T21:49:31.776Z","precios":{"fecha":"2026-12-14","fuente":"MAG Cañuelas (vía Ganadería y Negocios)","url":"https://ganaderiaynegocios.com/precios-mercado-agroganadero-canuelas/","categorias":{"ternera":3200,"mej":4187,"novillito":4722,"novillo_liv":4532,"novillo_pes":4404,"vaquillona":4643,"vaca_buena":3168,"conserva":2190,"toro":3504}},"ternero":{"fecha":"2026-11-11","fuente":"Índice Ternero Rosgan (BCR; Infobae; Pregonando)","meses":["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],"serie":[6809,6410,6285,5758,6211,6187,6135,5759,5797]},"dolar":{"fecha":"2026-12-15","fuente":"Ámbito (cierre)","oficial":1650,"blue":1705,"mep":1661.23},"clima":{"fecha":null,"zona":"","resumen":"","alertas":[],"fuente":""},"sanidad":{"fecha":null,"items":[]},"novedades":{"fecha":"2026-12-11T20:43:05.575Z","items":[{"titulo":"Cupo de carne a EE.UU. y Hilton 2027: piden un año exportando","resumen":"La Resolución 252/26 exige experiencia exportadora propia también a los proyectos conjuntos; la inscripción para 2027 abrió el 11/12 por 15 días. Puede concentrar los cupos en menos frigoríficos que compran novillo pesado.","fuente":"Noticias AgroPecuarias","url":"https://www.noticiasagropecuarias.com/2026/12/11/exportaciones-de-carne-el-gobierno-endurecio-los-requisitos-para-acceder-a-los-cupos-de-estados-unidos-y-europa/","fecha":"2026-12-11"},{"titulo":"Se afirma la retención: las hembras bajaron al 42,9% de la faena","resumen":"En noviembre la faena de hembras fue 42,9% contra 48,3% un año atrás (Consorcio ABC). Más vientres guardados hoy es más terneros en 2027-28: dato clave para planificar cría y precio futuro del ternero.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/se-consolida-la-retencion-de-vientres-en-un-ano-la-faena-de-hembras-cayo-del-483-al-429/","fecha":"2026-12-10"},{"titulo":"Carne al mostrador: +45% en un año y diciembre sin saltos","resumen":"Según el IPCVA la carne subió 45,4% interanual y bajó 0,3% en noviembre; se espera estabilidad para las fiestas. Un consumo frenado le pone techo a la suba de la hacienda de consumo.","fuente":"iProfesional","url":"https://iprofesional.com/economia/471834-precio-carne-hoy-cuanto-cuesta-corte-baja-donde-conviene-comprarlo-diciembre-2026","fecha":"2026-12-11"},{"titulo":"INTA Entre Ríos achica su extensión rural","resumen":"Pasó de más de 350 a 240 agentes y de 77 a 16 extensionistas; el norte entrerriano perdió tres técnicos ganaderos. Menos asistencia técnica pública para el productor chico y mediano de la provincia.","fuente":"Elonce","url":"https://www.elonce.com/sociedad/inta-entre-rios-reduccion-de-personal-reestructuracion-y-desafios-para-2027.htm","fecha":"2026-12-10"},{"titulo":"Juramento pide terminar por ley con la media res","resumen":"Miguel de Achával planteó en Agro Management 2026 que el fin de la media res es un tema de inocuidad y debe ser obligatorio. Si avanza, cambia la logística y los costos de la cadena de consumo interno.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/el-fin-de-la-media-res-es-un-tema-de-inocuidad-tiene-que-imponerse-por-ley/","fecha":"2026-12-10"}]}};
+  DATOS = {"actualizado":"2026-12-16T21:49:32.428Z","precios":{"fecha":"2026-12-15","fuente":"MAG Cañuelas (vía Ganadería y Negocios)","url":"https://ganaderiaynegocios.com/precios-mercado-agroganadero-canuelas/","categorias":{"ternera":3200,"mej":4152,"novillito":4527,"novillo_liv":4079,"novillo_pes":3940,"vaquillona":3766,"vaca_buena":3008,"vaca":2638,"conserva":2641,"toro":3342}},"ternero":{"fecha":"2026-11-11","fuente":"Índice Ternero Rosgan (BCR; Infobae; Pregonando)","meses":["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],"serie":[6809,6410,6285,5758,6211,6187,6135,5759,5797]},"dolar":{"fecha":"2026-12-16","fuente":"Ámbito (cierre)","oficial":1645,"blue":1700,"mep":1653.97},"clima":{"fecha":"2026-12-16T20:45:47.996Z","zona":"Gualeguaychú, Entre Ríos","resumen":"Mié 16 sin lluvia, 16 a 30 °C; jue 17 el más caluroso (33 °C) con tormentas aisladas a la noche en el sur. Vie 18 y sáb 19 tormentas aisladas (10-40%), máx. ~30 °C; dom 20 mejora con ráfagas de 42-50 km/h.","alertas":[],"fuente":"SMN (vía Elonce 15/12 y GualeDigital 16/12)"},"sanidad":{"fecha":"2026-12-16T20:45:47.996Z","items":[{"titulo":"Veterinario acreditado 2027: cerró el plazo","cuando":"cerró el 15/12/2026","detalle":"Elegir vacunador para la 1ª campaña 2027 vencía el 15/12 (SIGTrámites). Para cambiarlo ahora, ir a la oficina local de Senasa; sin elección vacuna el ente sanitario.","fuente":"Senasa, Disp. 27/2026 (Agrofy News, 15/10/2026)","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"1ª campaña 2027 aftosa y brucelosis (ER y BA)","cuando":"fecha oficial sin publicar","detalle":"Senasa todavía no publicó el inicio. Fucofa anticipó marzo a mayo de 2027 en Entre Ríos; en 2026 ER y BA arrancaron el 2 y 9 de marzo. Brucelosis: terneras de 3 a 8 meses.","fuente":"Fucofa (Dos Florines, 24/7/2026); Senasa Res. 711/2025 (Infocampo)","url":"https://dosflorines.com.ar/termino-en-entre-rios-la-vacunacion-contra-aftosa-de-2026-con-incertidumbre-y-senales-de-alerta/"},{"titulo":"Terneros nacidos desde julio sin aftosa","cuando":"hasta la 1ª campaña 2027","detalle":"Los nacidos después del 10/7 quedaron sin campaña oficial; la vacunación voluntaria de Fucofa cerró el 27/11. Revisarlo con el veterinario del campo.","fuente":"Fucofa (Examedia, 1/11/2026)","url":"https://examedia.com.ar/portada/analisis/585-fucofa-vacunacion-voluntaria-terneros-noviembre"},{"titulo":"Vacunas: retiro y actas con el nuevo esquema","cuando":"desde la 1ª campaña 2027","detalle":"Las vacunas se retiran del depósito de frío dentro de las 24 h previas; el veterinario registra el acta en el sistema oficial dentro de los 7 días.","fuente":"Senasa, Disp. 27/2026 y Res. 201/2026","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"Garrapata: nuevo plan nacional","cuando":"vigente (Res. 655/2026)","detalle":"Detección de garrapata en tropas obliga a bioensayo garrapaticida; en zona de resguardo se notifica todo hallazgo y se controla el ingreso de tropas.","fuente":"Senasa Res. 655/2026 (La Gaceta, 25/7/2026)","url":"https://www.lagaceta.com.ar/nota/1146911/rural/nuevo-plan-para-controlar-erradicar-garrapata-bovino.html"}]},"novedades":{"fecha":"2026-12-11T20:43:05.575Z","items":[{"titulo":"Cupo de carne a EE.UU. y Hilton 2027: piden un año exportando","resumen":"La Resolución 252/26 exige experiencia exportadora propia también a los proyectos conjuntos; la inscripción para 2027 abrió el 11/12 por 15 días. Puede concentrar los cupos en menos frigoríficos que compran novillo pesado.","fuente":"Noticias AgroPecuarias","url":"https://www.noticiasagropecuarias.com/2026/12/11/exportaciones-de-carne-el-gobierno-endurecio-los-requisitos-para-acceder-a-los-cupos-de-estados-unidos-y-europa/","fecha":"2026-12-11"},{"titulo":"Se afirma la retención: las hembras bajaron al 42,9% de la faena","resumen":"En noviembre la faena de hembras fue 42,9% contra 48,3% un año atrás (Consorcio ABC). Más vientres guardados hoy es más terneros en 2027-28: dato clave para planificar cría y precio futuro del ternero.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/se-consolida-la-retencion-de-vientres-en-un-ano-la-faena-de-hembras-cayo-del-483-al-429/","fecha":"2026-12-10"},{"titulo":"Carne al mostrador: +45% en un año y diciembre sin saltos","resumen":"Según el IPCVA la carne subió 45,4% interanual y bajó 0,3% en noviembre; se espera estabilidad para las fiestas. Un consumo frenado le pone techo a la suba de la hacienda de consumo.","fuente":"iProfesional","url":"https://iprofesional.com/economia/471834-precio-carne-hoy-cuanto-cuesta-corte-baja-donde-conviene-comprarlo-diciembre-2026","fecha":"2026-12-11"},{"titulo":"INTA Entre Ríos achica su extensión rural","resumen":"Pasó de más de 350 a 240 agentes y de 77 a 16 extensionistas; el norte entrerriano perdió tres técnicos ganaderos. Menos asistencia técnica pública para el productor chico y mediano de la provincia.","fuente":"Elonce","url":"https://www.elonce.com/sociedad/inta-entre-rios-reduccion-de-personal-reestructuracion-y-desafios-para-2027.htm","fecha":"2026-12-10"},{"titulo":"Juramento pide terminar por ley con la media res","resumen":"Miguel de Achával planteó en Agro Management 2026 que el fin de la media res es un tema de inocuidad y debe ser obligatorio. Si avanza, cambia la logística y los costos de la cadena de consumo interno.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/el-fin-de-la-media-res-es-un-tema-de-inocuidad-tiene-que-imponerse-por-ley/","fecha":"2026-12-10"}]}};
   /* DATOS-REALES:FIN */
 
   aplicarDatos() {
@@ -3602,9 +3610,17 @@ class Component extends DCLogic {
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
       pagebreak: { mode: ['css', 'legacy'] },
     };
+    const fallo = () => {
+      // Sin señal (o la librería no cargó): avisar en vez de no hacer nada.
+      try { stage.remove(); } catch (e) {} try { backdrop.remove(); } catch (e) {}
+      tag.textContent = 'No se pudo armar el PDF, probá con señal';
+      tag.setAttribute('role', 'alert');
+      tag.style.background = '#8A3B2A';
+      setTimeout(() => { try { tag.remove(); } catch (e) {} }, 4500);
+    };
     const run = () => {
-      if (!window.html2pdf) { cleanup(); return; }
-      window.html2pdf().set(opts).from(el).save().then(() => setTimeout(cleanup, 200)).catch(() => cleanup());
+      if (!window.html2pdf) { fallo(); return; }
+      window.html2pdf().set(opts).from(el).save().then(() => setTimeout(cleanup, 200)).catch(() => fallo());
     };
     // pequeño respiro para que el navegador haga layout antes de capturar
     setTimeout(run, 150);
@@ -4926,7 +4942,7 @@ class Component extends DCLogic {
       const msgs = this.state.chatMsgs
         .filter(m => m.rol === 'user' || m.rol === 'ia')
         .slice(-8)
-        .map(m => ({ role: m.rol === 'user' ? 'user' : 'assistant', content: m.texto }));
+        .map(m => ({ role: m.rol === 'user' ? 'user' : 'assistant', content: m.saludo ? this.saludoIA() : m.texto }));
       msgs.push({ role: 'user', content: pregunta });
       const resp = await window.claude.complete({ system: contexto, messages: msgs, max_tokens: 700 });
       this.setState(s => ({ chatMsgs: s.chatMsgs.concat([{ rol: 'ia', texto: resp }]), chatCargando: false }), () => this.chatScroll());
@@ -4958,6 +4974,12 @@ class Component extends DCLogic {
   // ===== Cuenta real vs. demo =====
   // Con sesión iniciada (no modo local) todo sale de los datos de la cuenta: nada de campo de ejemplo.
   esCuenta() { return !!(this.state.authUser && !this.state.localMode); }
+  saludoIA() {
+    const base = '¡Hola! Soy tu asistente ganadero. Preguntame sobre manejo, sanidad, reproducción, forraje o el precio de la hacienda.';
+    if (!this.esCuenta()) return base + ' Estoy al tanto de los datos de La Esperanza.';
+    const nom = (this.state.campoNombre || '').trim();
+    return base + (nom ? ' Estoy al tanto de los datos de ' + nom + '.' : ' Estoy al tanto de los datos de tu campo.');
+  }
   // Nombre del campo para PDF y rótulos: con cuenta, el de la cuenta; sin cuenta, el campo de ejemplo.
   nombreCampo() { return this.esCuenta() ? ((this.state.campoNombre || '').trim() || 'Mi campo') : 'Establecimiento La Esperanza'; }
   archivoCampo() { return this.nombreCampo().replace(/^Establecimiento\s+/i, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'Mi-campo'; }
@@ -5253,7 +5275,7 @@ class Component extends DCLogic {
     let local = false; try { local = localStorage.getItem('agrogestor_modo_local') === '1'; } catch (e) {}
     if (!s && local) { this.setState({ authChecking: false }); this.entrarModoLocal(); return; }
     this.setState(s ? { ...this.EMPTY_DATA, authUser: s.user, authChecking: false } : { authUser: null, authChecking: false });
-    if (s) this.afterLogin();
+    if (s) this.afterLogin(); else this.leerCodigoPendiente();
   }
   entrarModoLocal() {
     let data = null;
@@ -5623,10 +5645,12 @@ class Component extends DCLogic {
         // Sin copia: pantalla vacía bloqueada para guardar, así nunca pisa la nube.
         this._cloudLoaded = false;
         this.setState({ ...this.EMPTY_DATA, syncEstado: 'offline-vacio' });
+        this._cargaPendiente = true;
       }
       this._loadRetry = setTimeout(() => this.loadCloudData(), 15000);
       return;
     }
+    this._cargaPendiente = false;
     let applied = data ? { lluvias: [], ...data } : this.EMPTY_DATA;
     let pendiente = false;
     if (backup && backup.pendiente && backup.data) { applied = { lluvias: [], ...backup.data }; pendiente = true; }
@@ -5667,6 +5691,20 @@ class Component extends DCLogic {
     clearTimeout(this._cloudTimer);
     this._cloudTimer = setTimeout(() => this.persistCloud(), 1000);
   }
+  escucharRed() {
+    // Aviso 'Sin señal' apenas el celular pierde la red, y subida inmediata al volver (sin esperar los 15 s).
+    window.addEventListener('offline', () => {
+      if (!this.state.authUser || this.state.localMode) return;
+      if (this.state.syncEstado === 'ok') this.setState({ syncEstado: this._cloudLoaded ? 'offline' : 'offline-vacio' });
+    });
+    window.addEventListener('online', () => {
+      if (!this.state.authUser || this.state.localMode) return;
+      clearTimeout(this._saveRetry); clearTimeout(this._loadRetry);
+      if (!this._cloudLoaded || this._cargaPendiente) { this.loadCloudData(); return; } // releer la nube (si hay copia pendiente, loadCloudData la sube)
+      const sinCambios = JSON.stringify(this.cloudSnapshot()) === this._lastCloudSnap;
+      if (sinCambios) this.setState({ syncEstado: 'ok' }); else this.persistCloud();
+    });
+  }
   async persistCloud() {
     const snap = this.cloudSnapshot();
     const str = JSON.stringify(snap);
@@ -5674,6 +5712,7 @@ class Component extends DCLogic {
     if (!this.state.localMode && !this._cloudLoaded) return; // nunca guardar sin haber leído la nube o la copia
     if (this.state.localMode) { this._lastCloudSnap = str; try { localStorage.setItem('agrogestor_local_data', str); } catch (e) {} return; }
     try { localStorage.setItem(this.backupKey(), JSON.stringify({ pendiente: true, data: snap, t: Date.now() })); } catch (e) {}
+    if (navigator.onLine === false) { if (this.state.syncEstado !== 'offline') this.setState({ syncEstado: 'offline' }); return; } // se sube en el evento 'online'
     const DB = await this.dbModule();
     const ok = await DB.saveUserData(snap);
     clearTimeout(this._saveRetry);
@@ -5696,34 +5735,53 @@ class Component extends DCLogic {
     this.setState({ authBusy: true, authMsg: '' });
     const codigo = (this.state.authCodigo || '').trim().toUpperCase();
     const nombre = (this.state.authNombre || '').trim();
-    if (authMode === 'signup' && codigo) {
-      if (!nombre) { this.setState({ authBusy: false, authMsg: 'Poné tu nombre para que el productor te reconozca.' }); return; }
-      if (!(await DB.codigoValido(codigo))) { this.setState({ authBusy: false, authMsg: 'Ese código de campo no existe. Revisalo con el productor.' }); return; }
-    }
+    const conCodigo = !!codigo && (authMode === 'signup' || this.state.authPideCodigo);
+    if (conCodigo && !nombre) { this.setState({ authBusy: false, authMsg: 'Poné tu nombre para que el productor te reconozca.' }); return; }
     if (authMode === 'signup') {
+      // El código se valida DESPUÉS de crear la cuenta, con unirse_campo (ya no se consulta sin sesión).
       const r = await DB.signUp(authEmail.trim(), authPassword.trim());
       if (!r.ok) { this.setState({ authBusy: false, authMsg: r.msg }); return; }
-      if (r.needsConfirm) { this.setState({ authBusy: false, authMsg: r.msg, authNeedsConfirm: true, authMode: 'login' }); return; }
-      const s = DB.getSession();
-      if (s && codigo) {
-        const j = await DB.unirseCampo(codigo, nombre);
-        if (!j.ok) { this.setState({ authMsg: 'Tu cuenta se creó, pero no se pudo unir al campo: ' + (j.msg || 'error') }); }
+      if (r.needsConfirm) {
+        if (codigo) this.guardarCodigoPendiente(codigo, nombre);
+        this.setState({ authBusy: false, authMsg: r.msg + (codigo ? ' Después ingresá acá con el mismo código de campo.' : ''), authNeedsConfirm: true, authMode: 'login', authPideCodigo: !!codigo });
+        return;
       }
+      const s = DB.getSession();
+      if (s && codigo && !(await this.unirseConCodigo(DB, codigo, nombre))) return;
       this.setState(s ? { ...this.EMPTY_DATA, authBusy: false, authUser: s.user } : { authBusy: false, authUser: null });
       if (s) this.afterLogin();
     } else {
       const r = await DB.signIn(authEmail.trim(), authPassword.trim());
       if (!r.ok) { this.setState({ authBusy: false, authMsg: r.msg }); return; }
+      if (conCodigo && !(await this.unirseConCodigo(DB, codigo, nombre))) return;
       this.setState({ ...this.EMPTY_DATA, authBusy: false, authUser: r.user, authMsg: '' });
       this.afterLogin();
     }
+  }
+  guardarCodigoPendiente(codigo, nombre) {
+    try { if (codigo) localStorage.setItem('agrogestor_codigo_pendiente', JSON.stringify({ codigo, nombre })); else localStorage.removeItem('agrogestor_codigo_pendiente'); } catch (e) {}
+  }
+  leerCodigoPendiente() {
+    try { const p = JSON.parse(localStorage.getItem('agrogestor_codigo_pendiente') || 'null'); if (p && p.codigo) this.setState({ authPideCodigo: true, authCodigo: p.codigo, authNombre: p.nombre || '' }); } catch (e) {}
+  }
+  async unirseConCodigo(DB, codigo, nombre) {
+    // Valida el código con sesión. Si no sirve, cierra la sesión y pide el código de nuevo (así un empleado no queda como dueño).
+    const j = await DB.unirseCampo(codigo, nombre);
+    if (j.ok) { this.guardarCodigoPendiente(''); this.setState({ authPideCodigo: false }); return true; }
+    const sinRed = /conectar/i.test(j.msg || '');
+    this.guardarCodigoPendiente(codigo, nombre);
+    DB.signOut();
+    this.setState({ authBusy: false, authUser: null, authMode: 'login', authPideCodigo: true, authNeedsConfirm: false,
+      authMsg: sinRed ? 'Tu cuenta está lista, pero no pudimos unirte al campo (sin conexión). Probá ingresar de nuevo con señal.'
+                      : 'Tu cuenta está lista, pero ese código de campo no existe. Revisalo con el productor e ingresá de nuevo con el código correcto.' });
+    return false;
   }
   async authLogout() {
     const DB = await this.dbModule();
     if (this.state.rol === 'empleado' && this.state.empJornada) { this.empDetener(); try { localStorage.removeItem('agrogestor_jornada'); } catch (e) {} await DB.setJornada(false); }
     DB.signOut();
     if (this.state.localMode) { clearTimeout(this._cloudTimer); await this.persistCloud(); try { localStorage.removeItem('agrogestor_modo_local'); } catch (e) {} }
-    this.setState({ localMode: false, rol: null, miembro: null, equipo: [], equipoCodigo: '', equipoSel: null, equipoRecorrido: [], empJornada: false, empPos: null, empUltimoEnvio: null, empMsg: '', empAviso: '', authNombre: '', authCodigo: '' });
+    this.setState({ localMode: false, rol: null, miembro: null, equipo: [], equipoCodigo: '', equipoSel: null, equipoRecorrido: [], empJornada: false, empPos: null, empUltimoEnvio: null, empMsg: '', empAviso: '', authNombre: '', authCodigo: '', authPideCodigo: false });
     this._cloudLoaded = false; this._lastCloudSnap = null; clearTimeout(this._cloudTimer); clearTimeout(this._saveRetry); clearTimeout(this._loadRetry);
     this.setState({ authUser: null, authEmail: '', authPassword: '', authMsg: '', active: 'dashboard', localImportable: false, ...this.EMPTY_DATA });
   }
@@ -6142,7 +6200,7 @@ class Component extends DCLogic {
     this.generarPDF(el, 'Informe-Mapa-' + this.archivoCampo() + '.pdf');
   }
 
-  componentDidMount() { try { if (location.hash === '#app') this.setState({ vista: 'app' }); } catch (e) {} this.aplicarDatos(); this.renderIcons(); this.fetchTC(); this.fetchPrecios(); this.fetchClima(); this.trabLoadEventos(); this.authInit(); this._eqTimer = setInterval(() => { if (this.state.active === 'trabajadores') this.loadEquipo(); }, 60000); document.addEventListener('visibilitychange', () => { if (this.state.empJornada && document.visibilityState === 'visible') { this.empWake(); this.empEnviar(true); } }); }
+  componentDidMount() { try { if (location.hash === '#app') this.setState({ vista: 'app' }); } catch (e) {} this.aplicarDatos(); this.renderIcons(); this.fetchTC(); this.fetchPrecios(); this.fetchClima(); this.trabLoadEventos(); this.authInit(); this.escucharRed(); this._eqTimer = setInterval(() => { if (this.state.active === 'trabajadores') this.loadEquipo(); }, 60000); document.addEventListener('visibilitychange', () => { if (this.state.empJornada && document.visibilityState === 'visible') { this.empWake(); this.empEnviar(true); } }); }
   componentDidUpdate() {
     this.renderIcons(); this.ensureMapa(); this.scheduleCloudSave(); this.ensureEquipoMapa(); this.ensureEmpMapa();
     if (this.state.active === 'trabajadores' && this._prevActive !== 'trabajadores') this.loadEquipo();
@@ -6393,7 +6451,6 @@ class Component extends DCLogic {
       signOut() { setSession(null); },
 
       // ===== Equipo (dueño + empleados) =====
-      async codigoValido(codigo) { const r = await rpc('codigo_valido', { p_codigo: codigo }, true); return r.ok && r.data === true; },
       async unirseCampo(codigo, nombre) { return rpc('unirse_campo', { p_codigo: codigo, p_nombre: nombre }); },
       async getMembership() {
         const s = await refreshSession();
@@ -6702,7 +6759,7 @@ class Component extends DCLogic {
       csug1: () => { this.setState({ campoInput: 'Parió la 341, ternero macho sano' }, () => this.campoEnviar()); },
       csug2: () => { this.setState({ campoInput: 'Moví la hacienda del potrero 4 al 7' }, () => this.campoEnviar()); },
       chatMsgs: this.state.chatMsgs.map(m => ({
-        texto: m.texto,
+        texto: m.saludo ? this.saludoIA() : m.texto,
         esUser: m.rol === 'user',
         esIA: m.rol === 'ia',
         align: m.rol === 'user' ? 'flex-end' : 'flex-start',
@@ -6750,7 +6807,7 @@ class Component extends DCLogic {
       authPassword: this.state.authPassword,
       onAuthEmail: (e) => this.setState({ authEmail: e.target.value }),
       onAuthPassword: (e) => this.setState({ authPassword: e.target.value }),
-      authIsSignup: this.state.authMode === 'signup',
+      authIsSignup: this.state.authMode === 'signup' || !!this.state.authPideCodigo,
       authNombre: this.state.authNombre,
       authCodigo: this.state.authCodigo,
       onAuthNombre: (e) => this.setState({ authNombre: e.target.value }),
