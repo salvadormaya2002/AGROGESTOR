@@ -63,6 +63,12 @@
     .ag-ini-eco { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:16px !important; padding:18px !important; }
     .ag-ini-eco > div:nth-child(3) { border-left:0 !important; padding-left:0 !important; }
     .ag-ini-eco > div > div:last-child { font-size:19px !important; overflow-wrap:anywhere; }
+    .ag-chq-in { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+    .ag-chq-out { grid-template-columns:minmax(0, 1fr) !important; }
+    .ag-pre-grid { grid-template-columns:minmax(0, 1fr) !important; }
+    .ag-pre-segs { width:100%; align-items:stretch !important; }
+    .ag-pre-seg > button { flex:1 1 0; }
+    .ag-pre-src { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
   }
   .ag-only-sm { display:none; }
   @media (max-width: 420px) {
@@ -1093,6 +1099,42 @@
           <button onClick="{{ descargarInformeCalc }}" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; flex:none; box-shadow:0 3px 10px rgba(46,107,67,.25);" style-hover="background:#256038;"><i data-lucide="download" style="width:16px;height:16px;"></i> Descargar informe</button>
         </div>
 
+        <!-- ===== CHEQUEO DE CRÍA (Juan + Valentina, idea de Martín) ===== -->
+        <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px; margin-bottom:18px;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><i data-lucide="traffic-cone" style="width:17px;height:17px;color:#2E6B43;"></i><span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22;">Chequeo de cría</span></div>
+          <div style="font-size:13px; color:#5E6B5E; margin-bottom:14px;">6 datos y ves dónde perdés terneros y si conviene vender o retener. Usa los mismos datos de la calculadora.</div>
+          <div class="ag-chq-in" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px;">
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Vacas entoradas</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.vacas }}" onInput="{{ onCalcVacas }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">cab</span></div></div>
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Preñez al tacto</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.prenez }}" onInput="{{ onCalcPrenez }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">%</span></div></div>
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Destete s/ preñadas</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.destete }}" onInput="{{ onCalcDestete }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">%</span></div></div>
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Carga</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.evha }}" onInput="{{ onChqEvha }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">EV/ha</span></div></div>
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Kilos del ternero</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.pesoDestete }}" onInput="{{ onCalcPeso }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">kg</span></div></div>
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Mes de venta</label><select value="{{ calc.mesVenta }}" onChange="{{ onChqMes }}" style="width:100%; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; font-family:'Public Sans',sans-serif; font-size:16px; color:#1F2A22; padding:0 10px; cursor:pointer;"><option></option><option>Ene</option><option>Feb</option><option>Mar</option><option>Abr</option><option>May</option><option>Jun</option><option>Jul</option><option>Ago</option><option>Sep</option><option>Oct</option><option>Nov</option><option>Dic</option></select></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:16px; padding:12px 14px; border-radius:12px; background:{{ chq.bg }};"><span style="width:14px; height:14px; flex:none; border-radius:50%; background:{{ chq.color }};"></span><span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:{{ chq.color }};">{{ chq.titulo }}</span></div>
+          <sc-if value="{{ chq.listo }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:13.5px; color:#1F2A22; margin-top:10px; line-height:1.5;">{{ chq.perdidosTxt }}</div>
+          </sc-if>
+          <sc-if value="{{ chq.hayItems }}" hint-placeholder-val="{{ true }}">
+          <div class="ag-chq-out" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-top:12px;">
+            <sc-for list="{{ chq.items }}" as="q" hint-placeholder-count="4">
+              <div style="border:1px solid #E9E5D9; border-radius:12px; padding:12px 14px;">
+                <div style="display:flex; align-items:center; gap:8px;"><span style="width:10px; height:10px; flex:none; border-radius:50%; background:{{ q.color }};"></span><span style="flex:1; font-size:13px; font-weight:600; color:#1F2A22;">{{ q.nombre }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600; color:#1F2A22;">{{ q.valor }}</span></div>
+                <div style="display:inline-block; margin-top:6px; padding:2px 8px; border-radius:20px; background:{{ q.bg }}; color:{{ q.color }}; font-size:12px; font-weight:700;">{{ q.etiqueta }}</div>
+                <div style="font-size:12.5px; color:#5E6B5E; margin-top:6px; line-height:1.45;">{{ q.nota }}</div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+          <div style="margin-top:12px; padding:12px 14px; background:#F7F5EF; border-radius:12px;">
+            <div style="font-size:12px; font-weight:700; color:#5E6B5E; text-transform:uppercase; letter-spacing:.04em;">¿Vendo o retengo los terneros?</div>
+            <div style="font-size:13.5px; font-weight:600; color:{{ chq.ventaColor }}; margin-top:5px; line-height:1.45;">{{ chq.venta }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B7568; margin-top:4px;">{{ chq.ventaRef }}</div>
+            <sc-if value="{{ chq.zafra }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px; color:#8A6420; margin-top:6px;">{{ chq.zafraTxt }}</div></sc-if>
+          </div>
+          <div style="font-size:12px; color:#6B7568; margin-top:10px;">Orientativo: compara con un rodeo de 95% de preñez y 95% de destete. Consultalo con tu veterinario o asesor.</div>
+        </div>
+
         <div style="display:grid; grid-template-columns:1fr 1.05fr; gap:18px; align-items:start;">
 
           <!-- INPUTS -->
@@ -1186,58 +1228,58 @@
 
         <div style="margin-bottom:20px;">
           <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Precio de la hacienda</div>
-          <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">Evolución por categoría en pesos y dólares. Con inflación el precio en pesos puede subir pero en dólares estar cayendo.</div>
+          <div style="font-size:13.5px; color:#5E6B5E; margin-top:7px;">Evolución por categoría en pesos y dólares. Con inflación el precio en pesos puede subir pero en dólares estar cayendo.</div>
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
           <sc-for list="{{ p.catList }}" as="c" hint-placeholder-count="7">
-            <button onClick="{{ c.onSelect }}" style="height:36px; padding:0 15px; border:1px solid {{ c.border }}; background:{{ c.bg }}; border-radius:20px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:{{ c.fg }};">{{ c.label }}</button>
+            <button onClick="{{ c.onSelect }}" style="min-height:44px; padding:0 15px; border:1px solid {{ c.border }}; background:{{ c.bg }}; border-radius:20px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:{{ c.fg }};">{{ c.label }}</button>
           </sc-for>
         </div>
         <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
-          <span style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:#2E8B57;"><span style="width:7px; height:7px; border-radius:50%; background:#2E8B57;"></span> Dólar en vivo · dolarapi</span>
+          <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#2E8B57;"><span style="width:7px; height:7px; border-radius:50%; background:#2E8B57;"></span> Dólar en vivo · dolarapi</span>
           <sc-if value="{{ p.preciosLive }}" hint-placeholder-val="{{ false }}">
-            <span style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:#2E8B57;"><span style="width:7px; height:7px; border-radius:50%; background:#2E8B57;"></span> Precios en vivo · Mercado Agroganadero · {{ p.preciosUpdated }}</span>
+            <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#2E8B57;"><span style="width:7px; height:7px; border-radius:50%; background:#2E8B57;"></span> Precios en vivo · Mercado Agroganadero · {{ p.preciosUpdated }}</span>
           </sc-if>
           <sc-if value="{{ p.preciosDatos }}" hint-placeholder-val="{{ false }}">
-            <span style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:#2E6B43;"><i data-lucide="calendar-check" style="width:13px; height:13px;"></i> Precios reales al {{ p.preciosUpdated }}</span>
+            <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#2E6B43;"><i data-lucide="calendar-check" style="width:13px; height:13px;"></i> Precios reales al {{ p.preciosUpdated }}</span>
           </sc-if>
           <sc-if value="{{ p.preciosRef }}" hint-placeholder-val="{{ true }}">
-            <span style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:#B9852A;"><i data-lucide="info" style="width:13px; height:13px;"></i> Precios de hacienda: valores de referencia (jun 2026) — conectá el proxy del servidor para verlos en vivo</span>
+            <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#8A6420;"><i data-lucide="info" style="width:13px; height:13px;"></i> Precios de hacienda: valores de referencia (jun 2026) — conectá el proxy del servidor para verlos en vivo</span>
           </sc-if>
-          <button onClick="{{ refreshPrecios }}" style="display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border:1px solid #E2DED1; background:#fff; border-radius:18px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; color:#2E6B43;" style-hover="border-color:#2E6B43;"><i data-lucide="refresh-cw" style="width:13px;height:13px;"></i> Actualizar precio</button>
-          <button onClick="{{ descargarInformePrecio }}" style="display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 12px; border:0; background:#2E6B43; border-radius:18px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; color:#fff;" style-hover="background:#256038;"><i data-lucide="download" style="width:13px;height:13px;"></i> Descargar informe</button>
+          <button onClick="{{ refreshPrecios }}" style="display:inline-flex; align-items:center; gap:6px; height:44px; padding:0 16px; border:1px solid #E2DED1; background:#fff; border-radius:22px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:#2E6B43;" style-hover="border-color:#2E6B43;"><i data-lucide="refresh-cw" style="width:13px;height:13px;"></i> Actualizar precio</button>
+          <button onClick="{{ descargarInformePrecio }}" style="display:inline-flex; align-items:center; gap:6px; height:44px; padding:0 16px; border:0; background:#2E6B43; border-radius:22px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:#fff;" style-hover="background:#256038;"><i data-lucide="download" style="width:13px;height:13px;"></i> Descargar informe</button>
         </div>
 
-        <div style="display:grid; grid-template-columns:1.55fr 1fr; gap:16px; align-items:start;">
+        <div class="ag-pre-grid" style="display:grid; grid-template-columns:1.55fr 1fr; gap:16px; align-items:start;">
 
           <!-- chart card -->
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;">
               <div>
-                <div style="font-size:12.5px; color:#8A9389; font-weight:600;">Precio actual · {{ p.catLabel }} <span style="color:#B6BBAD; font-weight:500;">· ref. {{ p.catPeso }} kg</span></div>
+                <div style="font-size:12.5px; color:#5E6B5E; font-weight:600;">Precio actual · {{ p.catLabel }} <span style="color:#6B7568; font-weight:500;">· ref. {{ p.catPeso }} kg</span></div>
                 <div style="display:flex; align-items:baseline; gap:10px; margin-top:6px;">
                   <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:30px; color:#1F2A22; letter-spacing:-.01em;">{{ p.precioActual }}</span>
-                  <span style="font-size:13px; color:#8A9389;">/kg</span>
+                  <span style="font-size:13px; color:#6B7568;">/kg</span>
                   <span style="display:inline-flex; align-items:center; gap:3px; padding:2px 8px; background:#EAF1EA; color:#2E8B57; border-radius:20px; font-size:12px; font-weight:700; font-family:'IBM Plex Mono',monospace;"><i data-lucide="arrow-up-right" style="width:12px;height:12px;"></i> {{ p.varPct }}</span>
                 </div>
-                <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#A6AC9E; margin-top:4px;">{{ p.precioActualAlt }} · TC {{ p.tcValor }}</div>
+                <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B7568; margin-top:4px;">{{ p.precioActualAlt }} · TC {{ p.tcValor }}</div>
               </div>
-              <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
-                <div style="display:flex; gap:3px; background:#F4F2EB; border-radius:9px; padding:3px;">
-                  <button onClick="{{ setMonedaARS }}" style="padding:5px 13px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:700; border-radius:6px; background:{{ p.segArs.bg }}; color:{{ p.segArs.fg }}; box-shadow:{{ p.segArs.sh }};">ARS</button>
-                  <button onClick="{{ setMonedaUSD }}" style="padding:5px 13px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:700; border-radius:6px; background:{{ p.segUsd.bg }}; color:{{ p.segUsd.fg }}; box-shadow:{{ p.segUsd.sh }};">USD</button>
+              <div class="ag-pre-segs" style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+                <div class="ag-pre-seg" style="display:flex; gap:3px; background:#F4F2EB; border-radius:9px; padding:3px;">
+                  <button onClick="{{ setMonedaARS }}" style="min-height:44px; padding:0 14px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:700; border-radius:6px; background:{{ p.segArs.bg }}; color:{{ p.segArs.fg }}; box-shadow:{{ p.segArs.sh }};">ARS</button>
+                  <button onClick="{{ setMonedaUSD }}" style="min-height:44px; padding:0 14px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:700; border-radius:6px; background:{{ p.segUsd.bg }}; color:{{ p.segUsd.fg }}; box-shadow:{{ p.segUsd.sh }};">USD</button>
                 </div>
-                <div style="display:flex; gap:3px; background:#F4F2EB; border-radius:9px; padding:3px;">
-                  <button onClick="{{ setP3 }}" style="padding:5px 11px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; border-radius:6px; background:{{ p.seg3.bg }}; color:{{ p.seg3.fg }}; box-shadow:{{ p.seg3.sh }};">3m</button>
-                  <button onClick="{{ setP6 }}" style="padding:5px 11px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; border-radius:6px; background:{{ p.seg6.bg }}; color:{{ p.seg6.fg }}; box-shadow:{{ p.seg6.sh }};">6m</button>
-                  <button onClick="{{ setP12 }}" style="padding:5px 11px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; border-radius:6px; background:{{ p.seg12.bg }}; color:{{ p.seg12.fg }}; box-shadow:{{ p.seg12.sh }};">12m</button>
+                <div class="ag-pre-seg" style="display:flex; gap:3px; background:#F4F2EB; border-radius:9px; padding:3px;">
+                  <button onClick="{{ setP3 }}" style="min-height:44px; padding:0 13px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; border-radius:6px; background:{{ p.seg3.bg }}; color:{{ p.seg3.fg }}; box-shadow:{{ p.seg3.sh }};">3m</button>
+                  <button onClick="{{ setP6 }}" style="min-height:44px; padding:0 13px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; border-radius:6px; background:{{ p.seg6.bg }}; color:{{ p.seg6.fg }}; box-shadow:{{ p.seg6.sh }};">6m</button>
+                  <button onClick="{{ setP12 }}" style="min-height:44px; padding:0 13px; border:0; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; border-radius:6px; background:{{ p.seg12.bg }}; color:{{ p.seg12.fg }}; box-shadow:{{ p.seg12.sh }};">12m</button>
                 </div>
               </div>
             </div>
 
             <div style="position:relative;">
-              <svg viewBox="0 0 580 180" preserveAspectRatio="none" onMouseMove="{{ onPrecioHover }}" onMouseLeave="{{ onPrecioLeave }}" style="width:100%; height:180px; margin-top:14px; display:block; cursor:crosshair;">
+              <svg viewBox="0 0 580 180" preserveAspectRatio="none" onMouseMove="{{ onPrecioHover }}" onClick="{{ onPrecioHover }}" onMouseLeave="{{ onPrecioLeave }}" style="width:100%; height:180px; margin-top:14px; display:block; cursor:crosshair;">
                 <defs><linearGradient id="precioFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3E8E5A" stop-opacity="0.18"></stop><stop offset="100%" stop-color="#3E8E5A" stop-opacity="0"></stop></linearGradient></defs>
                 <line x1="0" y1="45" x2="580" y2="45" stroke="#EFECE2" stroke-width="1"></line>
                 <line x1="0" y1="90" x2="580" y2="90" stroke="#EFECE2" stroke-width="1"></line>
@@ -1253,11 +1295,11 @@
               <sc-if value="{{ p.hoverVisible }}" hint-placeholder-val="{{ false }}">
                 <div style="position:absolute; top:6px; left:{{ p.hoverPct }}%; transform:translateX(-50%); background:#1F2A22; color:#fff; padding:6px 10px; border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:12px; white-space:nowrap; pointer-events:none; box-shadow:0 4px 10px rgba(0,0,0,.18);">
                   <div style="font-weight:700;">{{ p.hoverPriceFmt }}</div>
-                  <div style="font-size:10px; color:#B6BBAD; margin-top:1px;">{{ p.hoverMes }}</div>
+                  <div style="font-size:12px; color:#B6BBAD; margin-top:1px;">{{ p.hoverMes }}</div>
                 </div>
               </sc-if>
             </div>
-            <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#B0B5A8; margin-top:2px;">
+            <div style="display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B7568; margin-top:4px;">
               <sc-for list="{{ p.meses }}" as="m" hint-placeholder-count="12"><span>{{ m }}</span></sc-for>
             </div>
 
@@ -1265,7 +1307,7 @@
             <div style="display:flex; align-items:center; gap:9px; margin-top:14px; padding:11px 14px; background:#EAF1EA; border-radius:11px;">
               <i data-lucide="circle-check" style="width:17px; height:17px; color:#2E8B57; flex:none;"></i>
               <span style="font-size:13px; color:#2E6B43; font-weight:600;">Precio alto — momento ideal para vender.</span>
-              <span style="font-size:12px; color:#5E8068; margin-left:auto;">{{ p.sobreProm }} sobre el promedio</span>
+              <span style="font-size:12px; color:#3F6A4E; margin-left:auto;">{{ p.sobreProm }} sobre el promedio</span>
             </div>
             </sc-if>
           </div>
@@ -1275,32 +1317,32 @@
 
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-                <span style="font-size:12px; color:#8A9389; font-weight:600;">Tipo de cambio</span>
-                <button onClick="{{ refreshTC }}" style="display:flex; align-items:center; gap:5px; border:0; background:transparent; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:11px; font-weight:600; color:#2E6B43; padding:2px 4px;"><i data-lucide="refresh-cw" style="width:12px;height:12px;"></i> Actualizar</button>
+                <span style="font-size:12px; color:#5E6B5E; font-weight:600;">Tipo de cambio</span>
+                <button onClick="{{ refreshTC }}" style="display:flex; align-items:center; gap:5px; min-height:44px; border:0; background:transparent; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; color:#2E6B43; padding:0 8px; margin:-12px -8px -12px 0;"><i data-lucide="refresh-cw" style="width:12px;height:12px;"></i> Actualizar</button>
               </div>
               <div style="display:flex; gap:3px; background:#F4F2EB; border-radius:10px; padding:3px;">
-                <button onClick="{{ setTcOficial }}" style="flex:1; padding:8px 6px; border:0; cursor:pointer; border-radius:7px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ p.segOf.bg }}; color:{{ p.segOf.fg }}; box-shadow:{{ p.segOf.sh }};">Oficial<br><span style="font-family:'IBM Plex Mono',monospace; font-size:11px;">{{ p.tcOfLabel }}</span></button>
-                <button onClick="{{ setTcBlue }}" style="flex:1; padding:8px 6px; border:0; cursor:pointer; border-radius:7px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ p.segBl.bg }}; color:{{ p.segBl.fg }}; box-shadow:{{ p.segBl.sh }};">Blue<br><span style="font-family:'IBM Plex Mono',monospace; font-size:11px;">{{ p.tcBlLabel }}</span></button>
-                <button onClick="{{ setTcMep }}" style="flex:1; padding:8px 6px; border:0; cursor:pointer; border-radius:7px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ p.segMep.bg }}; color:{{ p.segMep.fg }}; box-shadow:{{ p.segMep.sh }};">MEP<br><span style="font-family:'IBM Plex Mono',monospace; font-size:11px;">{{ p.tcMepLabel }}</span></button>
+                <button onClick="{{ setTcOficial }}" style="flex:1; min-height:44px; padding:8px 6px; border:0; cursor:pointer; border-radius:7px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ p.segOf.bg }}; color:{{ p.segOf.fg }}; box-shadow:{{ p.segOf.sh }};">Oficial<br><span style="font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ p.tcOfLabel }}</span></button>
+                <button onClick="{{ setTcBlue }}" style="flex:1; min-height:44px; padding:8px 6px; border:0; cursor:pointer; border-radius:7px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ p.segBl.bg }}; color:{{ p.segBl.fg }}; box-shadow:{{ p.segBl.sh }};">Blue<br><span style="font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ p.tcBlLabel }}</span></button>
+                <button onClick="{{ setTcMep }}" style="flex:1; min-height:44px; padding:8px 6px; border:0; cursor:pointer; border-radius:7px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ p.segMep.bg }}; color:{{ p.segMep.fg }}; box-shadow:{{ p.segMep.sh }};">MEP<br><span style="font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ p.tcMepLabel }}</span></button>
               </div>
               <sc-if value="{{ p.tcHasUpdate }}" hint-placeholder-val="">
-                <div style="display:flex; align-items:center; gap:6px; margin-top:9px; font-size:11px; color:#8A9389;"><span style="width:6px;height:6px;border-radius:50%;background:#2E8B57;"></span> Cotización actualizada · {{ p.tcUpdated }}</div>
+                <div style="display:flex; align-items:center; gap:6px; margin-top:9px; font-size:12px; color:#5E6B5E;"><span style="width:6px;height:6px;border-radius:50%;background:#2E8B57;"></span> Cotización actualizada · {{ p.tcUpdated }}</div>
               </sc-if>
               <div style="display:flex; align-items:center; gap:9px; margin-top:10px;">
-                <span style="font-size:12px; color:#8A9389; font-weight:600; flex:none;">Personalizado</span>
-                <div style="display:flex; align-items:center; flex:1; height:36px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 11px;" style-focus-within="border-color:#2E6B43;"><span style="font-size:12px;color:#A6AC9E;">$</span><input value="{{ p.precioTCcustom }}" onInput="{{ onTcCustom }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#1F2A22;background:transparent;padding-left:4px;" /><span style="font-size:11px;color:#A6AC9E;">/USD</span></div>
+                <span style="font-size:12px; color:#5E6B5E; font-weight:600; flex:none;">Personalizado</span>
+                <div style="display:flex; align-items:center; flex:1; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 11px;" style-focus-within="border-color:#2E6B43;"><span style="font-size:12px;color:#6B7568;">$</span><input inputmode="decimal" value="{{ p.precioTCcustom }}" onInput="{{ onTcCustom }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;padding-left:4px;" /><span style="font-size:12px;color:#6B7568;">/USD</span></div>
               </div>
             </div>
 
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:14px;">
               <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px; color:#5E6B5E;">Promedio histórico</span><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:15px; color:#1F2A22;">{{ p.promedio }}/kg</span></div>
               <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px; color:#5E6B5E;">Sobre el promedio</span><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:15px; color:#2E8B57;">{{ p.sobreProm }}</span></div>
-              <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px; color:#5E6B5E;">Tendencia en USD <span style="font-size:11px; color:#A6AC9E;">(6m)</span></span><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:15px; color:{{ p.usdTrendColor }};">{{ p.usdTrend }}</span></div>
+              <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:13px; color:#5E6B5E;">Tendencia en USD <span style="font-size:12px; color:#6B7568;">(6m)</span></span><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:15px; color:{{ p.usdTrendColor }};">{{ p.usdTrend }}</span></div>
             </div>
 
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px;">
               <div style="font-size:13px; font-weight:600; color:#3A4A40; margin-bottom:10px;">Tu costo de producción</div>
-              <div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#A6AC9E;">$</span><input value="{{ precioCosto }}" onInput="{{ onPrecioCosto }}" placeholder="0" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;padding-left:4px;" /><span style="font-size:12px;color:#A6AC9E;">/kg ARS</span></div>
+              <div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#6B7568;">$</span><input inputmode="decimal" value="{{ precioCosto }}" onInput="{{ onPrecioCosto }}" placeholder="0" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;padding-left:4px;" /><span style="font-size:12px;color:#6B7568;">/kg ARS</span></div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding:11px 14px; background:#F7F5EF; border-radius:10px;"><span style="font-size:13px; color:#5E6B5E;">Margen por kg</span><span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:16px; color:#2E6B43;">{{ p.margenKg }}</span></div>
             </div>
 
@@ -1310,7 +1352,7 @@
         <!-- fuentes -->
         <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px; margin-top:16px;">
           <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:14.5px; color:#1F2A22; margin-bottom:14px;">Fuentes de referencia</div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+          <div class="ag-pre-src" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px;">
             <div style="display:flex; align-items:center; gap:9px; padding:11px 14px; background:#F7F5EF; border-radius:10px;"><span style="width:8px;height:8px;border-radius:50%;background:#2E8B57;"></span><span style="font-size:13px; color:#3A4A40; flex:1;">Mercado de Liniers</span></div>
             <div style="display:flex; align-items:center; gap:9px; padding:11px 14px; background:#F7F5EF; border-radius:10px;"><span style="width:8px;height:8px;border-radius:50%;background:#2E8B57;"></span><span style="font-size:13px; color:#3A4A40; flex:1;">Mercado de Cañuelas</span></div>
             <div style="display:flex; align-items:center; gap:9px; padding:11px 14px; background:#F7F5EF; border-radius:10px;"><span style="width:8px;height:8px;border-radius:50%;background:#2E8B57;"></span><span style="font-size:13px; color:#3A4A40; flex:1;">INTA Entre Ríos</span></div>
@@ -1318,7 +1360,7 @@
             <div style="display:flex; align-items:center; gap:9px; padding:11px 14px; background:#F7F5EF; border-radius:10px;"><span style="width:8px;height:8px;border-radius:50%;background:#2E8B57;"></span><span style="font-size:13px; color:#3A4A40; flex:1;">MAGYP</span></div>
             <div style="display:flex; align-items:center; gap:9px; padding:11px 14px; background:#F7F5EF; border-radius:10px;"><span style="width:8px;height:8px;border-radius:50%;background:#2E8B57;"></span><span style="font-size:13px; color:#3A4A40; flex:1;">Bolsa de Cereales ER</span></div>
           </div>
-          <div style="display:flex; gap:9px; margin-top:14px; padding:12px 14px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:11px;"><i data-lucide="info" style="width:15px;height:15px;color:#B9852A;flex:none;margin-top:1px;"></i><span style="font-size:12px; color:#7A6A38; line-height:1.45;">Precios de referencia para invernada (ternero ~170 kg). Validá con la categoría y el mercado de tu zona — los valores se actualizan con la integración de mercados.</span></div>
+          <div style="display:flex; gap:9px; margin-top:14px; padding:12px 14px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:11px;"><i data-lucide="info" style="width:15px;height:15px;color:#8A6420;flex:none;margin-top:1px;"></i><span style="font-size:12px; color:#7A6A38; line-height:1.45;">Precios de referencia para invernada (ternero ~170 kg). Validá con la categoría y el mercado de tu zona — los valores se actualizan con la integración de mercados.</span></div>
         </div>
 
       </div>
@@ -3158,7 +3200,7 @@ class Component extends DCLogic {
     ],
     calc: {
       ha: 980, vacas: 477, prenez: 85, destete: 92, pesoDestete: 180, precio: 4488,
-      mortandad: 0, toros: 10, sanidadCab: 18000, suplCab: 22000, personal: 14000000,
+      mortandad: 0, toros: 10, evha: 0.8, mesVenta: 'Abr', sanidadCab: 18000, suplCab: 22000, personal: 14000000,
       otrosHa: 22000, amortToro: 420000,
     },
     precioMoneda: 'ARS',
@@ -3285,7 +3327,7 @@ class Component extends DCLogic {
   // Los cargan los agentes de la oficina (Lucía: precios, ternero y dólar; Sofía: clima y sanidad; Tomás: novedades).
   // Se reemplaza SOLO la línea entre las dos marcas, con JSON válido y la misma forma.
   /* DATOS-REALES:INICIO */
-  DATOS = {"actualizado":"2026-12-16T21:49:32.428Z","precios":{"fecha":"2026-12-15","fuente":"MAG Cañuelas (vía Ganadería y Negocios)","url":"https://ganaderiaynegocios.com/precios-mercado-agroganadero-canuelas/","categorias":{"ternera":3200,"mej":4152,"novillito":4527,"novillo_liv":4079,"novillo_pes":3940,"vaquillona":3766,"vaca_buena":3008,"vaca":2638,"conserva":2641,"toro":3342}},"ternero":{"fecha":"2026-11-11","fuente":"Índice Ternero Rosgan (BCR; Infobae; Pregonando)","meses":["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],"serie":[6809,6410,6285,5758,6211,6187,6135,5759,5797]},"dolar":{"fecha":"2026-12-16","fuente":"Ámbito (cierre)","oficial":1645,"blue":1700,"mep":1653.97},"clima":{"fecha":"2026-12-16T20:45:47.996Z","zona":"Gualeguaychú, Entre Ríos","resumen":"Mié 16 sin lluvia, 16 a 30 °C; jue 17 el más caluroso (33 °C) con tormentas aisladas a la noche en el sur. Vie 18 y sáb 19 tormentas aisladas (10-40%), máx. ~30 °C; dom 20 mejora con ráfagas de 42-50 km/h.","alertas":[],"fuente":"SMN (vía Elonce 15/12 y GualeDigital 16/12)"},"sanidad":{"fecha":"2026-12-16T20:45:47.996Z","items":[{"titulo":"Veterinario acreditado 2027: cerró el plazo","cuando":"cerró el 15/12/2026","detalle":"Elegir vacunador para la 1ª campaña 2027 vencía el 15/12 (SIGTrámites). Para cambiarlo ahora, ir a la oficina local de Senasa; sin elección vacuna el ente sanitario.","fuente":"Senasa, Disp. 27/2026 (Agrofy News, 15/10/2026)","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"1ª campaña 2027 aftosa y brucelosis (ER y BA)","cuando":"fecha oficial sin publicar","detalle":"Senasa todavía no publicó el inicio. Fucofa anticipó marzo a mayo de 2027 en Entre Ríos; en 2026 ER y BA arrancaron el 2 y 9 de marzo. Brucelosis: terneras de 3 a 8 meses.","fuente":"Fucofa (Dos Florines, 24/7/2026); Senasa Res. 711/2025 (Infocampo)","url":"https://dosflorines.com.ar/termino-en-entre-rios-la-vacunacion-contra-aftosa-de-2026-con-incertidumbre-y-senales-de-alerta/"},{"titulo":"Terneros nacidos desde julio sin aftosa","cuando":"hasta la 1ª campaña 2027","detalle":"Los nacidos después del 10/7 quedaron sin campaña oficial; la vacunación voluntaria de Fucofa cerró el 27/11. Revisarlo con el veterinario del campo.","fuente":"Fucofa (Examedia, 1/11/2026)","url":"https://examedia.com.ar/portada/analisis/585-fucofa-vacunacion-voluntaria-terneros-noviembre"},{"titulo":"Vacunas: retiro y actas con el nuevo esquema","cuando":"desde la 1ª campaña 2027","detalle":"Las vacunas se retiran del depósito de frío dentro de las 24 h previas; el veterinario registra el acta en el sistema oficial dentro de los 7 días.","fuente":"Senasa, Disp. 27/2026 y Res. 201/2026","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"Garrapata: nuevo plan nacional","cuando":"vigente (Res. 655/2026)","detalle":"Detección de garrapata en tropas obliga a bioensayo garrapaticida; en zona de resguardo se notifica todo hallazgo y se controla el ingreso de tropas.","fuente":"Senasa Res. 655/2026 (La Gaceta, 25/7/2026)","url":"https://www.lagaceta.com.ar/nota/1146911/rural/nuevo-plan-para-controlar-erradicar-garrapata-bovino.html"}]},"novedades":{"fecha":"2026-12-11T20:43:05.575Z","items":[{"titulo":"Cupo de carne a EE.UU. y Hilton 2027: piden un año exportando","resumen":"La Resolución 252/26 exige experiencia exportadora propia también a los proyectos conjuntos; la inscripción para 2027 abrió el 11/12 por 15 días. Puede concentrar los cupos en menos frigoríficos que compran novillo pesado.","fuente":"Noticias AgroPecuarias","url":"https://www.noticiasagropecuarias.com/2026/12/11/exportaciones-de-carne-el-gobierno-endurecio-los-requisitos-para-acceder-a-los-cupos-de-estados-unidos-y-europa/","fecha":"2026-12-11"},{"titulo":"Se afirma la retención: las hembras bajaron al 42,9% de la faena","resumen":"En noviembre la faena de hembras fue 42,9% contra 48,3% un año atrás (Consorcio ABC). Más vientres guardados hoy es más terneros en 2027-28: dato clave para planificar cría y precio futuro del ternero.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/se-consolida-la-retencion-de-vientres-en-un-ano-la-faena-de-hembras-cayo-del-483-al-429/","fecha":"2026-12-10"},{"titulo":"Carne al mostrador: +45% en un año y diciembre sin saltos","resumen":"Según el IPCVA la carne subió 45,4% interanual y bajó 0,3% en noviembre; se espera estabilidad para las fiestas. Un consumo frenado le pone techo a la suba de la hacienda de consumo.","fuente":"iProfesional","url":"https://iprofesional.com/economia/471834-precio-carne-hoy-cuanto-cuesta-corte-baja-donde-conviene-comprarlo-diciembre-2026","fecha":"2026-12-11"},{"titulo":"INTA Entre Ríos achica su extensión rural","resumen":"Pasó de más de 350 a 240 agentes y de 77 a 16 extensionistas; el norte entrerriano perdió tres técnicos ganaderos. Menos asistencia técnica pública para el productor chico y mediano de la provincia.","fuente":"Elonce","url":"https://www.elonce.com/sociedad/inta-entre-rios-reduccion-de-personal-reestructuracion-y-desafios-para-2027.htm","fecha":"2026-12-10"},{"titulo":"Juramento pide terminar por ley con la media res","resumen":"Miguel de Achával planteó en Agro Management 2026 que el fin de la media res es un tema de inocuidad y debe ser obligatorio. Si avanza, cambia la logística y los costos de la cadena de consumo interno.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/el-fin-de-la-media-res-es-un-tema-de-inocuidad-tiene-que-imponerse-por-ley/","fecha":"2026-12-10"}]}};
+  DATOS = {"actualizado":"2026-12-17T21:49:36.000Z","precios":{"fecha":"2026-12-16","fuente":"MAG Cañuelas (vía Ganadería y Negocios)","url":"https://ganaderiaynegocios.com/precios-mercado-agroganadero-canuelas/","categorias":{"ternera":3200,"mej":3558,"novillito":4490,"novillo_liv":3947,"novillo_pes":3618,"vaquillona":4243,"vaca_buena":2894,"vaca":2651,"conserva":2452,"toro":3259}},"ternero":{"fecha":"2026-11-11","fuente":"Índice Ternero Rosgan (BCR; Infobae; Pregonando)","meses":["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],"serie":[6809,6410,6285,5758,6211,6187,6135,5759,5797]},"dolar":{"fecha":"2026-12-17","fuente":"Ámbito (cierre)","oficial":1645,"blue":1695,"mep":1651.38},"clima":{"fecha":"2026-12-16T20:45:47.996Z","zona":"Gualeguaychú, Entre Ríos","resumen":"Mié 16 sin lluvia, 16 a 30 °C; jue 17 el más caluroso (33 °C) con tormentas aisladas a la noche en el sur. Vie 18 y sáb 19 tormentas aisladas (10-40%), máx. ~30 °C; dom 20 mejora con ráfagas de 42-50 km/h.","alertas":[],"fuente":"SMN (vía Elonce 15/12 y GualeDigital 16/12)"},"sanidad":{"fecha":"2026-12-16T20:45:47.996Z","items":[{"titulo":"Veterinario acreditado 2027: cerró el plazo","cuando":"cerró el 15/12/2026","detalle":"Elegir vacunador para la 1ª campaña 2027 vencía el 15/12 (SIGTrámites). Para cambiarlo ahora, ir a la oficina local de Senasa; sin elección vacuna el ente sanitario.","fuente":"Senasa, Disp. 27/2026 (Agrofy News, 15/10/2026)","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"1ª campaña 2027 aftosa y brucelosis (ER y BA)","cuando":"fecha oficial sin publicar","detalle":"Senasa todavía no publicó el inicio. Fucofa anticipó marzo a mayo de 2027 en Entre Ríos; en 2026 ER y BA arrancaron el 2 y 9 de marzo. Brucelosis: terneras de 3 a 8 meses.","fuente":"Fucofa (Dos Florines, 24/7/2026); Senasa Res. 711/2025 (Infocampo)","url":"https://dosflorines.com.ar/termino-en-entre-rios-la-vacunacion-contra-aftosa-de-2026-con-incertidumbre-y-senales-de-alerta/"},{"titulo":"Terneros nacidos desde julio sin aftosa","cuando":"hasta la 1ª campaña 2027","detalle":"Los nacidos después del 10/7 quedaron sin campaña oficial; la vacunación voluntaria de Fucofa cerró el 27/11. Revisarlo con el veterinario del campo.","fuente":"Fucofa (Examedia, 1/11/2026)","url":"https://examedia.com.ar/portada/analisis/585-fucofa-vacunacion-voluntaria-terneros-noviembre"},{"titulo":"Vacunas: retiro y actas con el nuevo esquema","cuando":"desde la 1ª campaña 2027","detalle":"Las vacunas se retiran del depósito de frío dentro de las 24 h previas; el veterinario registra el acta en el sistema oficial dentro de los 7 días.","fuente":"Senasa, Disp. 27/2026 y Res. 201/2026","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"Garrapata: nuevo plan nacional","cuando":"vigente (Res. 655/2026)","detalle":"Detección de garrapata en tropas obliga a bioensayo garrapaticida; en zona de resguardo se notifica todo hallazgo y se controla el ingreso de tropas.","fuente":"Senasa Res. 655/2026 (La Gaceta, 25/7/2026)","url":"https://www.lagaceta.com.ar/nota/1146911/rural/nuevo-plan-para-controlar-erradicar-garrapata-bovino.html"}]},"novedades":{"fecha":"2026-12-11T20:43:05.575Z","items":[{"titulo":"Cupo de carne a EE.UU. y Hilton 2027: piden un año exportando","resumen":"La Resolución 252/26 exige experiencia exportadora propia también a los proyectos conjuntos; la inscripción para 2027 abrió el 11/12 por 15 días. Puede concentrar los cupos en menos frigoríficos que compran novillo pesado.","fuente":"Noticias AgroPecuarias","url":"https://www.noticiasagropecuarias.com/2026/12/11/exportaciones-de-carne-el-gobierno-endurecio-los-requisitos-para-acceder-a-los-cupos-de-estados-unidos-y-europa/","fecha":"2026-12-11"},{"titulo":"Se afirma la retención: las hembras bajaron al 42,9% de la faena","resumen":"En noviembre la faena de hembras fue 42,9% contra 48,3% un año atrás (Consorcio ABC). Más vientres guardados hoy es más terneros en 2027-28: dato clave para planificar cría y precio futuro del ternero.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/se-consolida-la-retencion-de-vientres-en-un-ano-la-faena-de-hembras-cayo-del-483-al-429/","fecha":"2026-12-10"},{"titulo":"Carne al mostrador: +45% en un año y diciembre sin saltos","resumen":"Según el IPCVA la carne subió 45,4% interanual y bajó 0,3% en noviembre; se espera estabilidad para las fiestas. Un consumo frenado le pone techo a la suba de la hacienda de consumo.","fuente":"iProfesional","url":"https://iprofesional.com/economia/471834-precio-carne-hoy-cuanto-cuesta-corte-baja-donde-conviene-comprarlo-diciembre-2026","fecha":"2026-12-11"},{"titulo":"INTA Entre Ríos achica su extensión rural","resumen":"Pasó de más de 350 a 240 agentes y de 77 a 16 extensionistas; el norte entrerriano perdió tres técnicos ganaderos. Menos asistencia técnica pública para el productor chico y mediano de la provincia.","fuente":"Elonce","url":"https://www.elonce.com/sociedad/inta-entre-rios-reduccion-de-personal-reestructuracion-y-desafios-para-2027.htm","fecha":"2026-12-10"},{"titulo":"Juramento pide terminar por ley con la media res","resumen":"Miguel de Achával planteó en Agro Management 2026 que el fin de la media res es un tema de inocuidad y debe ser obligatorio. Si avanza, cambia la logística y los costos de la cadena de consumo interno.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/el-fin-de-la-media-res-es-un-tema-de-inocuidad-tiene-que-imponerse-por-ley/","fecha":"2026-12-10"}]}};
   /* DATOS-REALES:FIN */
 
   aplicarDatos() {
@@ -4961,6 +5003,44 @@ class Component extends DCLogic {
   setImpactoIatf(e) { this.setState({ impactoIatf: parseFloat(e.target.value) }); }
   setImpactoCarga(e) { this.setState({ impactoCarga: parseFloat(e.target.value) }); }
 
+  // ===== Chequeo de cría (6 datos + semáforo + ¿vendo o retengo?) =====
+  computeChequeo() {
+    const C = this.state.calc || {}, n = (x) => parseFloat(String(x == null ? '' : x).replace(',', '.')) || 0;
+    const vacas = n(C.vacas), pr = n(C.prenez), de = n(C.destete), ev = n(C.evha), kg = n(C.pesoDestete), mes = String(C.mesVenta || '');
+    const VERDE = '#2E8B57', AMAR = '#8A6420', ROJO = '#C25738';
+    const col = { verde: VERDE, amarillo: AMAR, rojo: ROJO }, bg = { verde: '#E8F3EC', amarillo: '#FBF3E2', rojo: '#FBEAE4' }, txt = { verde: 'Bien', amarillo: 'Ojo', rojo: 'Mejorar' };
+    const it = (nombre, valor, nivel, nota) => ({ nombre, valor, nivel, nota, color: col[nivel], bg: bg[nivel], etiqueta: txt[nivel] });
+    const items = [];
+    if (pr > 0) items.push(it('Preñez al tacto', Math.round(pr) + '%', pr >= 90 ? 'verde' : pr >= 80 ? 'amarillo' : 'rojo', pr >= 90 ? 'Cerca de la meta de 95%.' : 'Meta 95%: revisá condición corporal al servicio, toros revisados y sanidad venérea.'));
+    if (de > 0) items.push(it('Destete sobre preñadas', Math.round(de) + '%', de >= 95 ? 'verde' : de >= 88 ? 'amarillo' : 'rojo', de >= 95 ? 'Pocas pérdidas entre tacto y destete.' : 'Se pierden terneros entre el tacto y el destete: abortos, parto y mortandad al pie.'));
+    if (ev > 0) items.push(it('Carga', ev.toFixed(2).replace('.', ',') + ' EV/ha', ev > 1.1 || ev < 0.5 ? 'amarillo' : 'verde', ev > 1.1 ? 'Carga alta: cuidá el pasto para el invierno.' : ev < 0.5 ? 'Carga baja: puede haber pasto para más vientres o recría.' : 'Carga razonable para cría en campo natural (orientativo).'));
+    if (kg > 0) items.push(it('Kilos del ternero al destete', Math.round(kg) + ' kg', kg >= 180 ? 'verde' : kg >= 150 ? 'amarillo' : 'rojo', kg >= 180 ? 'Buen peso de venta.' : 'Más kilos: estacionar el servicio y concentrar las pariciones.'));
+    const listo = vacas > 0 && pr > 0 && de > 0;
+    const orden = { verde: 0, amarillo: 1, rojo: 2 };
+    const peor = items.reduce((m, x) => (orden[x.nivel] > orden[m] ? x.nivel : m), 'verde');
+    const tern = Number((this.PRECIO_ARS || [])[(this.PRECIO_ARS || []).length - 1]) || 0;
+    const ov = this.state.catOverride || {}, nvCat = (this.PRECIO_CATS || []).find((c) => c.id === 'novillito') || {};
+    const nov = Number(ov.novillito || nvCat.precio) || 0;
+    const real = (pr / 100) * (de / 100), meta = 0.95 * 0.95;
+    const perdidos = listo ? Math.max(0, Math.round(vacas * (meta - real))) : 0;
+    const precioTern = n(C.precio) || tern;
+    const plata = perdidos * (kg || 180) * precioTern;
+    const rel = tern > 0 && nov > 0 ? tern / nov : 0;
+    let venta = 'Sin precios para comparar todavía.', ventaNivel = 'amarillo';
+    if (rel >= 1.25) { venta = 'Vender: el ternero vale ' + rel.toFixed(2).replace('.', ',') + ' veces el novillito por kilo; recriar suele pagar poco.'; ventaNivel = 'verde'; }
+    else if (rel > 0 && rel <= 1.1) { venta = 'Retener: el ternero vale ' + rel.toFixed(2).replace('.', ',') + ' veces el novillito; si tenés pasto, recriar puede pagar.'; ventaNivel = 'verde'; }
+    else if (rel > 0) { venta = 'Neutro: el ternero vale ' + rel.toFixed(2).replace('.', ',') + ' veces el novillito; decide el pasto que tengas.'; }
+    const zafra = /^(Mar|Abr|May)/i.test(mes);
+    return {
+      listo, falta: !listo, items, hayItems: items.length > 0,
+      nivel: listo ? peor : 'amarillo', color: listo ? col[peor] : '#6B7568', bg: listo ? bg[peor] : '#F4F2EB',
+      titulo: !listo ? 'Cargá vacas, preñez y destete para ver tu semáforo' : peor === 'verde' ? 'Tu cría está en buen nivel' : peor === 'amarillo' ? 'Hay terneros para ganar' : 'Estás perdiendo terneros',
+      perdidosTxt: listo ? (perdidos > 0 ? perdidos.toLocaleString('es-AR') + ' terneros menos por año que un rodeo con 95% de preñez y 95% de destete' + (precioTern > 0 ? ' (≈ $' + Math.round(plata).toLocaleString('es-AR') + ')' : '') + '.' : 'Estás a la par de un rodeo con 95% de preñez y 95% de destete.') : '',
+      venta, ventaColor: col[ventaNivel],
+      ventaRef: tern > 0 && nov > 0 ? 'Ternero $' + Math.round(tern).toLocaleString('es-AR') + '/kg · novillito $' + Math.round(nov).toLocaleString('es-AR') + '/kg' : '',
+      zafra, zafraTxt: 'Vendés en la zafra (marzo a mayo): hay más terneros a la venta; si tenés pasto, partir la venta puede ayudar.',
+    };
+  }
   alertaMercado() {
     const serie = this.PRECIO_ARS || [], meses = this.PRECIO_MESES || [];
     const n = serie.length, ult = Number(serie[n - 1]) || 0, ant = Number(serie[n - 2]) || 0;
@@ -5625,7 +5705,7 @@ class Component extends DCLogic {
   }
   EMPTY_DATA = {
     animals: [], potreros: [], aguadas: [], campanias: [], lluvias: [],
-    calc: { ha:0, vacas:0, prenez:0, destete:0, pesoDestete:0, precio:0, mortandad:0, toros:0, sanidadCab:0, suplCab:0, personal:0, otrosHa:0, amortToro:0 },
+    calc: { ha:0, vacas:0, prenez:0, destete:0, pesoDestete:0, precio:0, mortandad:0, toros:0, evha:0, mesVenta:'', sanidadCab:0, suplCab:0, personal:0, otrosHa:0, amortToro:0 },
     presupuesto: { terneros:0, pesoVenta:0, precioVenta:0, vacasRefugo:0, pesoRefugo:0, precioRefugo:0, cSanidad:0, cSuplemento:0, cPersonal:0, cMantenimiento:0, cIatf:0, cComercializacion:0, cImpuestos:0 },
   };
   backupKey() { return 'agrogestor_backup_' + ((this.state.authUser && this.state.authUser.id) || 'x'); }
@@ -6957,6 +7037,9 @@ class Component extends DCLogic {
       setP6: () => this.setPrecioPeriodo('6m'),
       setP12: () => this.setPrecioPeriodo('12m'),
       calc: this.state.calc,
+      chq: this.computeChequeo(),
+      onChqEvha: (e) => this.updCalc('evha', e),
+      onChqMes: (e) => this.updCalc('mesVenta', e),
       r: this.computeCalc(),
       onCalcHa: (e) => this.updCalc('ha', e),
       onCalcVacas: (e) => this.updCalc('vacas', e),
