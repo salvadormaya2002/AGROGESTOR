@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=1280">
 <title>AGROGESTOR</title>
 <script src="./support.js"></script>
 <template id="__bundler_thumbnail" data-bg-color="#0C1410">
@@ -27,6 +27,8 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
+  body { min-width: 1200px; }
+  .ag-auth-wrap { padding-bottom: 96px !important; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { background: #cdc9bd; border-radius: 8px; border: 3px solid transparent; background-clip: padding-box; }
   ::-webkit-scrollbar-thumb:hover { background: #b6b1a3; background-clip: padding-box; }
@@ -35,7 +37,8 @@
   @keyframes ag-float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
   @keyframes ag-scan { 0%{top:0;} 100%{top:100%;} }
   .ag-menu-btn, .ag-backdrop { display:none; }
-  @media (max-width: 860px) {
+  /* Versión celular desactivada a pedido de Salva (18/12): siempre se ve la versión computadora. */
+  @media (max-width: 0px) {
     .ag-side { position:fixed !important; top:0; bottom:0; left:0; z-index:90; width:min(268px, 84vw) !important; height:100% !important; transform:translateX(-100%); transition:transform .2s ease; }
     .ag-side.ag-open { transform:none; box-shadow:0 0 40px rgba(0,0,0,.35); }
     .ag-backdrop { display:block; position:fixed; inset:0; z-index:80; border:0; padding:0; background:rgba(25,40,33,.45); cursor:pointer; }
@@ -64,14 +67,29 @@
     .ag-ini-eco > div:nth-child(3) { border-left:0 !important; padding-left:0 !important; }
     .ag-ini-eco > div > div:last-child { font-size:19px !important; overflow-wrap:anywhere; }
     .ag-chq-in { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+    .ag-camp { grid-template-columns:minmax(0, 1fr) !important; }
     .ag-chq-out { grid-template-columns:minmax(0, 1fr) !important; }
     .ag-pre-grid { grid-template-columns:minmax(0, 1fr) !important; }
     .ag-pre-segs { width:100%; align-items:stretch !important; }
     .ag-pre-seg > button { flex:1 1 0; }
     .ag-pre-src { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; }
+    .ag-auth-foot { padding-bottom:72px; }
+    .ag-map-head { flex-wrap:wrap; }
+    .ag-eco-hero { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:16px !important; padding:18px !important; }
+    .ag-eco-hero > div:nth-child(3) { border-left:0 !important; padding-left:0 !important; }
+    .ag-eco-hero > div > div:nth-child(2) { font-size:19px !important; overflow-wrap:anywhere; }
+    .ag-eco-grid { grid-template-columns:minmax(0, 1fr) !important; }
+    .ag-map-title { flex:1 1 100%; }
+    .ag-map-hbtn { flex:1 1 0 !important; }
+    .ag-map-kpi, .ag-map-idx { grid-template-columns:repeat(2, minmax(0, 1fr)) !important; gap:10px !important; }
+    .ag-map-grid { grid-template-columns:minmax(0, 1fr) !important; }
+    .ag-map-box { height:380px !important; }
+    .ag-map-list { min-height:0 !important; }
+    .ag-map-layer { width:44px; padding:0 !important; justify-content:center; }
+    .ag-map-ltxt { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   }
   .ag-only-sm { display:none; }
-  @media (max-width: 420px) {
+  @media (max-width: 0px) {
     .ag-auth-wrap { padding:16px !important; align-items:flex-start !important; }
     .ag-auth-card { padding:24px 20px !important; }
   }
@@ -599,13 +617,13 @@
     <div style="margin-top:6px; font-size:12px; color:#5E6B5E; text-align:center; line-height:1.45;">Tus datos quedan guardados solo en este navegador.</div>
 
     <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px 6px; margin-top:12px; font-size:13px; color:#5E6B5E;">{{ authSwitchPrompt }} <button type="button" onClick="{{ authSwitchMode }}" style="min-height:44px; padding:0 10px; background:transparent; border:0; border-radius:8px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:700; color:#2E6B43; text-decoration:underline; text-underline-offset:3px;">{{ authSwitchLabel }}</button></div>
-    <div style="text-align:center; margin-top:4px;"><button type="button" onClick="{{ irAlInicio }}" style="min-height:44px; padding:0 14px; background:transparent; border:0; border-radius:8px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; color:#5E6B5E;">← Volver al inicio</button></div>
+    <div class="ag-auth-foot" style="text-align:center; margin-top:4px;"><button type="button" onClick="{{ irAlInicio }}" style="min-height:44px; padding:0 14px; background:transparent; border:0; border-radius:8px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; color:#5E6B5E;">← Volver al inicio</button></div>
   </div>
 </div>
 </sc-if>
 
 <sc-if value="{{ showEmpleadoApp }}" hint-placeholder-val="{{ false }}">
-<div style="min-height:100vh; width:100%; background:#F4F2EB; font-family:'Public Sans', system-ui, sans-serif; color:#1F2A22;">
+<div style="min-height:100vh; width:100%; min-width:1200px; background:#F4F2EB; font-family:'Public Sans', system-ui, sans-serif; color:#1F2A22;">
   <div style="background:#192821; padding:14px 16px;">
     <div style="max-width:560px; margin:0 auto; display:flex; align-items:center; gap:11px;">
       <div style="width:34px; height:34px; flex:none; border-radius:9px; background:linear-gradient(150deg,#3E8E5A,#2E6B43); display:flex; align-items:center; justify-content:center;"><i data-lucide="sprout" style="width:19px;height:19px;color:#fff;"></i></div>
@@ -676,7 +694,7 @@
 </sc-if>
 
 <sc-if value="{{ showOwnerApp }}" hint-placeholder-val="{{ false }}">
-<div style="display:flex; height:100vh; width:100%; overflow:hidden; background:#F4F2EB; font-family:'Public Sans', system-ui, sans-serif; color:#1F2A22;">
+<div style="display:flex; height:100vh; width:100%; min-width:1200px; overflow:hidden; background:#F4F2EB; font-family:'Public Sans', system-ui, sans-serif; color:#1F2A22;">
 
   <!-- ============ SIDEBAR ============ -->
   <sc-if value="{{ menuAbierto }}" hint-placeholder-val="{{ false }}">
@@ -714,7 +732,7 @@
     </nav>
 
     <div style="padding:12px 14px; border-top:1px solid rgba(255,255,255,.07); display:flex; align-items:center; gap:11px;">
-      <div style="width:36px; height:36px; flex:none; border-radius:50%; background:#C99A3A; color:#192821; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">LE</div>
+      <div style="width:36px; height:36px; flex:none; border-radius:50%; background:#C99A3A; color:#192821; font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">{{ ini.campoIniciales }}</div>
       <div style="flex:1; line-height:1.15; min-width:0;">
         <div style="font-size:13px; font-weight:600; color:#EDF0EC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ ini.campoNombre }}</div>
         <div style="font-size:11px; color:#7E9484; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ authUserLabel }}</div>
@@ -729,15 +747,15 @@
     <!-- top bar -->
     <header class="ag-topbar" style="flex:none; height:64px; background:#FBFAF6; border-bottom:1px solid #E6E2D6; display:flex; align-items:center; gap:18px; padding:0 26px;">
       <button class="ag-menu-btn" onClick="{{ abrirMenu }}" aria-label="Abrir menú" style="width:44px; height:44px; flex:none; align-items:center; justify-content:center; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer;"><i data-lucide="menu" style="width:20px; height:20px; color:#1F2A22;"></i></button>
-      <div style="flex:1; min-width:0;">
-        <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; color:#1F2A22; line-height:1.1;">{{ pageTitle }}</div>
-        <div style="font-size:12px; color:#8A9389; margin-top:1px;">{{ hoyTxt }}</div>
+      <div style="flex:1; min-width:220px;">
+        <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; color:#1F2A22; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ pageTitle }}</div>
+        <div style="font-size:12px; color:#5E6B5E; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ hoyTxt }}</div>
       </div>
-      <div class="ag-hide-sm" style="display:flex; align-items:center; gap:8px; height:38px; padding:0 13px; background:#fff; border:1px solid #E2DED1; border-radius:10px; width:240px;">
+      <div class="ag-hide-sm" style="display:flex; align-items:center; gap:8px; height:38px; padding:0 13px; background:#fff; border:1px solid #E2DED1; border-radius:10px; width:240px; flex:none;">
         <i data-lucide="search" style="width:15px; height:15px; color:#A6AC9E;"></i>
         <input placeholder="Buscar animal, evento…" style="border:0; outline:0; background:transparent; font-family:'Public Sans',sans-serif; font-size:13px; color:#1F2A22; width:100%;" />
       </div>
-      <button onClick="{{ goReportes }}" style="display:flex; align-items:center; gap:7px; height:38px; padding:0 14px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:#3A4A40;" style-hover="border-color:#2E6B43; color:#2E6B43;">
+      <button onClick="{{ goReportes }}" style="flex:none; display:flex; align-items:center; gap:7px; height:38px; padding:0 14px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:#3A4A40;" style-hover="border-color:#2E6B43; color:#2E6B43;">
         <i data-lucide="download" style="width:15px; height:15px;"></i> <span class="ag-hide-sm">Exportar</span>
       </button>
       <button onClick="{{ goAlertas }}" style="position:relative; width:38px; height:38px; flex:none; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;">
@@ -1009,7 +1027,6 @@
         <sc-if value="{{ ini.ecoVacio }}" hint-placeholder-val="{{ false }}">
           <div style="font-size:12.5px; color:#6B7568; margin-top:8px;">El resultado sale de la calculadora: cargá hectáreas, vacas, preñez y costos para verlo.</div>
         </sc-if>
-        </div>
 
       </div>
       </sc-if>
@@ -1785,6 +1802,16 @@
           <i data-lucide="user-check" style="width:18px; height:18px; color:#B6BBAD;"></i>
         </div>
 
+        <!-- Tu campo: nombre y ubicación (pedido de Salva 18/12) -->
+        <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:22px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:8px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:6px;"><i data-lucide="home" style="width:17px;height:17px;color:#2E6B43;"></i>Tu campo</div>
+          <div style="font-size:12.5px; color:#5E6B5E; margin-bottom:14px;">El nombre sale en el panel, en los informes PDF y en el asistente. Se guarda solo.</div>
+          <label for="ag-campo-nombre" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Nombre del campo</label>
+          <input id="ag-campo-nombre" value="{{ campoNombreInput }}" onInput="{{ onCampoNombre }}" placeholder="Ej: El Amparo" style="width:100%; height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:15px; color:#1F2A22; box-sizing:border-box; margin-bottom:12px;" />
+          <label for="ag-campo-ubic" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Ubicación (opcional)</label>
+          <input id="ag-campo-ubic" value="{{ campoUbicInput }}" onInput="{{ onCampoUbic }}" placeholder="Ej: Ruta 14 km 11 · Gualeguaychú, Entre Ríos" style="width:100%; height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:15px; color:#1F2A22; box-sizing:border-box;" />
+        </div>
+
         <!-- ===== AYUDA: PRIMEROS PASOS EN EL CAMPO (Francisco, aprobado por Salva 14/12) ===== -->
         <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:22px; margin-bottom:16px;">
           <div style="display:flex; align-items:center; gap:8px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:6px;"><i data-lucide="life-buoy" style="width:17px;height:17px;color:#2E6B43;"></i>Ayuda: primeros pasos en el campo</div>
@@ -2269,28 +2296,28 @@
       <sc-if value="{{ isMapa }}" hint-placeholder-val="{{ false }}">
       <div style="max-width:1180px; margin:0 auto;">
 
-        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:18px;">
-          <div>
+        <div class="ag-map-head" style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:18px;">
+          <div class="ag-map-title">
             <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Mapa satelital</div>
-            <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">Dibujá tus potreros sobre la imagen satelital real del campo. El sistema calcula la superficie exacta en hectáreas y la capacidad de carga de cada uno.</div>
+            <div style="font-size:13.5px; color:#5E6B5E; margin-top:7px;">Dibujá tus potreros sobre la imagen satelital real del campo. El sistema calcula la superficie exacta en hectáreas y la capacidad de carga de cada uno.</div>
           </div>
           <sc-if value="{{ dibujando }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ cancelarDibujo }}" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#C25738; flex:none;"><i data-lucide="x" style="width:16px;height:16px;"></i> Cancelar</button>
+            <button onClick="{{ cancelarDibujo }}" class="ag-map-hbtn" style="display:flex; align-items:center; justify-content:center; gap:7px; height:44px; padding:0 16px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#C25738; flex:none;"><i data-lucide="x" style="width:16px;height:16px;"></i> Cancelar</button>
           </sc-if>
           <sc-if value="{{ noDibujando }}" hint-placeholder-val="{{ true }}">
-            <button onClick="{{ iniciarDibujo }}" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; flex:none; box-shadow:0 3px 10px rgba(46,107,67,.25);"><i data-lucide="pencil-ruler" style="width:16px;height:16px;"></i> Dibujar potrero</button>
+            <button onClick="{{ iniciarDibujo }}" class="ag-map-hbtn" style="display:flex; align-items:center; justify-content:center; gap:7px; height:44px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; flex:none; box-shadow:0 3px 10px rgba(46,107,67,.25);"><i data-lucide="pencil-ruler" style="width:16px;height:16px;"></i> Dibujar potrero</button>
           </sc-if>
           <sc-if value="{{ mapa.hayPotreros }}" hint-placeholder-val="{{ false }}">
-            <button onClick="{{ descargarInformeMapa }}" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#3A4A40; flex:none;" style-hover="border-color:#2E6B43; color:#2E6B43;"><i data-lucide="download" style="width:16px;height:16px;"></i> Informe</button>
+            <button onClick="{{ descargarInformeMapa }}" class="ag-map-hbtn" style="display:flex; align-items:center; justify-content:center; gap:7px; height:44px; padding:0 16px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#3A4A40; flex:none;" style-hover="border-color:#2E6B43; color:#2E6B43;"><i data-lucide="download" style="width:16px;height:16px;"></i> Informe</button>
           </sc-if>
         </div>
 
         <!-- KPIs -->
-        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px;">
-          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Superficie dibujada</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#1F2A22;">{{ mapa.totalHa }} <span style="font-size:13px; color:#A6AC9E;">ha</span></div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">{{ mapa.campoTxt }}</div></div>
-          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Potreros</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#1F2A22;">{{ mapa.count }}</div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">{{ aguadasCount }} aguadas · prom. {{ mapa.promHa }} ha</div></div>
-          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#8A9389; font-weight:600;">Capacidad total</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#2E6B43;">{{ mapa.evTotal }} <span style="font-size:13px; color:#A6AC9E;">EV</span></div><div style="font-size:11.5px; color:#A6AC9E; margin-top:4px;">≈ vacas con cría · a 0,88 EV/ha</div></div>
-          <div style="background:#192821; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Imagen</div><div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; margin-top:8px; color:#fff; line-height:1.2;">Satélite Esri</div><div style="font-size:11.5px; color:#5E7466; margin-top:4px;">World Imagery · alta resolución</div></div>
+        <div class="ag-map-kpi" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; margin-bottom:16px;">
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#5E6B5E; font-weight:600;">Superficie dibujada</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#1F2A22;">{{ mapa.totalHa }} <span style="font-size:13px; color:#6B7568;">ha</span></div><div style="font-size:12px; color:#6B7568; margin-top:4px;">{{ mapa.campoTxt }}</div></div>
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#5E6B5E; font-weight:600;">Potreros</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#1F2A22;">{{ mapa.count }}</div><div style="font-size:12px; color:#6B7568; margin-top:4px;">{{ aguadasCount }} aguadas · prom. {{ mapa.promHa }} ha</div></div>
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#5E6B5E; font-weight:600;">Capacidad total</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:23px; margin-top:6px; color:#2E6B43;">{{ mapa.evTotal }} <span style="font-size:13px; color:#6B7568;">EV</span></div><div style="font-size:12px; color:#6B7568; margin-top:4px;">≈ vacas con cría · a 0,88 EV/ha</div></div>
+          <div style="background:#192821; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Imagen</div><div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; margin-top:8px; color:#fff; line-height:1.2;">Satélite Esri</div><div style="font-size:12px; color:#9FB3A6; margin-top:4px;">World Imagery · alta resolución</div></div>
         </div>
 
         <!-- índices de manejo (aparecen con hacienda cargada) -->
@@ -2299,25 +2326,25 @@
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
             <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22;">Índices de carga del campo</span>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <span style="font-size:11.5px; color:#8A9389; font-weight:600;">Pintar mapa por:</span>
+              <span style="font-size:12px; color:#5E6B5E; font-weight:600;">Pintar mapa por:</span>
               <div style="display:flex; gap:3px; background:#F4F2EB; border-radius:9px; padding:3px;">
-                <button onClick="{{ mapaColorLote }}" style="padding:6px 12px; border:0; cursor:pointer; border-radius:6px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ mapa.segLoteBg }}; color:{{ mapa.segLoteFg }}; box-shadow:{{ mapa.segLoteSh }};">Lote</button>
-                <button onClick="{{ mapaColorEstado }}" style="padding:6px 12px; border:0; cursor:pointer; border-radius:6px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ mapa.segEstadoBg }}; color:{{ mapa.segEstadoFg }}; box-shadow:{{ mapa.segEstadoSh }};">Pastizal</button>
-                <button onClick="{{ mapaColorCarga }}" style="padding:6px 12px; border:0; cursor:pointer; border-radius:6px; font-family:'Public Sans',sans-serif; font-size:12px; font-weight:600; background:{{ mapa.segCargaBg }}; color:{{ mapa.segCargaFg }}; box-shadow:{{ mapa.segCargaSh }};">Carga</button>
+                <button onClick="{{ mapaColorLote }}" style="min-height:44px; padding:6px 14px; border:0; cursor:pointer; border-radius:6px; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; background:{{ mapa.segLoteBg }}; color:{{ mapa.segLoteFg }}; box-shadow:{{ mapa.segLoteSh }};">Lote</button>
+                <button onClick="{{ mapaColorEstado }}" style="min-height:44px; padding:6px 14px; border:0; cursor:pointer; border-radius:6px; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; background:{{ mapa.segEstadoBg }}; color:{{ mapa.segEstadoFg }}; box-shadow:{{ mapa.segEstadoSh }};">Pastizal</button>
+                <button onClick="{{ mapaColorCarga }}" style="min-height:44px; padding:6px 14px; border:0; cursor:pointer; border-radius:6px; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; background:{{ mapa.segCargaBg }}; color:{{ mapa.segCargaFg }}; box-shadow:{{ mapa.segCargaSh }};">Carga</button>
               </div>
             </div>
           </div>
-          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;">
-            <div><div style="font-size:12px; color:#8A9389; font-weight:600;">Hacienda ubicada</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:21px; color:#1F2A22; margin-top:5px;">{{ mapa.animalesTot }}</div><div style="font-size:11px; color:#A6AC9E; margin-top:3px;">{{ mapa.haCabeza }} ha/cabeza</div></div>
-            <div><div style="font-size:12px; color:#8A9389; font-weight:600;">EV asignados</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:21px; color:#1F2A22; margin-top:5px;">{{ mapa.evAsignado }}</div><div style="font-size:11px; color:#A6AC9E; margin-top:3px;">de {{ mapa.evTotal }} EV de capacidad</div></div>
-            <div><div style="font-size:12px; color:#8A9389; font-weight:600;">Balance forrajero</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:21px; color:{{ mapa.balanceColor }}; margin-top:5px;">{{ mapa.balance }}</div><div style="font-size:11px; color:#A6AC9E; margin-top:3px;">{{ mapa.balanceTxt }}</div></div>
+          <div class="ag-map-idx" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px;">
+            <div><div style="font-size:12px; color:#5E6B5E; font-weight:600;">Hacienda ubicada</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:21px; color:#1F2A22; margin-top:5px;">{{ mapa.animalesTot }}</div><div style="font-size:12px; color:#6B7568; margin-top:3px;">{{ mapa.haCabeza }} ha/cabeza</div></div>
+            <div><div style="font-size:12px; color:#5E6B5E; font-weight:600;">EV asignados</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:21px; color:#1F2A22; margin-top:5px;">{{ mapa.evAsignado }}</div><div style="font-size:12px; color:#6B7568; margin-top:3px;">de {{ mapa.evTotal }} EV de capacidad</div></div>
+            <div><div style="font-size:12px; color:#5E6B5E; font-weight:600;">Balance forrajero</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:21px; color:{{ mapa.balanceColor }}; margin-top:5px;">{{ mapa.balance }}</div><div style="font-size:12px; color:#6B7568; margin-top:3px;">{{ mapa.balanceTxt }}</div></div>
             <div>
-              <div style="font-size:12px; color:#8A9389; font-weight:600;">Uso de la capacidad</div>
+              <div style="font-size:12px; color:#5E6B5E; font-weight:600;">Uso de la capacidad</div>
               <div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:21px; color:{{ mapa.usoColor }}; margin-top:5px;">{{ mapa.usoPct }}</div>
               <div style="height:6px; background:#F0EEE4; border-radius:4px; overflow:hidden; margin-top:7px;"><div style="height:100%; width:{{ mapa.usoW }}; background:{{ mapa.usoColor }}; border-radius:4px;"></div></div>
             </div>
           </div>
-          <div style="font-size:11px; color:#A6AC9E; margin-top:12px; line-height:1.5;"><b style="color:#8A9389;">EV = Equivalente Vaca:</b> una vaca de 400 kg que cría un ternero al año (consume ~3.000 kg de pasto seco). La capacidad {{ mapa.evTotal }} EV es cuántas vacas así sostiene el campo — 2 terneros ≈ 1 EV.</div>
+          <div style="font-size:12px; color:#6B7568; margin-top:12px; line-height:1.5;"><b style="color:#5E6B5E;">EV = Equivalente Vaca:</b> una vaca de 400 kg que cría un ternero al año (consume ~3.000 kg de pasto seco). La capacidad {{ mapa.evTotal }} EV es cuántas vacas así sostiene el campo — 2 terneros ≈ 1 EV.</div>
         </div>
         </sc-if>
 
@@ -2331,17 +2358,17 @@
         </div>
         </sc-if>
 
-        <div style="display:grid; grid-template-columns:1fr 320px; gap:16px; align-items:start;">
+        <div class="ag-map-grid" style="display:grid; grid-template-columns:minmax(0, 1fr) 320px; gap:16px; align-items:start;">
 
           <!-- map -->
-          <div style="position:relative; height:560px; border-radius:16px; overflow:hidden; border:1px solid #E9E5D9; background:#DDE3D8;">
+          <div class="ag-map-box" style="position:relative; height:560px; border-radius:16px; overflow:hidden; border:1px solid #E9E5D9; background:#DDE3D8;">
             <div id="mapaMount" style="position:absolute; inset:0;"></div>
             <div style="position:absolute; top:12px; right:12px; z-index:600; display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
-              <button onClick="{{ toggleNdvi }}" style="display:flex; align-items:center; gap:7px; height:36px; padding:0 13px; background:{{ ndviBtnBg }}; border:1px solid {{ ndviBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ ndviBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="leaf" style="width:15px;height:15px;"></i> Verdor NDVI</button>
-              <button onClick="{{ toggleEvi }}" style="display:flex; align-items:center; gap:7px; height:36px; padding:0 13px; background:{{ eviBtnBg }}; border:1px solid {{ eviBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ eviBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="sprout" style="width:15px;height:15px;"></i> Biomasa EVI</button>
-              <button onClick="{{ toggleLst }}" style="display:flex; align-items:center; gap:7px; height:36px; padding:0 13px; background:{{ lstBtnBg }}; border:1px solid {{ lstBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ lstBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="thermometer-sun" style="width:15px;height:15px;"></i> Temperatura</button>
-              <button onClick="{{ toggleCaminos }}" style="display:flex; align-items:center; gap:7px; height:36px; padding:0 13px; background:{{ caminosBtnBg }}; border:1px solid {{ caminosBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ caminosBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="route" style="width:15px;height:15px;"></i> Caminos y agua</button>
-              <button onClick="{{ toggleAguada }}" style="display:flex; align-items:center; gap:7px; height:36px; padding:0 13px; background:{{ aguadaBtnBg }}; border:1px solid {{ aguadaBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ aguadaBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="droplet" style="width:15px;height:15px;"></i> Marcar aguada</button>
+              <button class="ag-map-layer" aria-label="Verdor NDVI" title="Verdor NDVI" onClick="{{ toggleNdvi }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 13px; background:{{ ndviBtnBg }}; border:1px solid {{ ndviBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ ndviBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="leaf" style="width:15px;height:15px;"></i><span class="ag-map-ltxt">Verdor NDVI</span></button>
+              <button class="ag-map-layer" aria-label="Biomasa EVI" title="Biomasa EVI" onClick="{{ toggleEvi }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 13px; background:{{ eviBtnBg }}; border:1px solid {{ eviBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ eviBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="sprout" style="width:15px;height:15px;"></i><span class="ag-map-ltxt">Biomasa EVI</span></button>
+              <button class="ag-map-layer" aria-label="Temperatura" title="Temperatura" onClick="{{ toggleLst }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 13px; background:{{ lstBtnBg }}; border:1px solid {{ lstBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ lstBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="thermometer-sun" style="width:15px;height:15px;"></i><span class="ag-map-ltxt">Temperatura</span></button>
+              <button class="ag-map-layer" aria-label="Caminos y agua" title="Caminos y agua" onClick="{{ toggleCaminos }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 13px; background:{{ caminosBtnBg }}; border:1px solid {{ caminosBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ caminosBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="route" style="width:15px;height:15px;"></i><span class="ag-map-ltxt">Caminos y agua</span></button>
+              <button class="ag-map-layer" aria-label="Marcar aguada" title="Marcar aguada" onClick="{{ toggleAguada }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 13px; background:{{ aguadaBtnBg }}; border:1px solid {{ aguadaBtnBorder }}; border-radius:9px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:12.5px; font-weight:600; color:{{ aguadaBtnFg }}; box-shadow:0 2px 8px rgba(0,0,0,.15);"><i data-lucide="droplet" style="width:15px;height:15px;"></i><span class="ag-map-ltxt">Marcar aguada</span></button>
             </div>
             <sc-if value="{{ aguadaOn }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:600; background:#2C8DC4; color:#fff; padding:8px 15px; border-radius:20px; font-size:12.5px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,.3); display:flex; align-items:center; gap:8px;"><i data-lucide="mouse-pointer-click" style="width:14px;height:14px;"></i> Hacé clic donde está el bebedero o tanque · clic en una aguada para borrarla</div>
@@ -2351,26 +2378,26 @@
             </sc-if>
             <sc-if value="{{ ndviOn }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute; bottom:12px; right:12px; z-index:600; background:rgba(25,40,33,.9); border-radius:10px; padding:11px 13px; box-shadow:0 3px 12px rgba(0,0,0,.3);">
-                <div style="font-size:11px; font-weight:700; color:#fff; margin-bottom:7px;">Verdor de la vegetación</div>
+                <div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:7px;">Verdor de la vegetación</div>
                 <div style="width:150px; height:9px; border-radius:5px; background:linear-gradient(90deg,#B5651D,#D9B24A,#9BCB4A,#3E8E5A,#14532D);"></div>
-                <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:9.5px; color:#BCC8BF; font-family:'IBM Plex Mono',monospace;"><span>Seco</span><span>Verde activo</span></div>
-                <div style="font-size:9.5px; color:#7E9484; margin-top:6px;">NASA MODIS · compuesto 8 días</div>
+                <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:12px; color:#BCC8BF; font-family:'IBM Plex Mono',monospace;"><span>Seco</span><span>Verde activo</span></div>
+                <div style="font-size:12px; color:#7E9484; margin-top:6px;">NASA MODIS · compuesto 8 días</div>
               </div>
             </sc-if>
             <sc-if value="{{ eviOn }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:600; background:rgba(25,40,33,.9); border-radius:10px; padding:11px 13px; box-shadow:0 3px 12px rgba(0,0,0,.3);">
-                <div style="font-size:11px; font-weight:700; color:#fff; margin-bottom:7px;">Biomasa (EVI)</div>
+                <div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:7px;">Biomasa (EVI)</div>
                 <div style="width:150px; height:9px; border-radius:5px; background:linear-gradient(90deg,#C9A66B,#D9D24A,#9BCB4A,#4F9E6C,#14532D);"></div>
-                <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:9.5px; color:#BCC8BF; font-family:'IBM Plex Mono',monospace;"><span>Poca</span><span>Mucha</span></div>
-                <div style="font-size:9.5px; color:#7E9484; margin-top:6px;">NASA MODIS · cantidad de forraje</div>
+                <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:12px; color:#BCC8BF; font-family:'IBM Plex Mono',monospace;"><span>Poca</span><span>Mucha</span></div>
+                <div style="font-size:12px; color:#7E9484; margin-top:6px;">NASA MODIS · cantidad de forraje</div>
               </div>
             </sc-if>
             <sc-if value="{{ lstOn }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute; bottom:12px; left:12px; z-index:600; background:rgba(25,40,33,.9); border-radius:10px; padding:11px 13px; box-shadow:0 3px 12px rgba(0,0,0,.3);">
-                <div style="font-size:11px; font-weight:700; color:#fff; margin-bottom:7px;">Temperatura de superficie</div>
+                <div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:7px;">Temperatura de superficie</div>
                 <div style="width:150px; height:9px; border-radius:5px; background:linear-gradient(90deg,#4A7DB5,#9BCB4A,#F2E2B8,#E8A33D,#C25738);"></div>
-                <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:9.5px; color:#BCC8BF; font-family:'IBM Plex Mono',monospace;"><span>Frío</span><span>Calor</span></div>
-                <div style="font-size:9.5px; color:#7E9484; margin-top:6px;">NASA MODIS · día</div>
+                <div style="display:flex; justify-content:space-between; margin-top:5px; font-size:12px; color:#BCC8BF; font-family:'IBM Plex Mono',monospace;"><span>Frío</span><span>Calor</span></div>
+                <div style="font-size:12px; color:#7E9484; margin-top:6px;">NASA MODIS · día</div>
               </div>
             </sc-if>
             <sc-if value="{{ mapa.hayPotreros }}" hint-placeholder-val="{{ true }}">
@@ -2382,7 +2409,7 @@
           </div>
 
           <!-- potrero list -->
-          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px; min-height:560px;">
+          <div class="ag-map-list" style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px; min-height:560px;">
             <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:14px;">Potreros</div>
 
             <sc-if value="{{ mapa.hayPotreros }}" hint-placeholder-val="{{ false }}">
@@ -2391,45 +2418,45 @@
                 <div style="border:1px solid {{ p.selBorder }}; border-radius:12px; padding:12px; background:#FBFAF6;">
                   <div style="display:flex; align-items:center; gap:9px;">
                     <span style="width:12px; height:12px; border-radius:3px; background:{{ p.color }}; flex:none;"></span>
-                    <input value="{{ p.nombre }}" onInput="{{ p.onName }}" onFocus="{{ p.onSel }}" style="flex:1; min-width:0; border:0; outline:0; background:transparent; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:700; color:#1F2A22;" />
-                    <button onClick="{{ p.onDel }}" style="width:26px; height:26px; flex:none; border:0; background:transparent; cursor:pointer; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#B6BBAD;" style-hover="background:#F6E2D9; color:#C25738;"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                    <input value="{{ p.nombre }}" onInput="{{ p.onName }}" onFocus="{{ p.onSel }}" style="flex:1; min-width:0; border:0; outline:0; background:transparent; font-family:'Public Sans',sans-serif; font-size:16px; font-weight:700; color:#1F2A22;" />
+                    <button onClick="{{ p.onDel }}" aria-label="Borrar potrero" title="Borrar potrero" style="width:44px; height:44px; margin:-8px -8px -8px 0; flex:none; border:0; background:transparent; cursor:pointer; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#6B7568;" style-hover="background:#F6E2D9; color:#C25738;"><i data-lucide="trash-2" style="width:18px;height:18px;"></i></button>
                   </div>
 
                   <div style="display:flex; align-items:center; gap:12px; margin-top:10px; padding-left:21px;">
                     <span style="font-family:'IBM Plex Mono',monospace; font-size:15px; font-weight:600; color:#1F2A22;">{{ p.areaHa }} ha</span>
-                    <span style="font-size:11px; color:#A6AC9E;">{{ p.pct }}</span>
-                    <span style="display:inline-flex; align-items:center; gap:5px; margin-left:auto; font-size:11px; font-weight:600; color:{{ p.cargaColor }};"><span style="width:7px; height:7px; border-radius:50%; background:{{ p.cargaColor }};"></span>{{ p.carga }} EV/ha</span>
+                    <span style="font-size:12px; color:#6B7568;">{{ p.pct }}</span>
+                    <span style="display:inline-flex; align-items:center; gap:5px; margin-left:auto; font-size:12px; font-weight:600; color:{{ p.cargaColor }};"><span style="width:7px; height:7px; border-radius:50%; background:{{ p.cargaColor }};"></span>{{ p.carga }} EV/ha</span>
                   </div>
 
                   <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
                     <div>
-                      <label style="display:block; font-size:10.5px; font-weight:600; color:#8A9389; margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;">Hacienda</label>
-                      <div style="display:flex; align-items:center; height:32px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; padding:0 9px;"><input value="{{ p.animales }}" onInput="{{ p.onAnimales }}" onFocus="{{ p.onSel }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#1F2A22;background:transparent;" /><span style="font-size:10px;color:#B6BBAD;">cab</span></div>
+                      <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;">Hacienda</label>
+                      <div style="display:flex; align-items:center; height:44px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; padding:0 10px;"><input inputmode="numeric" pattern="[0-9]*" value="{{ p.animales }}" onInput="{{ p.onAnimales }}" onFocus="{{ p.onSel }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">cab</span></div>
                     </div>
                     <div>
-                      <label style="display:block; font-size:10.5px; font-weight:600; color:#8A9389; margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;">Categoría</label>
-                      <select value="{{ p.categoria }}" onChange="{{ p.onCategoria }}" style="width:100%; height:32px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; font-family:'Public Sans',sans-serif; font-size:12px; color:#3A4A40; padding:0 6px; cursor:pointer;"><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Toros</option><option>Novillos</option></select>
+                      <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;">Categoría</label>
+                      <select value="{{ p.categoria }}" onChange="{{ p.onCategoria }}" style="width:100%; height:44px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; font-family:'Public Sans',sans-serif; font-size:16px; color:#3A4A40; padding:0 8px; cursor:pointer;"><option>Vacas</option><option>Vaquillonas</option><option>Terneros</option><option>Toros</option><option>Novillos</option></select>
                     </div>
                     <div>
-                      <label style="display:block; font-size:10.5px; font-weight:600; color:#8A9389; margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;">Pastizal</label>
-                      <select value="{{ p.estado }}" onChange="{{ p.onEstado }}" style="width:100%; height:32px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; font-family:'Public Sans',sans-serif; font-size:12px; color:#3A4A40; padding:0 6px; cursor:pointer;"><option>Excelente</option><option>Bueno</option><option>Regular</option><option>Bajo</option></select>
+                      <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;">Pastizal</label>
+                      <select value="{{ p.estado }}" onChange="{{ p.onEstado }}" style="width:100%; height:44px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; font-family:'Public Sans',sans-serif; font-size:16px; color:#3A4A40; padding:0 8px; cursor:pointer;"><option>Excelente</option><option>Bueno</option><option>Regular</option><option>Bajo</option></select>
                     </div>
                     <div>
-                      <label style="display:block; font-size:10.5px; font-weight:600; color:#8A9389; margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;">Uso</label>
-                      <select value="{{ p.uso }}" onChange="{{ p.onUso }}" style="width:100%; height:32px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; font-family:'Public Sans',sans-serif; font-size:12px; color:#3A4A40; padding:0 6px; cursor:pointer;"><option>Pastoreo</option><option>Reserva</option><option>Recría</option><option>Toros</option><option>Aguada</option><option>Descanso</option></select>
+                      <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:4px; text-transform:uppercase; letter-spacing:.03em;">Uso</label>
+                      <select value="{{ p.uso }}" onChange="{{ p.onUso }}" style="width:100%; height:44px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; font-family:'Public Sans',sans-serif; font-size:16px; color:#3A4A40; padding:0 8px; cursor:pointer;"><option>Pastoreo</option><option>Reserva</option><option>Recría</option><option>Toros</option><option>Aguada</option><option>Descanso</option></select>
                     </div>
                   </div>
 
-                  <div style="display:flex; align-items:center; gap:14px; margin-top:11px; padding-top:10px; border-top:1px solid #F2F0E7;">
-                    <span style="display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:#5E6B5E;"><span style="width:8px; height:8px; border-radius:50%; background:{{ p.estadoColor }};"></span>{{ p.estado }}</span>
-                    <span style="font-size:11.5px; color:#8A9389;">{{ p.ev }} EV · {{ p.cargaTxt }}</span>
-                    <label style="display:inline-flex; align-items:center; gap:5px; margin-left:auto; font-size:11.5px; color:#5E6B5E; cursor:pointer;"><input type="checkbox" checked="{{ p.aguaSi }}" onChange="{{ p.onAgua }}" style="accent-color:#2E6B43; cursor:pointer;" /> Agua</label>
+                  <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin-top:11px; padding-top:10px; border-top:1px solid #F2F0E7;">
+                    <span style="display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#5E6B5E;"><span style="width:8px; height:8px; border-radius:50%; background:{{ p.estadoColor }};"></span>{{ p.estado }}</span>
+                    <span style="font-size:12px; color:#5E6B5E;">{{ p.ev }} EV · {{ p.cargaTxt }}</span>
+                    <label style="display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 4px; margin:-10px 0 -10px auto; font-size:12px; color:#5E6B5E; cursor:pointer;"><input type="checkbox" checked="{{ p.aguaSi }}" onChange="{{ p.onAgua }}" style="width:20px; height:20px; accent-color:#2E6B43; cursor:pointer;" /> Agua</label>
                   </div>
 
-                  <div style="display:flex; align-items:center; gap:8px; margin-top:10px;">
-                    <span style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:{{ p.diasColor }}; flex:1;"><i data-lucide="clock" style="width:13px; height:13px; color:#A6AC9E;"></i> {{ p.diasTxt }}</span>
+                  <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                    <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:{{ p.diasColor }}; flex:1 1 140px;"><i data-lucide="clock" style="width:13px; height:13px; color:#6B7568;"></i> {{ p.diasTxt }}</span>
                     <sc-if value="{{ p.puedeMover }}" hint-placeholder-val="{{ false }}">
-                      <select value="" onChange="{{ p.onMover }}" style="height:30px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; font-family:'Public Sans',sans-serif; font-size:11.5px; color:#2E6B43; padding:0 8px; cursor:pointer; font-weight:600;">
+                      <select value="" onChange="{{ p.onMover }}" style="height:44px; border:1px solid #E6E2D6; border-radius:8px; background:#fff; font-family:'Public Sans',sans-serif; font-size:16px; color:#2E6B43; padding:0 10px; cursor:pointer; font-weight:600; max-width:100%;">
                         <option value="">Mover a…</option>
                         <sc-for list="{{ p.destinos }}" as="d" hint-placeholder-count="2"><option value="{{ d.id }}">{{ d.nombre }}</option></sc-for>
                       </select>
@@ -2442,17 +2469,17 @@
 
             <sc-if value="{{ mapa.vacio }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:30px 10px;">
-                <div style="width:52px; height:52px; border-radius:14px; background:#F4F2EB; display:flex; align-items:center; justify-content:center; margin-bottom:14px;"><i data-lucide="map" style="width:26px;height:26px;color:#B6BBAD;"></i></div>
+                <div style="width:52px; height:52px; border-radius:14px; background:#F4F2EB; display:flex; align-items:center; justify-content:center; margin-bottom:14px;"><i data-lucide="map" style="width:26px;height:26px;color:#6B7568;"></i></div>
                 <div style="font-size:13.5px; font-weight:600; color:#1F2A22;">Todavía no hay potreros</div>
-                <div style="font-size:12.5px; color:#8A9389; margin-top:6px; line-height:1.5;">Mové el mapa hasta tu campo y dibujá el primer potrero para ver su superficie.</div>
-                <button onClick="{{ iniciarDibujo }}" style="display:flex; align-items:center; gap:7px; height:38px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:#fff; margin-top:16px;"><i data-lucide="pencil-ruler" style="width:15px;height:15px;"></i> Dibujar primer potrero</button>
+                <div style="font-size:12.5px; color:#5E6B5E; margin-top:6px; line-height:1.5;">Mové el mapa hasta tu campo y dibujá el primer potrero para ver su superficie.</div>
+                <button onClick="{{ iniciarDibujo }}" style="display:flex; align-items:center; gap:7px; height:44px; padding:0 18px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; margin-top:16px;"><i data-lucide="pencil-ruler" style="width:15px;height:15px;"></i> Dibujar primer potrero</button>
               </div>
             </sc-if>
           </div>
 
         </div>
 
-        <div style="display:flex; gap:9px; margin-top:16px; padding:14px 18px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;"><i data-lucide="info" style="width:16px;height:16px;color:#B9852A;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#7A6A38; line-height:1.5;">La superficie se calcula geodésicamente (precisión de campo). Movés el mapa hasta tu establecimiento, hacés clic en "Dibujar potrero" y marcás las esquinas. Cada potrero guarda su uso y capacidad de carga.</span></div>
+        <div style="display:flex; gap:9px; margin-top:16px; padding:14px 18px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;"><i data-lucide="info" style="width:16px;height:16px;color:#8A6420;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#7A6A38; line-height:1.5;">La superficie se calcula geodésicamente (precisión de campo). Movés el mapa hasta tu establecimiento, hacés clic en "Dibujar potrero" y marcás las esquinas. Cada potrero guarda su uso y capacidad de carga.</span></div>
 
       </div>
       </sc-if>
@@ -2577,18 +2604,30 @@
 
         <div style="margin-bottom:20px;">
           <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Economía</div>
-          <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">Ingresos y egresos de la campaña 2026 discriminados por concepto. El resultado neto es lo que efectivamente queda en el campo.</div>
+          <div style="font-size:13.5px; color:#5E6B5E; margin-top:7px;">Ingresos y egresos de la campaña 2026 discriminados por concepto. El resultado neto es lo que efectivamente queda en el campo.</div>
         </div>
+
+        <!-- real: ventas y compras cargadas -->
+        <sc-if value="{{ mv.hayReal }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; background:#EAF3EC; border:1px solid #B9D6C1; border-radius:14px; padding:14px 18px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#1F4A2E;"><i data-lucide="receipt" style="width:16px;height:16px;"></i>Real {{ mv.anio }}</div>
+          <div style="font-size:13px; color:#1F4A2E;">Ventas netas <b style="font-family:'IBM Plex Mono',monospace;">{{ mv.ventasNeto }}</b></div>
+          <div style="font-size:13px; color:#1F4A2E;">Compras <b style="font-family:'IBM Plex Mono',monospace;">{{ mv.comprasNeto }}</b></div>
+          <div style="font-size:13px; color:#1F4A2E;">Ventas − compras <b style="font-family:'IBM Plex Mono',monospace;">{{ mv.saldo }}</b></div>
+          <button onClick="{{ goMovs }}" style="margin-left:auto; height:36px; padding:0 14px; background:#fff; border:1px solid #B9D6C1; border-radius:9px; cursor:pointer; font-size:13px; font-weight:600; color:#1F4A2E;">Ver operaciones</button>
+          <div style="flex-basis:100%; font-size:12px; color:#3A5A44;">Estos son los números reales cargados. Las tarjetas de abajo siguen siendo la estimación de la calculadora.</div>
+        </div>
+        </sc-if>
 
         <!-- hero neto -->
-        <div style="background:#192821; border-radius:16px; padding:22px 26px; margin-bottom:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+        <div class="ag-eco-hero" style="background:#192821; border-radius:16px; padding:22px 26px; margin-bottom:16px; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px;">
           <div><div style="font-size:12px; color:#7E9484; font-weight:600;">Ingreso bruto</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#fff; margin-top:6px;">{{ eco.totalIng }}</div></div>
           <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Egreso total</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#E0876A; margin-top:6px;">{{ eco.totalEgr }}</div></div>
-          <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Resultado neto</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#7BCF9A; margin-top:6px;">{{ eco.neto }}</div></div>
-          <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Margen · neto/ha</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#C99A3A; margin-top:6px;">{{ eco.margen }}</div><div style="font-size:11px; color:#5E7466; margin-top:3px; font-family:'IBM Plex Mono',monospace;">{{ eco.netoHa }}/ha</div></div>
+          <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Resultado neto</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:{{ eco.netoColor }}; margin-top:6px;">{{ eco.neto }}</div></div>
+          <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Margen · neto/ha</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#C99A3A; margin-top:6px;">{{ eco.margen }}</div><div style="font-size:12px; color:#9FB3A6; margin-top:3px; font-family:'IBM Plex Mono',monospace;">{{ eco.netoHa }}/ha</div></div>
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start;">
+        <div class="ag-eco-grid" style="display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:16px; align-items:start;">
 
           <!-- ingresos -->
           <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
@@ -2599,8 +2638,8 @@
             <div style="display:flex; flex-direction:column; gap:15px;">
               <sc-for list="{{ eco.ingresos }}" as="i" hint-placeholder-count="4">
                 <div>
-                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;"><span style="font-size:13.5px; font-weight:600; color:#3A4A40;">{{ i.cat }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#1F2A22;">{{ i.monto }}</span></div>
-                  <div style="font-size:11.5px; color:#A6AC9E; margin-bottom:6px;">{{ i.detalle }}</div>
+                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;"><span style="font-size:13.5px; font-weight:600; color:#3A4A40;">{{ i.cat }} <span style="font-weight:500; color:#6B7568;">· {{ i.pct }}</span></span><span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#1F2A22;">{{ i.monto }}</span></div>
+                  <div style="font-size:12px; color:#6B7568; margin-bottom:6px;">{{ i.detalle }}</div>
                   <div style="height:8px; background:#F0EEE4; border-radius:5px; overflow:hidden;"><div style="height:100%; width:{{ i.w }}; background:{{ i.color }}; border-radius:5px;"></div></div>
                 </div>
               </sc-for>
@@ -2616,8 +2655,8 @@
             <div style="display:flex; flex-direction:column; gap:15px;">
               <sc-for list="{{ eco.egresos }}" as="e" hint-placeholder-count="5">
                 <div>
-                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;"><span style="font-size:13.5px; font-weight:600; color:#3A4A40;">{{ e.cat }} <span style="font-weight:500; color:#A6AC9E;">· {{ e.pct }}</span></span><span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#1F2A22;">{{ e.monto }}</span></div>
-                  <div style="font-size:11.5px; color:#A6AC9E; margin-bottom:6px;">{{ e.detalle }}</div>
+                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;"><span style="font-size:13.5px; font-weight:600; color:#3A4A40;">{{ e.cat }} <span style="font-weight:500; color:#6B7568;">· {{ e.pct }}</span></span><span style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#1F2A22;">{{ e.monto }}</span></div>
+                  <div style="font-size:12px; color:#6B7568; margin-bottom:6px;">{{ e.detalle }}</div>
                   <div style="height:8px; background:#F0EEE4; border-radius:5px; overflow:hidden;"><div style="height:100%; width:{{ e.w }}; background:{{ e.color }}; border-radius:5px;"></div></div>
                 </div>
               </sc-for>
@@ -2626,7 +2665,99 @@
 
         </div>
 
-        <div style="display:flex; gap:9px; margin-top:16px; padding:14px 18px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;"><i data-lucide="info" style="width:16px;height:16px;color:#B9852A;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#7A6A38; line-height:1.5;">{{ eco.nota }}</span></div>
+        <div style="display:flex; gap:9px; margin-top:16px; padding:14px 18px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;"><i data-lucide="info" style="width:16px;height:16px;color:#8A6420;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#7A6A38; line-height:1.5;">{{ eco.nota }}</span></div>
+
+      </div>
+      </sc-if>
+
+      <!-- ===== VENTAS Y COMPRAS VIEW ===== -->
+      <sc-if value="{{ isMovs }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1180px; margin:0 auto;">
+
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:20px;">
+          <div>
+            <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Ventas y compras</div>
+            <div style="font-size:13.5px; color:#5E6B5E; margin-top:7px;">Las operaciones reales del campo: liquidaciones de la consignataria, compras de hacienda e insumos. Economía muestra estos totales arriba de la estimación.</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label for="ag-mov-anio" style="font-size:12px; font-weight:600; color:#5E6B5E;">Año</label>
+            <select id="ag-mov-anio" value="{{ mv.anio }}" onChange="{{ movOnAnio }}" style="height:40px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; background:#fff; font-family:'Public Sans',sans-serif; font-size:14px; color:#1F2A22;">
+              <sc-for list="{{ mv.anios }}" as="y" hint-placeholder-count="1">
+                <option value="{{ y.v }}">{{ y.v }}</option>
+              </sc-for>
+            </select>
+          </div>
+        </div>
+
+        <div style="background:#192821; border-radius:16px; padding:22px 26px; margin-bottom:16px; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:20px;">
+          <div><div style="font-size:12px; color:#9FB3A6; font-weight:600;">Ventas netas</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#7BCF9A; margin-top:6px;">{{ mv.ventasNeto }}</div><div style="font-size:12px; color:#9FB3A6; margin-top:4px;">{{ mv.ventasSub }}</div></div>
+          <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;"><div style="font-size:12px; color:#9FB3A6; font-weight:600;">Compras</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#E0876A; margin-top:6px;">{{ mv.comprasNeto }}</div><div style="font-size:12px; color:#9FB3A6; margin-top:4px;">{{ mv.comprasSub }}</div></div>
+          <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;"><div style="font-size:12px; color:#9FB3A6; font-weight:600;">Ventas − compras</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:{{ mv.saldoColor }}; margin-top:6px;">{{ mv.saldo }}</div><div style="font-size:12px; color:#9FB3A6; margin-top:4px;">sin gastos de estructura</div></div>
+          <div style="border-left:1px solid rgba(255,255,255,.1); padding-left:20px;"><div style="font-size:12px; color:#9FB3A6; font-weight:600;">Gastos de venta</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:24px; color:#E8C77A; margin-top:6px;">{{ mv.gastosPct }}</div><div style="font-size:12px; color:#9FB3A6; margin-top:4px;">{{ mv.gastosSub }}</div></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:16px; margin-bottom:16px; align-items:start;">
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
+            <div style="display:flex; align-items:center; gap:8px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:6px;"><i data-lucide="file-spreadsheet" style="width:17px;height:17px;color:#2E6B43;"></i>Importar el Excel de la consignataria</div>
+            <div style="font-size:12.5px; color:#5E6B5E; line-height:1.5; margin-bottom:14px;">El resumen de comprobantes emitidos (.xls o .xlsx). Toma fecha, comprobante, cabezas, bruto, gastos y neto. Las anulaciones (ACVA) se descuentan solas y si importás dos veces el mismo archivo no se duplica.</div>
+            <label for="ag-mov-file" style="display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px; background:#2E6B43; border-radius:10px; cursor:pointer; font-size:14px; font-weight:600; color:#fff;"><i data-lucide="upload" style="width:16px;height:16px;"></i>Elegir archivo</label>
+            <input id="ag-mov-file" type="file" accept=".xls,.xlsx,.csv" onChange="{{ movImportar }}" style="position:absolute; width:1px; height:1px; opacity:0;" />
+            <sc-if value="{{ mv.msgVer }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="margin-top:12px; padding:10px 12px; border-radius:10px; background:{{ mv.msgBg }}; color:{{ mv.msgFg }}; font-size:13px; line-height:1.45;">{{ mv.msg }}</div>
+            </sc-if>
+          </div>
+
+          <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
+            <div style="display:flex; align-items:center; gap:8px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:12px;"><i data-lucide="plus-circle" style="width:17px;height:17px;color:#2E6B43;"></i>Cargar una operación a mano</div>
+            <div style="display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:10px;">
+              <div><label for="ag-mf-tipo" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:5px;">Tipo</label>
+                <select id="ag-mf-tipo" value="{{ mv.fTipo }}" onChange="{{ mfTipo }}" style="width:100%; height:40px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; background:#fff; font-size:14px; color:#1F2A22;"><option value="venta">Venta</option><option value="compra">Compra</option></select></div>
+              <div><label for="ag-mf-fecha" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:5px;">Fecha</label>
+                <input id="ag-mf-fecha" type="date" value="{{ mv.f.fecha }}" onInput="{{ mfFecha }}" style="width:100%; height:40px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-size:14px; color:#1F2A22; box-sizing:border-box;" /></div>
+              <div style="grid-column:1 / -1;"><label for="ag-mf-concepto" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:5px;">Concepto</label>
+                <input id="ag-mf-concepto" value="{{ mv.f.concepto }}" onInput="{{ mfConcepto }}" placeholder="Ej: Terneros Rosgan, vacunas aftosa, rollos" style="width:100%; height:40px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-size:14px; color:#1F2A22; box-sizing:border-box;" /></div>
+              <div><label for="ag-mf-cab" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:5px;">Cabezas (si es hacienda)</label>
+                <input id="ag-mf-cab" inputmode="numeric" value="{{ mv.f.cab }}" onInput="{{ mfCab }}" style="width:100%; height:40px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-size:14px; color:#1F2A22; box-sizing:border-box;" /></div>
+              <div><label for="ag-mf-bruto" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:5px;">Total bruto ($)</label>
+                <input id="ag-mf-bruto" inputmode="decimal" value="{{ mv.f.bruto }}" onInput="{{ mfBruto }}" style="width:100%; height:40px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-size:14px; color:#1F2A22; box-sizing:border-box;" /></div>
+              <div><label for="ag-mf-gastos" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:5px;">Gastos / comisión ($)</label>
+                <input id="ag-mf-gastos" inputmode="decimal" value="{{ mv.f.gastos }}" onInput="{{ mfGastos }}" style="width:100%; height:40px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-size:14px; color:#1F2A22; box-sizing:border-box;" /></div>
+              <div style="display:flex; align-items:flex-end;"><button onClick="{{ movAgregar }}" style="width:100%; height:40px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-size:14px; font-weight:600; color:#fff;">Agregar</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22;">Operaciones {{ mv.anio }}</span>
+            <span style="font-size:12.5px; color:#5E6B5E;">{{ mv.cuentaTxt }}</span>
+          </div>
+          <sc-if value="{{ mv.vacio }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:26px; text-align:center; font-size:13.5px; color:#5E6B5E; background:#FBFAF6; border-radius:12px;">Todavía no hay operaciones en {{ mv.anio }}. Importá el Excel de la consignataria o cargá una a mano.</div>
+          </sc-if>
+          <sc-if value="{{ mv.hay }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid; grid-template-columns:90px 78px 170px minmax(0, 1fr) 60px 140px 120px 140px 44px; gap:10px; padding:8px 6px; border-bottom:1px solid #EFEBE0; font-size:12px; font-weight:600; color:#5E6B5E;">
+            <span>Fecha</span><span>Tipo</span><span>Comprobante</span><span>Concepto</span><span style="text-align:right;">Cab.</span><span style="text-align:right;">Bruto</span><span style="text-align:right;">Gastos</span><span style="text-align:right;">Neto</span><span></span>
+          </div>
+          <sc-for list="{{ mv.lista }}" as="o" hint-placeholder-count="5">
+            <div style="display:grid; grid-template-columns:90px 78px 170px minmax(0, 1fr) 60px 140px 120px 140px 44px; gap:10px; align-items:center; padding:9px 6px; border-bottom:1px solid #F3F0E7; font-size:13px; color:{{ o.fg }}; text-decoration:{{ o.tachado }};">
+              <span style="font-family:'IBM Plex Mono',monospace;">{{ o.fechaTxt }}</span>
+              <span><span style="display:inline-block; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:600; background:{{ o.tagBg }}; color:{{ o.tagFg }};">{{ o.tipoTxt }}</span></span>
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:12px;">{{ o.comp }}</span>
+              <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ o.conceptoTxt }}</span>
+              <span style="text-align:right; font-family:'IBM Plex Mono',monospace;">{{ o.cabTxt }}</span>
+              <span style="text-align:right; font-family:'IBM Plex Mono',monospace;">{{ o.brutoTxt }}</span>
+              <span style="text-align:right; font-family:'IBM Plex Mono',monospace;">{{ o.gastosTxt }}</span>
+              <span style="text-align:right; font-family:'IBM Plex Mono',monospace; font-weight:600;">{{ o.netoTxt }}</span>
+              <button onClick="{{ o.borrar }}" aria-label="Borrar operación" title="Borrar" style="width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:transparent; border:1px solid #E9E5D9; border-radius:8px; cursor:pointer;"><i data-lucide="trash-2" style="width:15px;height:15px;color:#C25738;"></i></button>
+            </div>
+          </sc-for>
+          <div style="display:grid; grid-template-columns:90px 78px 170px minmax(0, 1fr) 60px 140px 120px 140px 44px; gap:10px; padding:11px 6px 2px; font-size:13px; font-weight:700; color:#1F2A22;">
+            <span></span><span></span><span></span><span>Total ventas válidas</span><span style="text-align:right; font-family:'IBM Plex Mono',monospace;">{{ mv.totCab }}</span><span style="text-align:right; font-family:'IBM Plex Mono',monospace;">{{ mv.totBruto }}</span><span style="text-align:right; font-family:'IBM Plex Mono',monospace;">{{ mv.totGastos }}</span><span style="text-align:right; font-family:'IBM Plex Mono',monospace;">{{ mv.ventasNeto }}</span><span></span>
+          </div>
+          <div style="font-size:12px; color:#5E6B5E; margin-top:10px;">Las tachadas son anulaciones y los comprobantes que anularon: no suman.</div>
+          </sc-if>
+        </div>
 
       </div>
       </sc-if>
@@ -2823,6 +2954,19 @@
           <div style="background:#192821; border-radius:14px; padding:16px;"><div style="font-size:12px; color:#7E9484; font-weight:600;">Riesgo evitable</div><div style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:22px; margin-top:6px; color:#E0876A;">{{ san.riesgo }}</div><div style="font-size:11.5px; color:#5E7466; margin-top:4px;">{{ san.riesgoSub }}</div></div>
         </div>
 
+        <!-- Fecha de campaña por zona (editable) -->
+        <sc-if value="{{ san.esCuenta }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:18px 20px; margin-bottom:18px;">
+          <div style="display:flex; align-items:center; gap:8px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22;"><i data-lucide="calendar-clock" style="width:17px;height:17px;color:#2E6B43;"></i>1ª campaña de vacunación 2027 en tu zona</div>
+          <div class="ag-camp" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:12px;">
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Zona</label><select value="{{ san.camp.zona }}" onChange="{{ onCampZona }}" style="width:100%; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; font-family:'Public Sans',sans-serif; font-size:16px; color:#1F2A22; padding:0 10px;"><option>Entre Ríos</option><option>Buenos Aires</option><option>Otra</option></select></div>
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Fecha de inicio</label><input type="date" value="{{ san.camp.fecha }}" onInput="{{ onCampFecha }}" style="width:100%; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; font-family:'IBM Plex Mono',monospace; font-size:16px; color:#1F2A22; padding:0 10px; box-sizing:border-box;" /></div>
+          </div>
+          <div style="font-size:13px; color:#1F2A22; margin-top:10px; line-height:1.5;">{{ san.camp.txt }}</div>
+          <div style="font-size:12px; color:#6B7568; margin-top:4px;">Desde 30 días antes te avisamos en Alertas. Fecha oficial: Senasa o tu veterinario acreditado.</div>
+        </div>
+        </sc-if>
+
         <!-- calendar list -->
         <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:8px 20px 12px;">
           <sc-for list="{{ san.lista }}" as="e" hint-placeholder-count="6">
@@ -3009,6 +3153,9 @@
             <sc-if value="{{ lec.esSanidad }}" hint-placeholder-val="{{ false }}">
               <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Producto / tratamiento</label>
               <input value="{{ lec.producto }}" onInput="{{ lecOnProducto }}" placeholder="Ej: Aftosa, Ivermectina 1%" style="width:100%; height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:14px; color:#1F2A22; box-sizing:border-box;" />
+              <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin:12px 0 6px;">Días de retiro (dice el marbete; 0 si no tiene)</label>
+              <input value="{{ lec.retiro }}" onInput="{{ lecOnRetiro }}" inputmode="numeric" placeholder="Ej: 35" style="width:100%; height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:16px; color:#1F2A22; box-sizing:border-box;" />
+              <div style="font-size:12px; color:#6B7568; margin-top:6px;">{{ lec.retiroTxt }}</div>
             </sc-if>
             <sc-if value="{{ lec.esMov }}" hint-placeholder-val="{{ false }}">
               <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Potrero destino</label>
@@ -3176,7 +3323,7 @@ class Component extends DCLogic {
     active: 'dashboard',
     rodeoFilter: 'todos',
     rodeoSearch: '',
-    lecTipo: 'identificar', lecs: [], lecInput: '', lecCat: 'Ternero', lecProducto: '', lecPotrero: '', lecMsg: '', lecConexion: '', lecUltima: null,
+    lecTipo: 'identificar', lecs: [], lecInput: '', lecCat: 'Ternero', lecProducto: '', lecRetiro: '', lecPotrero: '', lecMsg: '', lecConexion: '', lecUltima: null,
     showAdd: false,
     menuAbierto: false,
     form: { caravana: '', categoria: 'Vaca', peso: '', estado: 'Activa' },
@@ -3327,7 +3474,7 @@ class Component extends DCLogic {
   // Los cargan los agentes de la oficina (Lucía: precios, ternero y dólar; Sofía: clima y sanidad; Tomás: novedades).
   // Se reemplaza SOLO la línea entre las dos marcas, con JSON válido y la misma forma.
   /* DATOS-REALES:INICIO */
-  DATOS = {"actualizado":"2026-12-17T21:49:36.000Z","precios":{"fecha":"2026-12-16","fuente":"MAG Cañuelas (vía Ganadería y Negocios)","url":"https://ganaderiaynegocios.com/precios-mercado-agroganadero-canuelas/","categorias":{"ternera":3200,"mej":3558,"novillito":4490,"novillo_liv":3947,"novillo_pes":3618,"vaquillona":4243,"vaca_buena":2894,"vaca":2651,"conserva":2452,"toro":3259}},"ternero":{"fecha":"2026-11-11","fuente":"Índice Ternero Rosgan (BCR; Infobae; Pregonando)","meses":["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],"serie":[6809,6410,6285,5758,6211,6187,6135,5759,5797]},"dolar":{"fecha":"2026-12-17","fuente":"Ámbito (cierre)","oficial":1645,"blue":1695,"mep":1651.38},"clima":{"fecha":"2026-12-16T20:45:47.996Z","zona":"Gualeguaychú, Entre Ríos","resumen":"Mié 16 sin lluvia, 16 a 30 °C; jue 17 el más caluroso (33 °C) con tormentas aisladas a la noche en el sur. Vie 18 y sáb 19 tormentas aisladas (10-40%), máx. ~30 °C; dom 20 mejora con ráfagas de 42-50 km/h.","alertas":[],"fuente":"SMN (vía Elonce 15/12 y GualeDigital 16/12)"},"sanidad":{"fecha":"2026-12-16T20:45:47.996Z","items":[{"titulo":"Veterinario acreditado 2027: cerró el plazo","cuando":"cerró el 15/12/2026","detalle":"Elegir vacunador para la 1ª campaña 2027 vencía el 15/12 (SIGTrámites). Para cambiarlo ahora, ir a la oficina local de Senasa; sin elección vacuna el ente sanitario.","fuente":"Senasa, Disp. 27/2026 (Agrofy News, 15/10/2026)","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"1ª campaña 2027 aftosa y brucelosis (ER y BA)","cuando":"fecha oficial sin publicar","detalle":"Senasa todavía no publicó el inicio. Fucofa anticipó marzo a mayo de 2027 en Entre Ríos; en 2026 ER y BA arrancaron el 2 y 9 de marzo. Brucelosis: terneras de 3 a 8 meses.","fuente":"Fucofa (Dos Florines, 24/7/2026); Senasa Res. 711/2025 (Infocampo)","url":"https://dosflorines.com.ar/termino-en-entre-rios-la-vacunacion-contra-aftosa-de-2026-con-incertidumbre-y-senales-de-alerta/"},{"titulo":"Terneros nacidos desde julio sin aftosa","cuando":"hasta la 1ª campaña 2027","detalle":"Los nacidos después del 10/7 quedaron sin campaña oficial; la vacunación voluntaria de Fucofa cerró el 27/11. Revisarlo con el veterinario del campo.","fuente":"Fucofa (Examedia, 1/11/2026)","url":"https://examedia.com.ar/portada/analisis/585-fucofa-vacunacion-voluntaria-terneros-noviembre"},{"titulo":"Vacunas: retiro y actas con el nuevo esquema","cuando":"desde la 1ª campaña 2027","detalle":"Las vacunas se retiran del depósito de frío dentro de las 24 h previas; el veterinario registra el acta en el sistema oficial dentro de los 7 días.","fuente":"Senasa, Disp. 27/2026 y Res. 201/2026","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"Garrapata: nuevo plan nacional","cuando":"vigente (Res. 655/2026)","detalle":"Detección de garrapata en tropas obliga a bioensayo garrapaticida; en zona de resguardo se notifica todo hallazgo y se controla el ingreso de tropas.","fuente":"Senasa Res. 655/2026 (La Gaceta, 25/7/2026)","url":"https://www.lagaceta.com.ar/nota/1146911/rural/nuevo-plan-para-controlar-erradicar-garrapata-bovino.html"}]},"novedades":{"fecha":"2026-12-11T20:43:05.575Z","items":[{"titulo":"Cupo de carne a EE.UU. y Hilton 2027: piden un año exportando","resumen":"La Resolución 252/26 exige experiencia exportadora propia también a los proyectos conjuntos; la inscripción para 2027 abrió el 11/12 por 15 días. Puede concentrar los cupos en menos frigoríficos que compran novillo pesado.","fuente":"Noticias AgroPecuarias","url":"https://www.noticiasagropecuarias.com/2026/12/11/exportaciones-de-carne-el-gobierno-endurecio-los-requisitos-para-acceder-a-los-cupos-de-estados-unidos-y-europa/","fecha":"2026-12-11"},{"titulo":"Se afirma la retención: las hembras bajaron al 42,9% de la faena","resumen":"En noviembre la faena de hembras fue 42,9% contra 48,3% un año atrás (Consorcio ABC). Más vientres guardados hoy es más terneros en 2027-28: dato clave para planificar cría y precio futuro del ternero.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/se-consolida-la-retencion-de-vientres-en-un-ano-la-faena-de-hembras-cayo-del-483-al-429/","fecha":"2026-12-10"},{"titulo":"Carne al mostrador: +45% en un año y diciembre sin saltos","resumen":"Según el IPCVA la carne subió 45,4% interanual y bajó 0,3% en noviembre; se espera estabilidad para las fiestas. Un consumo frenado le pone techo a la suba de la hacienda de consumo.","fuente":"iProfesional","url":"https://iprofesional.com/economia/471834-precio-carne-hoy-cuanto-cuesta-corte-baja-donde-conviene-comprarlo-diciembre-2026","fecha":"2026-12-11"},{"titulo":"INTA Entre Ríos achica su extensión rural","resumen":"Pasó de más de 350 a 240 agentes y de 77 a 16 extensionistas; el norte entrerriano perdió tres técnicos ganaderos. Menos asistencia técnica pública para el productor chico y mediano de la provincia.","fuente":"Elonce","url":"https://www.elonce.com/sociedad/inta-entre-rios-reduccion-de-personal-reestructuracion-y-desafios-para-2027.htm","fecha":"2026-12-10"},{"titulo":"Juramento pide terminar por ley con la media res","resumen":"Miguel de Achával planteó en Agro Management 2026 que el fin de la media res es un tema de inocuidad y debe ser obligatorio. Si avanza, cambia la logística y los costos de la cadena de consumo interno.","fuente":"Infocampo","url":"https://www.infocampo.com.ar/el-fin-de-la-media-res-es-un-tema-de-inocuidad-tiene-que-imponerse-por-ley/","fecha":"2026-12-10"}]}};
+  DATOS = {"actualizado":"2026-12-18T21:50:46.498Z","precios":{"fecha":"2026-12-16","fuente":"MAG Cañuelas (vía Ganadería y Negocios)","url":"https://ganaderiaynegocios.com/precios-mercado-agroganadero-canuelas/","categorias":{"ternera":3200,"mej":3558,"novillito":4490,"novillo_liv":3947,"novillo_pes":3618,"vaquillona":4243,"vaca_buena":2894,"vaca":2651,"conserva":2452,"toro":3259}},"ternero":{"fecha":"2026-11-11","fuente":"Índice Ternero Rosgan (BCR; Infobae; Pregonando)","meses":["Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov"],"serie":[6809,6410,6285,5758,6211,6187,6135,5759,5797]},"dolar":{"fecha":"2026-12-18","fuente":"Ámbito (cierre)","oficial":1650,"blue":1690,"mep":1656.48},"clima":{"fecha":"2026-12-16T20:45:47.996Z","zona":"Gualeguaychú, Entre Ríos","resumen":"Mié 16 sin lluvia, 16 a 30 °C; jue 17 el más caluroso (33 °C) con tormentas aisladas a la noche en el sur. Vie 18 y sáb 19 tormentas aisladas (10-40%), máx. ~30 °C; dom 20 mejora con ráfagas de 42-50 km/h.","alertas":[],"fuente":"SMN (vía Elonce 15/12 y GualeDigital 16/12)"},"sanidad":{"fecha":"2026-12-16T20:45:47.996Z","items":[{"titulo":"Veterinario acreditado 2027: cerró el plazo","cuando":"cerró el 15/12/2026","detalle":"Elegir vacunador para la 1ª campaña 2027 vencía el 15/12 (SIGTrámites). Para cambiarlo ahora, ir a la oficina local de Senasa; sin elección vacuna el ente sanitario.","fuente":"Senasa, Disp. 27/2026 (Agrofy News, 15/10/2026)","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"1ª campaña 2027 aftosa y brucelosis (ER y BA)","cuando":"fecha oficial sin publicar","detalle":"Senasa todavía no publicó el inicio. Fucofa anticipó marzo a mayo de 2027 en Entre Ríos; en 2026 ER y BA arrancaron el 2 y 9 de marzo. Brucelosis: terneras de 3 a 8 meses.","fuente":"Fucofa (Dos Florines, 24/7/2026); Senasa Res. 711/2025 (Infocampo)","url":"https://dosflorines.com.ar/termino-en-entre-rios-la-vacunacion-contra-aftosa-de-2026-con-incertidumbre-y-senales-de-alerta/"},{"titulo":"Terneros nacidos desde julio sin aftosa","cuando":"hasta la 1ª campaña 2027","detalle":"Los nacidos después del 10/7 quedaron sin campaña oficial; la vacunación voluntaria de Fucofa cerró el 27/11. Revisarlo con el veterinario del campo.","fuente":"Fucofa (Examedia, 1/11/2026)","url":"https://examedia.com.ar/portada/analisis/585-fucofa-vacunacion-voluntaria-terneros-noviembre"},{"titulo":"Vacunas: retiro y actas con el nuevo esquema","cuando":"desde la 1ª campaña 2027","detalle":"Las vacunas se retiran del depósito de frío dentro de las 24 h previas; el veterinario registra el acta en el sistema oficial dentro de los 7 días.","fuente":"Senasa, Disp. 27/2026 y Res. 201/2026","url":"https://news.agrofy.com.ar/noticia/216797/aftosa-productores-tienen-dos-meses-informar-vacunaran-2027"},{"titulo":"Garrapata: nuevo plan nacional","cuando":"vigente (Res. 655/2026)","detalle":"Detección de garrapata en tropas obliga a bioensayo garrapaticida; en zona de resguardo se notifica todo hallazgo y se controla el ingreso de tropas.","fuente":"Senasa Res. 655/2026 (La Gaceta, 25/7/2026)","url":"https://www.lagaceta.com.ar/nota/1146911/rural/nuevo-plan-para-controlar-erradicar-garrapata-bovino.html"}]},"novedades":{"fecha":"2026-12-18T20:44:02.011Z","items":[{"titulo":"CREA proyecta 2027: más rodeo y la vaca perdiendo valor real","resumen":"El primer Outlook Ganadero de CREA estima el rodeo 1,2% arriba al cierre de 2026 y 2,1% más carne en 2027, con exportación cerca del 32%. Prevé que la vaca pierda valor real: conviene revisar cuándo descartar vacas.","fuente":"Agrofy News","url":"https://news.agrofy.com.ar/noticia/217210/escenarios-ganaderia-2027-depende-cuanta-carne-habra","fecha":"2026-12-16"},{"titulo":"Ternero caro frente al novillo: relación 1,60 en noviembre","resumen":"El reporte de diciembre de CREA marca la relación ternero/novillo en 1,60 contra 1,27 de promedio en 10 años, y la espera en 1,37 para junio de 2027. Buen momento relativo para el criador que vende terneros.","fuente":"APEA (Agrositio)","url":"https://www.apea.org.ar/negocio-ganadero-en-dos-velocidades-record-exportador-de-carne-precios-en-baja-y-terneros-cada-vez-mas-caros/","fecha":"2026-12-14"},{"titulo":"Consumo de carne en mínimo histórico: 44,4 kg por habitante","resumen":"CICCRA calcula que el consumo cayó 10,9% en el año y que la hacienda en Cañuelas perdió 15,7% en términos reales. Con el mercado interno flojo, la exportación sostiene la demanda de novillo.","fuente":"MDZ","url":"https://www.mdzol.com/economia/2026/12/16/el-consumo-de-carne-vacuna-cayo-109-en-el-ano-y-vuelve-a-quebrar-el-record-negativo-2002554.html","fecha":"2026-12-16"},{"titulo":"IPCVA pide sacar el 5% de retención al novillo","resumen":"La carne de vaca ya no paga derechos de exportación y la de novillo sigue con 5%; el Gobierno por ahora no prevé eliminarlo. Tampoco hay señal de que EE.UU. renueve en 2027 el cupo ampliado de 100.000 t.","fuente":"La Nación","url":"https://www.lanacion.com.ar/economia/campo/exportaciones-por-us5000-millones-piden-eliminar-las-retenciones-que-quedan-en-la-carne-y-aguardan-nid17122026/","fecha":"2026-12-17"},{"titulo":"Faena de noviembre con carcasas más pesadas: 247 kg","resumen":"El Consorcio ABC informa 1,036 millones de cabezas en noviembre y un peso medio de 247,2 kg, 5,5% más que hace un año. Se faena más pesado: el novillo terminado gana lugar frente al animal liviano.","fuente":"Infobae","url":"https://www.infobae.com/revista-chacra/2026/12/12/la-faena-vacuna-ante-una-senal-de-recuperacion-o-una-oferta-que-sigue-ajustandose/","fecha":"2026-12-12"}]}};
   /* DATOS-REALES:FIN */
 
   aplicarDatos() {
@@ -3863,7 +4010,7 @@ class Component extends DCLogic {
       const hay = tI > 0 || tE > 0;
       return {
         ingresos: mk(ing, tI), egresos: mk(egr, tE),
-        totalIng: hay ? f(tI) : '—', totalEgr: hay ? f(tE) : '—', neto: hay ? f(neto) : '—',
+        totalIng: hay ? f(tI) : '—', totalEgr: hay ? f(tE) : '—', neto: hay ? f(neto) : '—', netoColor: hay && neto < 0 ? '#E0876A' : '#7BCF9A',
         netoHa: hay && ha ? f(Math.round(neto / ha)) : '—', margen: hay && tI ? ((neto / tI) * 100).toFixed(0) + '%' : '—',
         nota: hay ? 'Calculado con los datos de tu calculadora y el precio que cargaste ahí.' : 'Todavía no hay datos: cargá hectáreas, vacas, preñez, precio y costos en la calculadora y acá ves ingresos, egresos y resultado.',
       };
@@ -3892,7 +4039,7 @@ class Component extends DCLogic {
       egresos: mk(egresos, totalEgr),
       totalIng: f(totalIng),
       totalEgr: f(totalEgr),
-      neto: f(neto),
+      neto: f(neto), netoColor: neto < 0 ? '#E0876A' : '#7BCF9A',
       netoHa: f(Math.round(neto / 980)),
       margen: margen.toFixed(0) + '%',
       nota: 'Valores de la campaña 2026 según el informe técnico, con precio de referencia $4.488/kg (Cañuelas, jun 2026). El personal es el egreso más pesado (≈ 49%): revisar su eficiencia es la mayor palanca de rentabilidad.',
@@ -4380,8 +4527,8 @@ class Component extends DCLogic {
     // días desde el inicio hasta hoy
     const parseF = (s) => { const p = String(s).split('-'); return new Date(+p[0], (+p[1]) - 1, +p[2]); };
     const inicio = parseF(R.fechaInicio);
-    const hoy = new Date(2026, 5, 29);
-    const dias = Math.max(1, Math.round((hoy - inicio) / 86400000));
+    const t0 = new Date(); const hoy = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
+    const dias = Math.max(1, Math.round((hoy - inicio) / 86400000) || 1);
     const ganado = pAct - pEnt;
     const gdp = ganado / dias;                              // ganancia diaria de peso (kg/día)
     const falta = Math.max(0, pObj - pAct);
@@ -4411,8 +4558,8 @@ class Component extends DCLogic {
       gdp: gdp.toFixed(3).replace('.', ','),
       gdpKg: (gdp * 1000).toFixed(0),                       // gramos/día
       gdpOk,
-      gdpColor: gdpOk ? '#2E8B57' : '#C25738',
-      gdpLabel: gdpOk ? 'En buen ritmo' : 'Ritmo bajo — revisar dieta',
+      gdpColor: !(cant > 0 && pAct > 0) ? '#5E6B5E' : gdpOk ? '#2E8B57' : '#C25738',
+      gdpLabel: !(cant > 0 && pAct > 0) ? 'Cargá el lote y las pesadas para ver el ritmo' : gdpOk ? 'En buen ritmo' : 'Ritmo bajo — revisar dieta',
       dias,
       ganado: r0(ganado),
       falta: r0(falta),
@@ -4457,6 +4604,7 @@ class Component extends DCLogic {
       totalEventos: E.length,
       proximoTitulo: lista[0] ? lista[0].titulo : '',
       proximoAviso: lista[0] ? lista[0].aviso : '',
+      camp: this.campania(), esCuenta: cuenta,
       riesgo: cuenta ? '—' : '$58,2M',
       riesgoSub: cuenta ? 'se calcula con tus datos' : 'Trícomonosis sin control',
     };
@@ -4830,19 +4978,23 @@ class Component extends DCLogic {
     rd.readAsText(f);
     e.target.value = '';
   }
+  // Fecha de hoy en hora de Argentina (no UTC): después de las 21 no anota el día siguiente.
+  hoyISO() { const t = new Date(); return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
   lecExportar() {
     const rows = [['caravana', 'animal', 'categoria', 'peso_kg', 'hora']].concat(this.state.lecs.slice().reverse().map(l => [l.eid, l.animalId || '', l.cat, l.peso, l.hora]));
     const blob = new Blob([rows.map(r => r.join(';')).join('\n')], { type: 'text/csv' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'lectura-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+    a.href = URL.createObjectURL(blob); a.download = 'lectura-' + this.hoyISO() + '.csv'; a.click();
   }
   lecGuardar() {
     const { lecTipo: tipo, lecs, lecCat, lecProducto, lecPotrero } = this.state;
+    const diasRet = Math.max(0, Math.round(parseFloat(String(this.state.lecRetiro || '').replace(',', '.')) || 0));
+    let enRetiro = 0;
     if (!lecs.length) return;
     if (tipo === 'identificar') { this.setState({ lecMsg: 'En modo Identificar no se guardan cambios. Elegí Alta, Pesada, Sanidad, Movimiento o Venta.' }); return; }
     if (tipo === 'sanidad' && !lecProducto.trim()) { this.setState({ lecMsg: 'Escribí el producto o tratamiento.' }); return; }
     if (tipo === 'movimiento' && !lecPotrero.trim()) { this.setState({ lecMsg: 'Elegí el potrero destino.' }); return; }
-    const fecha = new Date().toISOString().slice(0, 10);
+    const fecha = this.hoyISO();
     let animals = (this.state.animals || []).slice();
     let n = 0, nuevos = 0;
     lecs.forEach(l => {
@@ -4856,13 +5008,14 @@ class Component extends DCLogic {
       }
       const a = { ...animals[i], eid: animals[i].eid || l.eid };
       if (peso) { a.pesos = [...(a.pesos || []), { fecha, kg: peso }]; a.peso = peso; }
-      if (tipo === 'sanidad') a.sanidad = [...(a.sanidad || []), { fecha, producto: lecProducto.trim() }];
+      if (tipo === 'sanidad') a.sanidad = [...(a.sanidad || []), diasRet > 0 ? { fecha, producto: lecProducto.trim(), retiro: diasRet, hasta: this.sumarDias(fecha, diasRet) } : { fecha, producto: lecProducto.trim() }];
+      if (tipo === 'venta' && this.retiroHasta(a)) enRetiro++;
       if (tipo === 'movimiento') a.potrero = lecPotrero.trim();
       if (tipo === 'venta') { a.estado = 'Vendido'; a.venta = fecha; }
       animals[i] = a; n++;
     });
     const lbl = { alta: 'dados de alta', pesada: 'pesados', sanidad: 'tratados', movimiento: 'movidos', venta: 'vendidos' }[tipo];
-    this.setState({ animals, lecs: [], lecUltima: null, lecMsg: 'Guardado: ' + n + ' animales ' + lbl + (nuevos && tipo !== 'alta' ? ' (' + nuevos + ' no estaban en el rodeo y se cargaron nuevos)' : '') + '.' });
+    this.setState({ animals, lecs: [], lecUltima: null, lecMsg: 'Guardado: ' + n + ' animales ' + lbl + (nuevos && tipo !== 'alta' ? ' (' + nuevos + ' no estaban en el rodeo y se cargaron nuevos)' : '') + '.' + (enRetiro ? ' Ojo: ' + enRetiro + (enRetiro === 1 ? ' estaba' : ' estaban') + ' en período de retiro de un tratamiento.' : ''), lecRetiro: tipo === 'sanidad' ? '' : this.state.lecRetiro });
   }
   computeLectura() {
     const s = this.state;
@@ -4889,7 +5042,8 @@ class Component extends DCLogic {
       tipos: this.LEC_TIPOS.map(x => ({ ...x, sel: () => this.setState({ lecTipo: x.id, lecMsg: '' }), bg: x.id === tipo ? '#2E6B43' : '#fff', fg: x.id === tipo ? '#fff' : '#3A4A40', bd: x.id === tipo ? '#2E6B43' : '#E2DED1' })),
       tipoDesc: t.desc,
       esAlta: tipo === 'alta' || tipo === 'pesada', esSanidad: tipo === 'sanidad', esMov: tipo === 'movimiento',
-      cat: s.lecCat, producto: s.lecProducto, potrero: s.lecPotrero,
+      cat: s.lecCat, producto: s.lecProducto, potrero: s.lecPotrero, retiro: s.lecRetiro,
+      retiroTxt: (parseFloat(String(s.lecRetiro || '').replace(',', '.')) || 0) > 0 ? 'No se pueden vender hasta el ' + this.fmtDM(this.sumarDias(this.hoyISO(), Math.round(parseFloat(String(s.lecRetiro).replace(',', '.'))))) + '.' : 'Con días de retiro, la app avisa en Alertas hasta cuándo no se pueden vender.',
       potreros: (s.potreros || []).map(p => p.nombre).filter(Boolean),
       input: s.lecInput, lista, vacia: !lista.length, total: lista.length, nuevos: s.lecs.filter(l => !l.animalId).length,
       hayUltima: !!ultima, ultima: ultima || {},
@@ -4915,6 +5069,7 @@ class Component extends DCLogic {
       { id: 'sanidad', icon: 'syringe', label: 'Sanidad' },
       { id: 'forraje', icon: 'wheat', label: 'Forraje' },
       { id: 'economia', icon: 'bar-chart-3', label: 'Economía' },
+      { id: 'movs', icon: 'receipt', label: 'Ventas y compras' },
       { id: 'presupuesto', icon: 'wallet', label: 'Presupuesto' },
       { id: 'reportes', icon: 'line-chart', label: 'Reportes' },
     ]},
@@ -5037,8 +5192,189 @@ class Component extends DCLogic {
       titulo: !listo ? 'Cargá vacas, preñez y destete para ver tu semáforo' : peor === 'verde' ? 'Tu cría está en buen nivel' : peor === 'amarillo' ? 'Hay terneros para ganar' : 'Estás perdiendo terneros',
       perdidosTxt: listo ? (perdidos > 0 ? perdidos.toLocaleString('es-AR') + ' terneros menos por año que un rodeo con 95% de preñez y 95% de destete' + (precioTern > 0 ? ' (≈ $' + Math.round(plata).toLocaleString('es-AR') + ')' : '') + '.' : 'Estás a la par de un rodeo con 95% de preñez y 95% de destete.') : '',
       venta, ventaColor: col[ventaNivel],
-      ventaRef: tern > 0 && nov > 0 ? 'Ternero $' + Math.round(tern).toLocaleString('es-AR') + '/kg · novillito $' + Math.round(nov).toLocaleString('es-AR') + '/kg' : '',
+      ventaRef: tern > 0 && nov > 0 ? 'Ternero Rosgan ' + ((this.PRECIO_MESES || []).slice(-1)[0] || 'último mes') + ' $' + Math.round(tern).toLocaleString('es-AR') + '/kg · novillito ' + (ov.novillito ? 'tu precio' : 'MAG ' + (((this.DATOS || {}).precios || {}).fecha ? String(this.DATOS.precios.fecha).slice(8, 10) + '/' + String(this.DATOS.precios.fecha).slice(5, 7) : 'último dato')) + ' $' + Math.round(nov).toLocaleString('es-AR') + '/kg' : '',
       zafra, zafraTxt: 'Vendés en la zafra (marzo a mayo): hay más terneros a la venta; si tenés pasto, partir la venta puede ayudar.',
+    };
+  }
+  // ===== Días de retiro y campaña de vacunación por zona (Juan, pedido de Javier 2145-5) =====
+  sumarDias(iso, d) { const t = new Date(String(iso).slice(0, 10) + 'T12:00:00'); t.setDate(t.getDate() + (Number(d) || 0)); return t.toISOString().slice(0, 10); }
+  fmtDM(iso) { const x = String(iso || '').slice(0, 10).split('-'); return x.length === 3 ? x[2] + '/' + x[1] : ''; }
+  retiroHasta(a) {
+    // Última fecha de retiro vigente del animal (o '' si se puede vender).
+    const hoy = this.hoyISO();
+    return (a && a.sanidad || []).reduce((m, t) => (t && t.hasta && t.hasta > hoy && t.hasta > m ? t.hasta : m), '');
+  }
+  alertaRetiro() {
+    const act = (this.state.animals || []).filter((a) => a && a.estado !== 'Vendido');
+    const lista = act.map((a) => this.retiroHasta(a)).filter(Boolean).sort();
+    if (!lista.length) return null;
+    const n = lista.length, ult = lista[n - 1], prim = lista[0];
+    return { nivel: 'critico', area: 'Sanidad', icon: 'ban',
+      titulo: n + (n === 1 ? ' animal no se puede vender' : ' animales no se pueden vender') + ' hasta el ' + this.fmtDM(ult),
+      detalle: 'Período de retiro de un tratamiento' + (n > 1 && prim !== ult ? ' (el primero se libera el ' + this.fmtDM(prim) + ')' : '') + '. No mandarlos a venta ni a faena antes de esa fecha.' };
+  }
+  campania() {
+    const C = this.state.calc || {};
+    const zona = String(C.campZona || 'Entre Ríos'), f = String(C.campFecha || '');
+    const sug = { 'Entre Ríos': 'Fucofa anticipa marzo a mayo de 2027 (en 2026 arrancó el 2/3).', 'Buenos Aires': 'En 2026 arrancó el 9/3; Senasa todavía no publicó 2027.' }[zona] || 'Consultá la fecha con la oficina local de Senasa.';
+    const ok = /^\d{4}-\d{2}-\d{2}$/.test(f);
+    const dias = ok ? Math.round((new Date(f + 'T12:00:00') - new Date(this.hoyISO() + 'T12:00:00')) / 864e5) : null;
+    return { zona, fecha: f, tiene: ok, dias, sug,
+      txt: ok ? ('1ª campaña en ' + zona + ': ' + this.fmtDM(f) + '/' + f.slice(0, 4) + (dias > 0 ? ' · faltan ' + dias + ' días' : dias === 0 ? ' · es hoy' : ' · ya empezó')) : 'Cargá la fecha cuando la publique Senasa o te la pase tu veterinario. ' + sug };
+  }
+  alertaCampania() {
+    const c = this.campania();
+    if (!c.tiene || c.dias < 0 || c.dias > 30) return null;
+    return { nivel: c.dias <= 7 ? 'critico' : 'medio', area: 'Sanidad', icon: 'syringe',
+      titulo: 'Vacunación aftosa/brucelosis ' + (c.dias === 0 ? 'hoy' : 'en ' + c.dias + (c.dias === 1 ? ' día' : ' días')) + ' (' + this.fmtDM(c.fecha) + ')',
+      detalle: 'Encerrá el rodeo y confirmá con el veterinario. Las vacunas se retiran del frío como máximo 24 h antes y el acta se registra dentro de los 7 días (Senasa, Disp. 27/2026).' };
+  }
+  // ===== Ventas y compras reales (pedido de Salva 18/12) =====
+  // movs: [{ id, tipo: 'venta'|'compra', fecha: 'AAAA-MM-DD', comp, codigo, concepto, contraparte, lugar, afecta, cab, bruto, gastos, neto, anulacion, anulada, origen }]
+  movNum(x) {
+    if (typeof x === 'number') return x;
+    let t = String(x == null ? '' : x).trim().replace(/\$|\s/g, '');
+    if (!t) return NaN;
+    if (/,\d{1,2}$/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(/,/g, '');
+    return parseFloat(t);
+  }
+  movFecha(x) {
+    if (x instanceof Date && !isNaN(x)) return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    const m = String(x || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/);
+    if (!m) return '';
+    const y = m[3].length === 2 ? '20' + m[3] : m[3];
+    return y + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  }
+  movCompKey(t) { const d = String(t || '').replace(/\D/g, ''); return d.slice(-12); }
+  // Lee el resumen de comprobantes de la consignataria (filas sueltas, celdas combinadas).
+  movParsearFilas(rows) {
+    const texto = rows.map((r) => (r || []).join(' ')).join(' ');
+    const esCompra = /liquidaci[oó]n de compra/i.test(texto) && !/liquidaci[oó]n de venta/i.test(texto);
+    const reComp = /^([A-Z]{2,5})\s+(\d{4}-\d{8})$/;
+    const out = [];
+    rows.forEach((r) => {
+      r = r || [];
+      const ci = r.findIndex((c) => reComp.test(String(c == null ? '' : c).trim()));
+      if (ci < 0) return;
+      const comp = String(r[ci]).trim();
+      const fecha = this.movFecha(r.find((c) => this.movFecha(c)));
+      if (!fecha) return;
+      const nums = [];
+      let afecta = '';
+      for (let k = ci + 1; k < r.length; k++) {
+        const c = r[k];
+        if (c == null || String(c).trim() === '' || String(c).trim() === '-') continue;
+        const v = this.movNum(c);
+        if (typeof c === 'number' || (!isNaN(v) && /^-?[\d.,]+$/.test(String(c).trim()))) { if (nums.length < 4) nums.push(v); continue; }
+        if (nums.length >= 4 && !afecta && /[A-Z]{2,5}\s*\d{4}-?\d{8}/.test(String(c))) afecta = String(c).trim();
+      }
+      if (nums.length < 4) return;
+      const [bruto, , neto, cab] = nums;
+      const anulacion = /^A/.test(comp.split(' ')[0]);
+      const codigo = (r.find((c) => /^\(\d+(\.\d+)+\)$/.test(String(c || '').trim())) || '').toString().trim();
+      out.push({
+        id: 'imp-' + this.movCompKey(comp), tipo: esCompra ? 'compra' : 'venta', fecha, comp, codigo,
+        concepto: (anulacion ? 'Anulación' : 'Hacienda') + (codigo ? ' ' + codigo : ''),
+        contraparte: String(r[ci + 1] || '').trim(), lugar: String(r[ci + 2] || '').trim(), afecta,
+        cab: Math.round(cab) || 0, bruto: bruto || 0, neto: anulacion ? -(bruto || 0) : (neto || 0), gastos: anulacion ? 0 : (neto || 0) - (bruto || 0),
+        anulacion, anulada: anulacion, origen: 'import',
+      });
+    });
+    return out;
+  }
+  movMarcarAnuladas(movs) {
+    const anuladas = new Set(movs.filter((m) => m.anulacion && m.afecta).map((m) => this.movCompKey(m.afecta)));
+    return movs.map((m) => (m.anulacion ? { ...m, anulada: true } : { ...m, anulada: !!(m.comp && anuladas.has(this.movCompKey(m.comp))) }));
+  }
+  movCargarXlsx() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (this._xlsxP) return this._xlsxP;
+    this._xlsxP = new Promise((ok, mal) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+      s.onload = () => (window.XLSX ? ok(window.XLSX) : mal(new Error('sin XLSX')));
+      s.onerror = () => { this._xlsxP = null; mal(new Error('no cargó')); };
+      document.head.appendChild(s);
+    });
+    return this._xlsxP;
+  }
+  async movImportar(e) {
+    const f = e && e.target && e.target.files && e.target.files[0];
+    if (e && e.target) e.target.value = '';
+    if (!f) return;
+    this.setState({ movMsg: 'Leyendo ' + f.name + '…', movMsgTipo: 'info' });
+    try {
+      const X = await this.movCargarXlsx();
+      const wb = X.read(await f.arrayBuffer(), { type: 'array', cellDates: false });
+      let filas = [];
+      wb.SheetNames.forEach((n) => { filas = filas.concat(X.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null })); });
+      const nuevos = this.movParsearFilas(filas);
+      if (!nuevos.length) { this.setState({ movMsg: 'No encontré comprobantes en ese archivo. Tiene que ser el resumen de comprobantes de la consignataria (fecha, comprobante, bruto, gastos, neto y cabezas).', movMsgTipo: 'error' }); return; }
+      const prev = this.state.movs || [];
+      const ya = new Set(prev.map((m) => m.id));
+      const agregar = nuevos.filter((m) => !ya.has(m.id));
+      const movs = this.movMarcarAnuladas([...prev, ...agregar]);
+      const anio = (agregar[0] || nuevos[0]).fecha.slice(0, 4);
+      const anul = agregar.filter((m) => m.anulacion).length;
+      this.setState({ movs, movAnio: anio, movMsg: 'Listo: ' + agregar.length + ' comprobantes nuevos' + (nuevos.length - agregar.length ? ' (' + (nuevos.length - agregar.length) + ' ya estaban)' : '') + (anul ? '; ' + anul + ' anulación descontada con su comprobante' : '') + '.', movMsgTipo: 'ok' });
+    } catch (err) {
+      this.setState({ movMsg: 'No pude leer el archivo (' + (err && err.message || 'error') + '). Si estás sin internet, probá de nuevo con señal: el lector de Excel se descarga la primera vez.', movMsgTipo: 'error' });
+    }
+  }
+  movForm(k, v) { this.setState((s) => ({ movForm: { ...(s.movForm || {}), [k]: v } })); }
+  movAgregar() {
+    const f = this.state.movForm || {};
+    const bruto = this.movNum(f.bruto), gastos = Math.abs(this.movNum(f.gastos) || 0);
+    if (!f.fecha || !(bruto > 0)) { this.setState({ movMsg: 'Para agregar, poné al menos la fecha y el total bruto.', movMsgTipo: 'error' }); return; }
+    const tipo = f.tipo === 'compra' ? 'compra' : 'venta';
+    const neto = tipo === 'venta' ? bruto - gastos : bruto + gastos;
+    const m = { id: 'man-' + Date.now(), tipo, fecha: f.fecha, comp: '', codigo: '', concepto: (f.concepto || '').trim() || (tipo === 'venta' ? 'Venta' : 'Compra'), contraparte: '', lugar: '', afecta: '',
+      cab: Math.round(this.movNum(f.cab) || 0), bruto, gastos: tipo === 'venta' ? -gastos : gastos, neto, anulacion: false, anulada: false, origen: 'manual' };
+    this.setState((s) => ({ movs: [...(s.movs || []), m], movAnio: f.fecha.slice(0, 4), movForm: { tipo, fecha: f.fecha, concepto: '', cab: '', bruto: '', gastos: '' }, movMsg: 'Agregada: ' + m.concepto + '.', movMsgTipo: 'ok' }));
+  }
+  movBorrar(id) {
+    const m = (this.state.movs || []).find((x) => x.id === id);
+    if (!m) return;
+    let ok = true;
+    try { ok = window.confirm('¿Borrar ' + (m.comp || m.concepto) + ' del ' + this.fmtDM(m.fecha) + '? No se puede deshacer.'); } catch (e) {}
+    if (!ok) return;
+    this.setState((s) => ({ movs: this.movMarcarAnuladas((s.movs || []).filter((x) => x.id !== id)) }));
+  }
+  computeMovs() {
+    const movs = this.state.movs || [];
+    const f$ = (n) => (n < 0 ? '−$' : '$') + Math.round(Math.abs(n)).toLocaleString('es-AR');
+    const anios = Array.from(new Set(movs.map((m) => String(m.fecha || '').slice(0, 4)).filter(Boolean))).sort().reverse();
+    const hoyA = String(new Date().getFullYear());
+    if (!anios.length) anios.push(hoyA);
+    const anio = anios.includes(this.state.movAnio) ? this.state.movAnio : anios[0];
+    const del = movs.filter((m) => String(m.fecha || '').startsWith(anio)).sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0));
+    const val = del.filter((m) => !m.anulada);
+    const V = val.filter((m) => m.tipo === 'venta'), C = val.filter((m) => m.tipo === 'compra');
+    const sum = (a, k) => a.reduce((t, m) => t + (Number(m[k]) || 0), 0);
+    const vN = sum(V, 'neto'), vB = sum(V, 'bruto'), vG = sum(V, 'gastos'), vC = sum(V, 'cab'), cN = sum(C, 'neto'), cC = sum(C, 'cab');
+    const saldo = vN - cN;
+    const f = this.state.movForm || {};
+    const msg = this.state.movMsg || '', mt = this.state.movMsgTipo;
+    return {
+      anio, anios: anios.map((v) => ({ v, sel: v === anio })),
+      ventasNeto: V.length ? f$(vN) : '—', ventasSub: V.length ? V.length + ' operaciones · ' + vC.toLocaleString('es-AR') + ' cab.' : 'sin ventas cargadas',
+      comprasNeto: C.length ? f$(cN) : '—', comprasSub: C.length ? C.length + ' operaciones' + (cC ? ' · ' + cC.toLocaleString('es-AR') + ' cab.' : '') : 'sin compras cargadas',
+      saldo: V.length || C.length ? f$(saldo) : '—', saldoColor: saldo < 0 ? '#E0876A' : '#7BCF9A',
+      gastosPct: vB > 0 ? (Math.abs(vG) / vB * 100).toFixed(1).replace('.', ',') + '%' : '—', gastosSub: vB > 0 ? f$(Math.abs(vG)) + ' de comisión y gastos' : 'de las ventas',
+      totCab: vC.toLocaleString('es-AR'), totBruto: f$(vB), totGastos: f$(vG),
+      vacio: !del.length, hay: del.length > 0, cuentaTxt: del.length ? del.length + ' comprobantes' + (del.length - val.length ? ' · ' + (del.length - val.length) + ' anulados' : '') : '',
+      lista: del.map((m) => ({
+        fechaTxt: this.fmtDM(m.fecha) + '/' + String(m.fecha).slice(2, 4), tipoTxt: m.anulacion ? 'Anulación' : m.tipo === 'venta' ? 'Venta' : 'Compra',
+        tagBg: m.anulacion ? '#F3F0E7' : m.tipo === 'venta' ? '#EAF3EC' : '#FBEDEA', tagFg: m.anulacion ? '#5E6B5E' : m.tipo === 'venta' ? '#1F4A2E' : '#9A3B22',
+        comp: m.comp || '—', conceptoTxt: m.concepto, cabTxt: m.cab ? String(m.cab) : '—',
+        brutoTxt: f$(m.bruto), gastosTxt: m.gastos ? f$(m.gastos) : '—', netoTxt: f$(m.neto),
+        fg: m.anulada ? '#8A9389' : '#1F2A22', tachado: m.anulada ? 'line-through' : 'none', borrar: () => this.movBorrar(m.id),
+      })),
+      f: { fecha: f.fecha || this.hoyISO(), concepto: f.concepto || '', cab: f.cab || '', bruto: f.bruto || '', gastos: f.gastos || '' },
+      fTipo: f.tipo === 'compra' ? 'compra' : 'venta',
+      msgVer: !!msg, msg, msgBg: mt === 'error' ? '#FBEDEA' : mt === 'ok' ? '#EAF3EC' : '#F3F0E7', msgFg: mt === 'error' ? '#8A2E1A' : mt === 'ok' ? '#1F4A2E' : '#3A4A40',
+      // para Economía
+      hayReal: V.length + C.length > 0,
     };
   }
   alertaMercado() {
@@ -5053,7 +5389,8 @@ class Component extends DCLogic {
   }
   // ===== Cuenta real vs. demo =====
   // Con sesión iniciada (no modo local) todo sale de los datos de la cuenta: nada de campo de ejemplo.
-  esCuenta() { return !!(this.state.authUser && !this.state.localMode); }
+  // Modo local también arranca en blanco: el campo de ejemplo (La Esperanza) solo se ve en la landing.
+  esCuenta() { return !!this.state.authUser; }
   saludoIA() {
     const base = '¡Hola! Soy tu asistente ganadero. Preguntame sobre manejo, sanidad, reproducción, forraje o el precio de la hacienda.';
     if (!this.esCuenta()) return base + ' Estoy al tanto de los datos de La Esperanza.';
@@ -5185,7 +5522,8 @@ class Component extends DCLogic {
     const dif = t.ult - precioCalc;
     const nombre = (this.state.campoNombre || '').trim();
     return {
-      campoNombre: nombre || 'Mi campo', campoChip: '', campoChipVer: false,
+      campoNombre: nombre || 'Mi campo', campoChip: (this.state.campoUbic || '').trim(), campoChipVer: !!(this.state.campoUbic || '').trim(),
+      campoIniciales: (nombre || 'Mi campo').replace(/^(establecimiento|estancia|campo)\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'MC',
       campoSub: num(C.ha) > 0 ? (num(C.ha).toLocaleString('es-AR') + ' ha · ' + r.total + ' cabezas cargadas') : (r.total ? r.total + ' cabezas cargadas' : 'Empezá cargando tu rodeo y los datos de tu campo.'),
       vacasLabel: 'Vacas', vacas: String(r.vacas), cabezasTxt: r.total + ' cabezas', cabezasSub: r.total ? '· rodeo cargado' : '· cargá tu rodeo',
       prenez, prenezUnit, prenezSub, prenezSub2, prenezColor: '#8A9389', prenezIcon: 'info',
@@ -5199,7 +5537,8 @@ class Component extends DCLogic {
     };
   }
   computeAlertas() {
-    const items = this.esCuenta() ? [this.alertaMercado()] : [
+    const extra = [this.alertaRetiro(), this.alertaCampania()].filter(Boolean);
+    const items = this.esCuenta() ? [...extra, this.alertaMercado()] : [...extra,
       { nivel: 'critico', area: 'Sanidad', titulo: 'Control venéreo de toros sin fecha', detalle: 'Riesgo de Trícomonosis: pérdida potencial de $58,2M en la campaña. Hacer raspaje 30 días antes del servicio.', icon: 'syringe' },
       { nivel: 'critico', area: 'Sanidad', titulo: 'Vacunación aftosa vence pronto', detalle: '2º ciclo obligatorio SENASA. Todo el rodeo (954 cabezas).', icon: 'shield-alert' },
       { nivel: 'medio', area: 'Reproducción', titulo: '3 vacas para descarte', detalle: 'Vacías dos años seguidos. Separar para venta en el 2º tacto.', icon: 'circle-x' },
@@ -5357,11 +5696,28 @@ class Component extends DCLogic {
     this.setState(s ? { ...this.EMPTY_DATA, authUser: s.user, authChecking: false } : { authUser: null, authChecking: false });
     if (s) this.afterLogin(); else this.leerCodigoPendiente();
   }
+  // Saca del modo local lo que vino del campo de ejemplo (versiones viejas lo guardaban); lo cargado por el productor queda.
+  limpiarDemoLocal(data) {
+    const E = this.EMPTY_DATA;
+    if (!data) return { ...E, calc: { ...E.calc }, presupuesto: { ...E.presupuesto }, recria: { ...E.recria, pesadas: [] }, iatf: { ...E.iatf } };
+    const DEMO_ID = ['AR-0045','AR-0012','AR-0103','AR-0088','AR-0067','AR-0151','AR-0029','AR-0210','AR-0044','AR-0199','AR-0007','AR-0132','AR-0176','AR-0250','AR-0061','AR-0301'];
+    const d = { ...E, lluvias: [], ...data };
+    d.animals = (d.animals || []).filter((a) => !(a && DEMO_ID.includes(a.id) && !a.eid && !a.alta));
+    d.campanias = (d.campanias || []).filter((c) => !(c && ['c23', 'c24', 'c25', 'c26'].includes(c.id)));
+    const c = d.calc || {};
+    if (Number(c.ha) === 980 && Number(c.vacas) === 477) d.calc = { ...E.calc };
+    const pr = d.presupuesto || {};
+    if (Number(pr.terneros) === 372 && Number(pr.precioVenta) === 4488) d.presupuesto = { ...E.presupuesto };
+    if (String(d.campoNombre || '').trim() === 'Establecimiento La Esperanza') d.campoNombre = '';
+    if (!d.recria || (Number(d.recria.cantidad) === 95 && d.recria.fechaInicio === '2026-03-15')) d.recria = { ...E.recria, pesadas: [] };
+    if (!d.iatf || (Number(d.iatf.vacas) === 477 && Number(d.iatf.precio) === 4488)) d.iatf = { ...E.iatf };
+    return d;
+  }
   entrarModoLocal() {
     let data = null;
     try { data = JSON.parse(localStorage.getItem('agrogestor_local_data') || 'null'); localStorage.setItem('agrogestor_modo_local', '1'); } catch (e) {}
-    const applied = data ? { lluvias: [], ...data } : {};
-    if (!data) { this.loadPotreros(); this.loadAguadas(); this.loadCampanias(); } // modo local viejo: claves sueltas de este navegador
+    const applied = this.limpiarDemoLocal(data);
+    if (!data) { this.loadPotreros(); this.loadAguadas(); } // modo local viejo: claves sueltas de este navegador
     this.setState({ ...applied, localMode: true, rol: 'dueno', authUser: { id: 'local', email: 'Modo local (sin cuenta)' }, authMsg: '', authBusy: false, authChecking: false });
     this._cloudLoaded = true;
     this._lastCloudSnap = null;
@@ -5705,8 +6061,11 @@ class Component extends DCLogic {
   }
   EMPTY_DATA = {
     animals: [], potreros: [], aguadas: [], campanias: [], lluvias: [],
-    calc: { ha:0, vacas:0, prenez:0, destete:0, pesoDestete:0, precio:0, mortandad:0, toros:0, evha:0, mesVenta:'', sanidadCab:0, suplCab:0, personal:0, otrosHa:0, amortToro:0 },
+    calc: { ha:0, vacas:0, prenez:0, destete:0, pesoDestete:0, precio:0, mortandad:0, toros:0, evha:0, mesVenta:'', campZona:'Entre Ríos', campFecha:'', sanidadCab:0, suplCab:0, personal:0, otrosHa:0, amortToro:0 },
     presupuesto: { terneros:0, pesoVenta:0, precioVenta:0, vacasRefugo:0, pesoRefugo:0, precioRefugo:0, cSanidad:0, cSuplemento:0, cPersonal:0, cMantenimiento:0, cIatf:0, cComercializacion:0, cImpuestos:0 },
+    campoNombre: '', campoUbic: '', movs: [],
+    recria: { cantidad:0, pesoEntrada:0, pesoActual:0, pesoEntore:0, fechaInicio:'', pesadas:[] },
+    iatf: { vacas:0, prenezToros:0, prenezIATF:0, precio:0, peso:0, bonusGen:0, torosAct:0, costoToro:0, torosRepaso:0, protocoloVaca:0, precioPajuela:0 },
   };
   backupKey() { return 'agrogestor_backup_' + ((this.state.authUser && this.state.authUser.id) || 'x'); }
   async loadCloudData() {
@@ -5764,7 +6123,7 @@ class Component extends DCLogic {
   }
   cloudSnapshot(s) {
     s = s || this.state;
-    return { animals: s.animals, potreros: s.potreros, aguadas: s.aguadas, campanias: s.campanias, calc: s.calc, presupuesto: s.presupuesto, lluvias: s.lluvias };
+    return { animals: s.animals, potreros: s.potreros, aguadas: s.aguadas, campanias: s.campanias, calc: s.calc, presupuesto: s.presupuesto, lluvias: s.lluvias, recria: s.recria, iatf: s.iatf, campoNombre: s.campoNombre || '', campoUbic: s.campoUbic || '', movs: s.movs || [] };
   }
   scheduleCloudSave() {
     if (!this.state.authUser || !this._cloudLoaded) return;
@@ -6489,7 +6848,7 @@ class Component extends DCLogic {
         const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: authHeaders(s ? s.access_token : null), body: JSON.stringify(args || {}) });
         let data = null; try { data = await r.json(); } catch (e) {}
         return { ok: r.ok, data, msg: data && (data.message || data.msg) };
-      } catch (e) { return { ok: false, msg: 'No se pudo conectar.' }; }
+      } catch (e) { return { ok: false, msg: 'No se pudo conectar con el servidor. Revisá la señal; si estás abriendo la app dentro de Claude, ahí no se conecta: usá el modo local o el sitio agrogestor-pvmf.vercel.app.' }; }
     }
     async function getJson(tabla, query) {
       await refreshSession();
@@ -6515,7 +6874,7 @@ class Component extends DCLogic {
           if (!r.ok) return { ok: false, msg: traducirError(data, 'No se pudo crear la cuenta. Probá de nuevo.') };
           if (data.access_token) { saveTokens(data); return { ok: true, msg: 'Cuenta creada.', needsConfirm: false }; }
           return { ok: true, msg: 'Cuenta creada. Revisá tu email para confirmar antes de entrar.', needsConfirm: true };
-        } catch (e) { return { ok: false, msg: 'No se pudo conectar.' }; }
+        } catch (e) { return { ok: false, msg: 'No se pudo conectar con el servidor. Revisá la señal; si estás abriendo la app dentro de Claude, ahí no se conecta: usá el modo local o el sitio agrogestor-pvmf.vercel.app.' }; }
       },
 
       async signIn(email, password) {
@@ -6525,7 +6884,7 @@ class Component extends DCLogic {
           if (!r.ok) return { ok: false, msg: traducirError(data, 'No se pudo ingresar. Probá de nuevo.') };
           saveTokens(data);
           return { ok: true, user: data.user };
-        } catch (e) { return { ok: false, msg: 'No se pudo conectar.' }; }
+        } catch (e) { return { ok: false, msg: 'No se pudo conectar con el servidor. Revisá la señal; si estás abriendo la app dentro de Claude, ahí no se conecta: usá el modo local o el sitio agrogestor-pvmf.vercel.app.' }; }
       },
 
       signOut() { setSession(null); },
@@ -6678,6 +7037,7 @@ class Component extends DCLogic {
     const isRecria = active === 'recria';
     const isForraje = active === 'forraje';
     const isEconomia = active === 'economia';
+    const isMovs = active === 'movs';
     const isClima = active === 'clima';
     const isMapa = active === 'mapa';
     const isServicios = active === 'servicios';
@@ -6693,7 +7053,7 @@ class Component extends DCLogic {
     const isHistorial = active === 'historial';
     const isImpacto = active === 'impacto';
     const isLectura = active === 'lectura';
-    const isModule = !isLectura && !isDashboard && !isRodeo && !isCalc && !isPrecio && !isIatf && !isSanidad && !isRecria && !isForraje && !isEconomia && !isClima && !isMapa && !isServicios && !isTrabajadores && !isDb && !isPresupuesto && !isReportes && !isAsistente && !isDiagnostico && !isChatCampo && !isAlertas && !isCalendario && !isHistorial && !isImpacto;
+    const isModule = !isLectura && !isDashboard && !isRodeo && !isCalc && !isPrecio && !isIatf && !isSanidad && !isRecria && !isForraje && !isEconomia && !isMovs && !isClima && !isMapa && !isServicios && !isTrabajadores && !isDb && !isPresupuesto && !isReportes && !isAsistente && !isDiagnostico && !isChatCampo && !isAlertas && !isCalendario && !isHistorial && !isImpacto;
 
     // rodeo computations
     const animals = this.state.animals;
@@ -6757,7 +7117,7 @@ class Component extends DCLogic {
       rec: this.computeRecria(),
       isForraje,
       forr: this.computeForraje(),
-      isEconomia,
+      isEconomia, isMovs, mv: this.computeMovs(),
       eco: this.computeEconomia(),
       isClima,
       clima: this.computeClima(),
@@ -6770,6 +7130,15 @@ class Component extends DCLogic {
       trab: this.computeTrabajadores(),
       isDb,
       goDb: () => this.selectItem('db'),
+      movOnAnio: (e) => this.setState({ movAnio: e.target.value }),
+      goMovs: () => this.selectItem('movs'),
+      movImportar: (e) => this.movImportar(e),
+      movAgregar: () => this.movAgregar(),
+      mfTipo: (e) => this.movForm('tipo', e.target.value), mfFecha: (e) => this.movForm('fecha', e.target.value), mfConcepto: (e) => this.movForm('concepto', e.target.value),
+      mfCab: (e) => this.movForm('cab', e.target.value), mfBruto: (e) => this.movForm('bruto', e.target.value), mfGastos: (e) => this.movForm('gastos', e.target.value),
+      campoNombreInput: this.state.campoNombre || '', campoUbicInput: this.state.campoUbic || '',
+      onCampoNombre: (e) => this.setState({ campoNombre: e.target.value }),
+      onCampoUbic: (e) => this.setState({ campoUbic: e.target.value }),
       goCalendario: () => this.selectItem('calendario'),
       goRodeoAdd: () => { this.setState({ active: 'rodeo', showAdd: true }); },
       menuAbierto: !!this.state.menuAbierto,
@@ -6809,6 +7178,9 @@ class Component extends DCLogic {
       lecDesconectar: () => this.lecDesconectar(),
       lecOnCat: (e) => this.setState({ lecCat: e.target.value }),
       lecOnProducto: (e) => this.setState({ lecProducto: e.target.value }),
+      lecOnRetiro: (e) => this.setState({ lecRetiro: e.target.value }),
+      onCampZona: (e) => this.updCalc('campZona', e),
+      onCampFecha: (e) => this.updCalc('campFecha', e),
       lecOnPotrero: (e) => this.setState({ lecPotrero: e.target.value }),
       lecOnInput: (e) => this.lecOnInput(e),
       lecOnKey: (e) => { if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); this.lecProcesarInput(); } },
