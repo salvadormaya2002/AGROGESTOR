@@ -19,7 +19,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
@@ -3808,8 +3807,10 @@ class Component extends DCLogic {
       setTimeout(() => { try { tag.remove(); } catch (e) {} }, 4500);
     };
     const run = () => {
+      this.cargarPdfLib().then(() => {
       if (!window.html2pdf) { fallo(); return; }
       window.html2pdf().set(opts).from(el).save().then(() => setTimeout(cleanup, 200)).catch(() => fallo());
+      }).catch(() => fallo());
     };
     // pequeño respiro para que el navegador haga layout antes de capturar
     setTimeout(run, 150);
@@ -4684,9 +4685,10 @@ class Component extends DCLogic {
         if (d && d.source === 'live' && Array.isArray(d.categorias) && d.categorias.length) {
           const ov = {};
           d.categorias.forEach(c => { if (c && c.id && c.precio) ov[c.id] = Math.round(c.precio); });
-          const fecha = d.actualizado ? new Date(d.actualizado) : new Date();
-          const upd = fecha.toLocaleString('es-AR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
-          this.setState({ catOverride: ov, preciosSource: 'live', preciosUpdated: upd });
+          const mf = String(d.fecha || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+          const upd = 'Cañuelas ' + (mf ? mf[3] + '/' + mf[2] : new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' }));
+          // La rueda se suma sobre los DATOS de Lucía: lo que Cañuelas no trae queda con su precio real.
+          this.setState((st) => ({ catOverride: Object.assign({}, st.catOverride || {}, ov), preciosSource: 'live', preciosUpdated: upd }));
         }
       })
       .catch(() => { /* sin proxy: quedan los valores de referencia */ });
@@ -5286,6 +5288,19 @@ class Component extends DCLogic {
     const anuladas = new Set(movs.filter((m) => m.anulacion && m.afecta).map((m) => this.movCompKey(m.afecta)));
     return movs.map((m) => (m.anulacion ? { ...m, anulada: true } : { ...m, anulada: !!(m.comp && anuladas.has(this.movCompKey(m.comp))) }));
   }
+  // La librería de PDF (~900 KB) se baja recién al tocar 'Descargar PDF'.
+  cargarPdfLib() {
+    if (window.html2pdf) return Promise.resolve(window.html2pdf);
+    if (this._pdfP) return this._pdfP;
+    this._pdfP = new Promise((ok, mal) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+      s.onload = () => (window.html2pdf ? ok(window.html2pdf) : mal(new Error('sin html2pdf')));
+      s.onerror = () => { this._pdfP = null; mal(new Error('no cargó')); };
+      document.head.appendChild(s);
+    });
+    return this._pdfP;
+  }
   movCargarXlsx() {
     if (window.XLSX) return Promise.resolve(window.XLSX);
     if (this._xlsxP) return this._xlsxP;
@@ -5305,7 +5320,7 @@ class Component extends DCLogic {
     this.setState({ movMsg: 'Leyendo ' + f.name + '…', movMsgTipo: 'info' });
     try {
       const X = await this.movCargarXlsx();
-      const wb = X.read(await f.arrayBuffer(), { type: 'array', cellDates: false });
+      const wb = X.read(await f.arrayBuffer(), { type: 'array', cellDates: true, raw: /\.csv$/i.test(f.name) });
       let filas = [];
       wb.SheetNames.forEach((n) => { filas = filas.concat(X.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null })); });
       const nuevos = this.movParsearFilas(filas);
