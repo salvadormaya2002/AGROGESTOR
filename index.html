@@ -1148,6 +1148,13 @@
             <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B7568; margin-top:4px;">{{ chq.ventaRef }}</div>
             <sc-if value="{{ chq.zafra }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px; color:#8A6420; margin-top:6px;">{{ chq.zafraTxt }}</div></sc-if>
           </div>
+          <sc-if value="{{ chq.refugo }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:10px; padding:12px 14px; background:#FBF3E2; border-radius:12px;">
+            <div style="font-size:12px; font-weight:700; color:#5E6B5E; text-transform:uppercase; letter-spacing:.04em;">Vacas vacías</div>
+            <div style="font-size:13.5px; font-weight:600; color:#8A6420; margin-top:5px; line-height:1.45;">{{ chq.refugoTxt }}</div>
+            <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B7568; margin-top:4px;">{{ chq.refugoRef }}</div>
+          </div>
+          </sc-if>
           <div style="font-size:12px; color:#6B7568; margin-top:10px;">Orientativo: compara con un rodeo de 95% de preñez y 95% de destete. Consultalo con tu veterinario o asesor.</div>
         </div>
 
@@ -1255,7 +1262,7 @@
         <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
           <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#2E8B57;"><span style="width:7px; height:7px; border-radius:50%; background:#2E8B57;"></span> Dólar en vivo · dolarapi</span>
           <sc-if value="{{ p.preciosLive }}" hint-placeholder-val="{{ false }}">
-            <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#2E8B57;"><span style="width:7px; height:7px; border-radius:50%; background:#2E8B57;"></span> Precios en vivo · Mercado Agroganadero · {{ p.preciosUpdated }}</span>
+            <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#2E8B57;"><span style="width:7px; height:7px; border-radius:50%; background:#2E8B57;"></span> Precios · Mercado Agroganadero · {{ p.preciosUpdated }}</span>
           </sc-if>
           <sc-if value="{{ p.preciosDatos }}" hint-placeholder-val="{{ false }}">
             <span style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#2E6B43;"><i data-lucide="calendar-check" style="width:13px; height:13px;"></i> Precios reales al {{ p.preciosUpdated }}</span>
@@ -3885,7 +3892,7 @@ class Component extends DCLogic {
     const tabla = `<table style="width:100%;border-collapse:collapse;margin-bottom:18px">
       <thead><tr><th style="padding:10px;text-align:left;font-size:11px;text-transform:uppercase;color:#A0A595;border-bottom:2px solid #EEEBE0">Categoría</th><th style="padding:10px;text-align:right;font-size:11px;text-transform:uppercase;color:#A0A595;border-bottom:2px solid #EEEBE0">Peso ref.</th><th style="padding:10px;text-align:right;font-size:11px;text-transform:uppercase;color:#A0A595;border-bottom:2px solid #EEEBE0">$/kg</th><th style="padding:10px;text-align:right;font-size:11px;text-transform:uppercase;color:#A0A595;border-bottom:2px solid #EEEBE0">USD/kg</th></tr></thead>
       <tbody>${filas}</tbody></table>`;
-    const nota = `<div style="background:#F7F5EF;border-radius:12px;padding:15px 17px;font-size:12px;color:#5E6B5E;margin-bottom:16px;line-height:1.6"><b style="color:#1F2A22">Tipo de cambio:</b> $${tc.toLocaleString('es-AR')}/USD · Dólar en vivo (dolarapi). <b style="color:#1F2A22">Precios:</b> ${live ? 'en vivo del Mercado Agroganadero.' : 'valores de referencia (jun 2026).'}</div>
+    const nota = `<div style="background:#F7F5EF;border-radius:12px;padding:15px 17px;font-size:12px;color:#5E6B5E;margin-bottom:16px;line-height:1.6"><b style="color:#1F2A22">Tipo de cambio:</b> $${tc.toLocaleString('es-AR')}/USD · Dólar en vivo (dolarapi). <b style="color:#1F2A22">Precios:</b> ${(live || this.state.preciosSource === 'datos') && this.state.preciosUpdated ? 'Mercado Agroganadero · ' + this.state.preciosUpdated + '.' : 'valores de referencia (jun 2026).'}</div>
       <div style="font-size:11.5px;color:#7A6A38;background:#FBF6EA;border:1px solid #EFE2C4;border-radius:10px;padding:13px 15px;line-height:1.5">Precios de hacienda en pie por categoría. Validá con la calidad y el mercado de tu zona.</div>`;
     const el = this.reportShell('Precio de la hacienda', 'Cotización por categoría en pesos y dólares', 'Tipo de cambio aplicado', '$' + tc.toLocaleString('es-AR') + ' / USD', '#7BCF9A', tabla + nota);
     this.generarPDF(el, 'Informe-Precios-Hacienda.pdf');
@@ -4686,7 +4693,9 @@ class Component extends DCLogic {
           const ov = {};
           d.categorias.forEach(c => { if (c && c.id && c.precio) ov[c.id] = Math.round(c.precio); });
           const mf = String(d.fecha || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-          const upd = 'Cañuelas ' + (mf ? mf[3] + '/' + mf[2] : new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' }));
+          const fd = String((((this.DATOS || {}).precios) || {}).fecha || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+          // Cada fuente con su fecha: la rueda de Cañuelas y el resto (DATOS de Lucía, MAG).
+          const upd = 'Cañuelas ' + (mf ? mf[3] + '/' + mf[2] : new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' })) + (fd ? ' · resto MAG ' + fd[3] + '/' + fd[2] : '');
           // La rueda se suma sobre los DATOS de Lucía: lo que Cañuelas no trae queda con su precio real.
           this.setState((st) => ({ catOverride: Object.assign({}, st.catOverride || {}, ov), preciosSource: 'live', preciosUpdated: upd }));
         }
@@ -5188,7 +5197,20 @@ class Component extends DCLogic {
     else if (rel > 0 && rel <= 1.1) { venta = 'Retener: el ternero vale ' + rel.toFixed(2).replace('.', ',') + ' veces el novillito; si tenés pasto, recriar puede pagar.'; ventaNivel = 'verde'; }
     else if (rel > 0) { venta = 'Neutro: el ternero vale ' + rel.toFixed(2).replace('.', ',') + ' veces el novillito; decide el pasto que tengas.'; }
     const zafra = /^(Mar|Abr|May)/i.test(mes);
+    // Aviso de refugo (Juan 1, APROBADO Javier 2141-1): vender las vacías antes de marzo.
+    const vacias = listo && pr < 100 ? Math.round(vacas * (1 - pr / 100)) : 0;
+    const vacaCat = (this.PRECIO_CATS || []).find((c) => c.id === 'vaca') || {};
+    const vacaLucia = Number(((((this.DATOS || {}).precios) || {}).categorias || {}).vaca) || 0;
+    const precioVaca = vacaLucia || Number(ov.vaca || vacaCat.precio) || 0, KG_VACA = 430;
+    const mesHoy = new Date().getMonth(), temporadaRefugo = mesHoy >= 9 || mesHoy <= 1;
+    const refugo = temporadaRefugo && vacias > 0 && precioVaca > 0;
+    const plataVacias = vacias * KG_VACA * precioVaca;
+    const plataTxt = plataVacias >= 1e6 ? (plataVacias / 1e6).toLocaleString('es-AR', { maximumFractionDigits: plataVacias >= 1e7 ? 0 : 1 }) + ' millones' : Math.round(plataVacias).toLocaleString('es-AR');
+    const fechaP = ((this.DATOS || {}).precios || {}).fecha;
     return {
+      refugo,
+      refugoTxt: refugo ? 'Vendé tus ' + vacias.toLocaleString('es-AR') + (vacias === 1 ? ' vacía' : ' vacías') + ' antes de marzo: ≈ $' + plataTxt + ' hoy. Después del tacto de otoño entran muchas vacías y CREA espera que la vaca pierda valor real en 2027.' : '',
+      refugoRef: refugo ? 'Vaca ' + (vacaLucia && fechaP ? 'MAG ' + String(fechaP).slice(8, 10) + '/' + String(fechaP).slice(5, 7) + ' ' : '') + '$' + Math.round(precioVaca).toLocaleString('es-AR') + '/kg × ' + KG_VACA + ' kg' : '',
       listo, falta: !listo, items, hayItems: items.length > 0,
       nivel: listo ? peor : 'amarillo', color: listo ? col[peor] : '#6B7568', bg: listo ? bg[peor] : '#F4F2EB',
       titulo: !listo ? 'Cargá vacas, preñez y destete para ver tu semáforo' : peor === 'verde' ? 'Tu cría está en buen nivel' : peor === 'amarillo' ? 'Hay terneros para ganar' : 'Estás perdiendo terneros',
@@ -5295,8 +5317,10 @@ class Component extends DCLogic {
     this._pdfP = new Promise((ok, mal) => {
       const s = document.createElement('script');
       s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-      s.onload = () => (window.html2pdf ? ok(window.html2pdf) : mal(new Error('sin html2pdf')));
-      s.onerror = () => { this._pdfP = null; mal(new Error('no cargó')); };
+      // Con señal débil no queda colgado: a los 20 s avisa (APROBADO Javier 2141-1).
+      const t = setTimeout(() => { this._pdfP = null; try { s.remove(); } catch (e) {} mal(new Error('tardó más de 20 s')); }, 20000);
+      s.onload = () => { clearTimeout(t); window.html2pdf ? ok(window.html2pdf) : mal(new Error('sin html2pdf')); };
+      s.onerror = () => { clearTimeout(t); this._pdfP = null; mal(new Error('no cargó')); };
       document.head.appendChild(s);
     });
     return this._pdfP;
@@ -5307,8 +5331,9 @@ class Component extends DCLogic {
     this._xlsxP = new Promise((ok, mal) => {
       const s = document.createElement('script');
       s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-      s.onload = () => (window.XLSX ? ok(window.XLSX) : mal(new Error('sin XLSX')));
-      s.onerror = () => { this._xlsxP = null; mal(new Error('no cargó')); };
+      const t = setTimeout(() => { this._xlsxP = null; try { s.remove(); } catch (e) {} mal(new Error('tardó más de 20 s')); }, 20000);
+      s.onload = () => { clearTimeout(t); window.XLSX ? ok(window.XLSX) : mal(new Error('sin XLSX')); };
+      s.onerror = () => { clearTimeout(t); this._xlsxP = null; mal(new Error('no cargó')); };
       document.head.appendChild(s);
     });
     return this._xlsxP;
