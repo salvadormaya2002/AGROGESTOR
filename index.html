@@ -4471,7 +4471,7 @@ class Component extends DCLogic {
     };
   }
   computeVacasProblema() {
-    const arr = this.state.vacasHist || [];
+    const arr = this.esCuenta() ? [] : (this.state.vacasHist || []); // en una cuenta no se muestran las vacas de ejemplo
     const clasif = (v) => {
       const va = v.anterior === 'Vacía', vb = v.actual === 'Vacía';
       if (va && vb) return { estado: 'descarte', accion: 'Descartar', motivo: '2 años seguidos vacía', color: '#C25738', bg: '#FCF3EE', border: '#F1D9CC', icon: 'circle-x' };
@@ -4507,7 +4507,7 @@ class Component extends DCLogic {
     // Parición ~283 días de gestación desde el servicio
     const parInicio = new Date(inicio.getTime() + 283 * 86400000);
     const parFin = new Date(fin.getTime() + 283 * 86400000);
-    const fmt = (d) => d.getDate() + ' ' + meses[d.getMonth()] + ' ' + d.getFullYear();
+    const fmt = (d) => (isNaN(d) ? '—' : d.getDate() + ' ' + meses[d.getMonth()] + ' ' + d.getFullYear());
     const r0 = (x) => Math.round(x).toLocaleString('es-AR');
 
     // ===== Seguimiento de parición =====
@@ -4519,8 +4519,8 @@ class Component extends DCLogic {
     const faltan = Math.max(0, prenTotal - paridas);
     const parPct = prenTotal > 0 ? (paridas / prenTotal) * 100 : 0;
     // % de avance temporal de la parición (entre parInicio y parFin)
-    const hoy = new Date(2026, 6, 2);
-    let avanceTiempo = (hoy - parInicio) / (parFin - parInicio) * 100;
+    const hoy = new Date();
+    let avanceTiempo = isNaN(parInicio) || parFin - parInicio <= 0 ? 0 : (hoy - parInicio) / (parFin - parInicio) * 100;
     avanceTiempo = Math.max(0, Math.min(100, avanceTiempo));
     const totalSexado = nacidosVivos > 0 ? nacidosVivos : 1;
     const machosPct = Math.round(machos / totalSexado * 100);
@@ -4588,7 +4588,7 @@ class Component extends DCLogic {
       cabezaW: cabezaPct + '%', cuerpoW: cuerpoPct + '%', colaW: colaPct + '%',
       concentracion, concColor,
       // ===== Indicadores =====
-      iep: r0(iep), iepColor, iepLabel,
+      iep: r0(iep), iepColor: iep > 0 ? iepColor : '#6B7568', iepLabel: iep > 0 ? iepLabel : 'Sin dato',
       pesoNacer: r0(pesoNacer),
       pesoDestete: r0(pesoDestete),
       gdpCria: gdpCria.toFixed(3).replace('.', ','),
@@ -5909,6 +5909,7 @@ class Component extends DCLogic {
     try { data = JSON.parse(localStorage.getItem('agrogestor_local_data') || 'null'); localStorage.setItem('agrogestor_modo_local', '1'); } catch (e) {}
     const applied = this.limpiarDemoLocal(data);
     if (!data) { this.loadPotreros(); this.loadAguadas(); } // modo local viejo: claves sueltas de este navegador
+    this.quitarEventosDemo();
     this.setState({ ...applied, localMode: true, rol: 'dueno', authUser: { id: 'local', email: 'Modo local (sin cuenta)' }, authMsg: '', authBusy: false, authChecking: false });
     this._cloudLoaded = true;
     this._lastCloudSnap = null;
@@ -5924,6 +5925,7 @@ class Component extends DCLogic {
       if (resume) this.empIniciar();
     } else {
       this.setState({ rol: 'dueno' });
+      this.quitarEventosDemo();
       this.loadCloudData();
       this.loadEquipo();
     }
@@ -6255,9 +6257,13 @@ class Component extends DCLogic {
     calc: { ha:0, vacas:0, prenez:0, destete:0, pesoDestete:0, precio:0, mortandad:0, toros:0, evha:0, mesVenta:'', campZona:'Entre Ríos', campFecha:'', sanidadCab:0, suplCab:0, personal:0, otrosHa:0, amortToro:0 },
     presupuesto: { terneros:0, pesoVenta:0, precioVenta:0, vacasRefugo:0, pesoRefugo:0, precioRefugo:0, cSanidad:0, cSuplemento:0, cPersonal:0, cMantenimiento:0, cIatf:0, cComercializacion:0, cImpuestos:0 },
     campoNombre: '', campoUbic: '', movs: [], arriendos: [],
+    servicio: { vacas:0, inicio:'', dias:0, iatfVacas:0, prenezIatf:0, prenezRepaso:0, tactoHechos:0, paridas:0, machos:0, hembras:0, perdidas:0, cabeza:0, cuerpo:0, cola:0, iep:0, pesoNacer:0, pesoDestete:0, descarte:0 },
     recria: { cantidad:0, pesoEntrada:0, pesoActual:0, pesoEntore:0, fechaInicio:'', pesadas:[] },
     iatf: { vacas:0, prenezToros:0, prenezIATF:0, precio:0, peso:0, bonusGen:0, torosAct:0, costoToro:0, torosRepaso:0, protocoloVaca:0, precioPajuela:0 },
   };
+  // Lo que no vino guardado en la cuenta arranca en cero (nunca con el campo de ejemplo).
+  conBase(d) { const E = this.EMPTY_DATA; return { ...E, calc: { ...E.calc }, presupuesto: { ...E.presupuesto }, servicio: { ...E.servicio }, recria: { ...E.recria, pesadas: [] }, iatf: { ...E.iatf }, lluvias: [], ...(d || {}) }; }
+  quitarEventosDemo() { this.setState((s) => ({ trabPendientes: (s.trabPendientes || []).filter((e) => !['e1', 'e2', 'e3'].includes(e && e.id)) })); }
   backupKey() { return 'agrogestor_backup_' + ((this.state.authUser && this.state.authUser.id) || 'x'); }
   async loadCloudData() {
     clearTimeout(this._loadRetry);
@@ -6268,7 +6274,7 @@ class Component extends DCLogic {
       // Sin señal: NO arrancar vacío ni guardar. Mostrar la copia del celular y reintentar.
       if (backup && backup.data) {
         // Hay copia en el celular: se puede seguir cargando; se sube cuando vuelva la señal.
-        this.setState({ lluvias: [], ...backup.data, syncEstado: 'offline' });
+        this.setState({ ...this.conBase(backup.data), syncEstado: 'offline' });
         this._lastCloudSnap = JSON.stringify(backup.data);
         this._cloudLoaded = true;
       } else {
@@ -6281,9 +6287,9 @@ class Component extends DCLogic {
       return;
     }
     this._cargaPendiente = false;
-    let applied = data ? { lluvias: [], ...data } : this.EMPTY_DATA;
+    let applied = this.conBase(data);
     let pendiente = false;
-    if (backup && backup.pendiente && backup.data) { applied = { lluvias: [], ...backup.data }; pendiente = true; }
+    if (backup && backup.pendiente && backup.data) { applied = this.conBase(backup.data); pendiente = true; }
     this.setState({ ...applied, syncEstado: pendiente ? 'pendiente' : 'ok' });
     this._cloudLoaded = true;
     if (!pendiente) this.chequearImportLocal(applied);
@@ -6314,7 +6320,7 @@ class Component extends DCLogic {
   }
   cloudSnapshot(s) {
     s = s || this.state;
-    return { animals: s.animals, potreros: s.potreros, aguadas: s.aguadas, campanias: s.campanias, calc: s.calc, presupuesto: s.presupuesto, lluvias: s.lluvias, recria: s.recria, iatf: s.iatf, campoNombre: s.campoNombre || '', campoUbic: s.campoUbic || '', movs: s.movs || [], arriendos: s.arriendos || [] };
+    return { animals: s.animals, potreros: s.potreros, aguadas: s.aguadas, campanias: s.campanias, calc: s.calc, presupuesto: s.presupuesto, lluvias: s.lluvias, recria: s.recria, iatf: s.iatf, campoNombre: s.campoNombre || '', campoUbic: s.campoUbic || '', movs: s.movs || [], arriendos: s.arriendos || [], servicio: s.servicio };
   }
   scheduleCloudSave() {
     if (!this.state.authUser || !this._cloudLoaded) return;
