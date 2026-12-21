@@ -693,6 +693,18 @@
 </sc-if>
 
 <sc-if value="{{ showOwnerApp }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ okVer }}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-modal="true" aria-label="Confirmar" style="position:fixed; inset:0; z-index:9999; background:rgba(15,25,20,.45); display:flex; align-items:center; justify-content:center;">
+  <div style="width:460px; background:#fff; border-radius:16px; padding:24px; box-shadow:0 18px 50px rgba(0,0,0,.25); font-family:'Public Sans',sans-serif;">
+    <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:16px; color:#1F2A22; margin-bottom:10px;">¿Confirmás?</div>
+    <div style="font-size:14px; color:#3A4A40; line-height:1.5; margin-bottom:20px;">{{ okTxt }}</div>
+    <div style="display:flex; justify-content:flex-end; gap:10px;">
+      <button type="button" onClick="{{ okNo }}" style="height:44px; padding:0 18px; background:#fff; border:1px solid #E2DED1; border-radius:10px; cursor:pointer; font-size:14px; font-weight:600; color:#3A4A40;">Cancelar</button>
+      <button type="button" onClick="{{ okSi }}" style="height:44px; padding:0 18px; background:#A8462A; border:0; border-radius:10px; cursor:pointer; font-size:14px; font-weight:600; color:#fff;">{{ okBtn }}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
 <div style="display:flex; height:100vh; width:100%; min-width:1200px; overflow:hidden; background:#F4F2EB; font-family:'Public Sans', system-ui, sans-serif; color:#1F2A22;">
 
   <!-- ============ SIDEBAR ============ -->
@@ -1153,6 +1165,10 @@
             <div style="font-size:12px; font-weight:700; color:#5E6B5E; text-transform:uppercase; letter-spacing:.04em;">Vacas vacías</div>
             <div style="font-size:13.5px; font-weight:600; color:#8A6420; margin-top:5px; line-height:1.45;">{{ chq.refugoTxt }}</div>
             <div style="font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6B7568; margin-top:4px;">{{ chq.refugoRef }}</div>
+            <sc-if value="{{ chq.refugoHayLista }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ onRefugoVer }}" style="margin-top:8px; min-height:44px; padding:0 14px; border:1px solid #D9C9A3; border-radius:10px; background:#fff; font-family:'Public Sans',sans-serif; font-size:13px; font-weight:600; color:#8A6420; cursor:pointer;">{{ chq.refugoVerTxt }}</button>
+            <sc-if value="{{ chq.refugoVer }}" hint-placeholder-val="{{ false }}"><div style="font-family:'IBM Plex Mono',monospace; font-size:13px; color:#1F2A22; margin-top:8px; line-height:1.6;">{{ chq.refugoLista }}</div></sc-if>
+            </sc-if>
           </div>
           </sc-if>
           <div style="font-size:12px; color:#6B7568; margin-top:10px;">Orientativo: compara con un rodeo de 95% de preñez y 95% de destete. Consultalo con tu veterinario o asesor.</div>
@@ -1816,6 +1832,20 @@
           <input id="ag-campo-nombre" value="{{ campoNombreInput }}" onInput="{{ onCampoNombre }}" placeholder="Ej: El Amparo" style="width:100%; height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:15px; color:#1F2A22; box-sizing:border-box; margin-bottom:12px;" />
           <label for="ag-campo-ubic" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Ubicación (opcional)</label>
           <input id="ag-campo-ubic" value="{{ campoUbicInput }}" onInput="{{ onCampoUbic }}" placeholder="Ej: Ruta 14 km 11 · Gualeguaychú, Entre Ríos" style="width:100%; height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:15px; color:#1F2A22; box-sizing:border-box;" />
+        </div>
+
+        <!-- Copia de tus datos (pedido de Salva 21/12) -->
+        <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:22px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:8px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22; margin-bottom:6px;"><i data-lucide="hard-drive-download" style="width:17px;height:17px;color:#2E6B43;"></i>Copia de tus datos</div>
+          <div style="font-size:12.5px; color:#5E6B5E; line-height:1.5; margin-bottom:14px;">Bajá un archivo con todo lo que cargaste (animales, potreros, operaciones, arrendamiento, calculadora) y guardalo en tu computadora. Si algo se borra, o querés pasarlo a otro navegador o a tu cuenta, lo volvés a cargar acá.</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" onClick="{{ copiaDescargar }}" style="display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:14px; font-weight:600; color:#fff;"><i data-lucide="download" style="width:16px;height:16px;"></i>Descargar copia</button>
+            <label for="ag-copia-file" style="display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 16px; background:#fff; border:1px solid #B9D6C1; border-radius:10px; cursor:pointer; font-size:14px; font-weight:600; color:#1F4A2E; box-sizing:border-box;"><i data-lucide="upload" style="width:16px;height:16px;"></i>Cargar copia</label>
+            <input id="ag-copia-file" type="file" accept=".json,application/json" onChange="{{ copiaCargar }}" style="position:absolute; width:1px; height:1px; opacity:0;" />
+          </div>
+          <sc-if value="{{ copiaMsgVer }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="margin-top:12px; padding:10px 12px; border-radius:10px; background:{{ copiaMsgBg }}; color:{{ copiaMsgFg }}; font-size:13px; line-height:1.45;">{{ copiaMsg }}</div>
+          </sc-if>
         </div>
 
         <!-- ===== AYUDA: PRIMEROS PASOS EN EL CAMPO (Francisco, aprobado por Salva 14/12) ===== -->
@@ -2671,6 +2701,37 @@
 
         </div>
 
+        <!-- Arrendamiento: facturas mes por mes (pedido de Salva 21/12) -->
+        <sc-if value="{{ arrEsCuenta }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px; margin-top:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px;">
+            <span style="display:flex; align-items:center; gap:8px; font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22;"><i data-lucide="landmark" style="width:17px;height:17px;color:#A8462A;"></i>Arrendamiento</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:700; color:#A8462A;">{{ arr.total }}</span>
+          </div>
+          <div style="font-size:12.5px; color:#5E6B5E; margin-bottom:14px;">Las facturas del alquiler o pastoreo, una por mes. Suman en Egresos por concepto. {{ arr.prom }}</div>
+          <sc-if value="{{ arr.hay }}" hint-placeholder-val="{{ false }}">
+          <div style="border-top:1px solid #F2F0E7; margin-bottom:16px;">
+            <sc-for list="{{ arr.lista }}" as="a" hint-placeholder-count="3">
+              <div style="display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px solid #F2F0E7;">
+                <span style="flex:1; min-width:0; font-size:13.5px; font-weight:600; color:#1F2A22;">{{ a.periodo }} <span style="font-weight:500; color:#6B7568; font-size:12.5px;">· {{ a.comp }} {{ a.fecha }}</span></span>
+                <span style="font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:600; color:#1F2A22;">{{ a.monto }}</span>
+                <button type="button" onClick="{{ a.borrar }}" aria-label="Borrar factura" style="width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:transparent; border:1px solid #E2DED1; border-radius:9px; cursor:pointer; color:#8A3A22;"><i data-lucide="trash-2" style="width:15px;height:15px;"></i></button>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
+          <div style="display:grid; grid-template-columns:2fr 1.3fr 1fr 1.5fr auto; gap:10px; align-items:end;">
+            <div><label for="ag-arr-periodo" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Mes que se paga</label><input id="ag-arr-periodo" value="{{ arr.form.periodo }}" onInput="{{ onArrPeriodo }}" placeholder="Ej: Noviembre 2026" style="height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:15px; color:#1F2A22; box-sizing:border-box; width:100%;" /></div>
+            <div><label for="ag-arr-fecha" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Fecha de la factura</label><input id="ag-arr-fecha" type="date" value="{{ arr.form.fecha }}" onInput="{{ onArrFecha }}" style="height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:15px; color:#1F2A22; box-sizing:border-box; width:100%;" /></div>
+            <div><label for="ag-arr-comp" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">N° factura</label><input id="ag-arr-comp" value="{{ arr.form.comp }}" onInput="{{ onArrComp }}" inputmode="numeric" placeholder="Ej: 141" style="height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:15px; color:#1F2A22; box-sizing:border-box; width:100%;" /></div>
+            <div><label for="ag-arr-monto" style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Importe ($)</label><input id="ag-arr-monto" value="{{ arr.form.monto }}" onInput="{{ onArrMonto }}" inputmode="decimal" placeholder="Ej: 15.000.000" style="height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:15px; color:#1F2A22; box-sizing:border-box; width:100%;" /></div>
+            <button type="button" onClick="{{ arrAgregar }}" style="height:44px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:14px; font-weight:600; color:#fff;">Agregar</button>
+          </div>
+          <sc-if value="{{ arr.msgVer }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="margin-top:12px; padding:10px 12px; border-radius:10px; background:{{ arr.msgBg }}; color:{{ arr.msgFg }}; font-size:13px; line-height:1.45;">{{ arr.msg }}</div>
+          </sc-if>
+        </div>
+        </sc-if>
         <div style="display:flex; gap:9px; margin-top:16px; padding:14px 18px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px;"><i data-lucide="info" style="width:16px;height:16px;color:#8A6420;flex:none;margin-top:1px;"></i><span style="font-size:12.5px; color:#7A6A38; line-height:1.5;">{{ eco.nota }}</span></div>
 
       </div>
@@ -3366,6 +3427,11 @@ class Component extends DCLogic {
     tcUpdated: '',
     tcLoading: false,
     catOverride: null,
+    okTxt: '', okBtn: 'Sí',
+    arrForm: { periodo: '', fecha: '', comp: '', monto: '' }, arrMsg: '', arrMsgTipo: '', copiaMsg: '', copiaMsgTipo: '',
+    ruedaIds: [],
+    ruedaFecha: '',
+    refugoVer: false,
     preciosSource: 'ref',
     preciosUpdated: '',
     clima: null,
@@ -4013,6 +4079,8 @@ class Component extends DCLogic {
         { cat: 'Toros (amortización)', detalle: toros + ' toros', monto: toros * n(C.amortToro), color: '#E5A897' },
         { cat: 'Otros costos', detalle: ha + ' ha × $' + n(C.otrosHa).toLocaleString('es-AR'), monto: ha * n(C.otrosHa), color: '#EFC0B4' },
       ].filter(x => x.monto > 0);
+      const AR = this.computeArriendos();
+      if (AR.totalNum > 0) egr.unshift({ cat: 'Arrendamiento', detalle: AR.n + (AR.n === 1 ? ' factura cargada' : ' facturas cargadas'), monto: AR.totalNum, color: '#A8462A' });
       const tI = ing.reduce((a, b) => a + b.monto, 0), tE = egr.reduce((a, b) => a + b.monto, 0), neto = tI - tE;
       const mk = (arr, total) => arr.map(x => ({ ...x, monto: f(x.monto), w: (total ? (x.monto / total) * 100 : 0).toFixed(1) + '%', pct: (total ? (x.monto / total) * 100 : 0).toFixed(0) + '%' }));
       const hay = tI > 0 || tE > 0;
@@ -4697,7 +4765,7 @@ class Component extends DCLogic {
           // Cada fuente con su fecha: la rueda de Cañuelas y el resto (DATOS de Lucía, MAG).
           const upd = 'Cañuelas ' + (mf ? mf[3] + '/' + mf[2] : new Date().toLocaleDateString('es-AR', { day:'2-digit', month:'2-digit' })) + (fd ? ' · resto MAG ' + fd[3] + '/' + fd[2] : '');
           // La rueda se suma sobre los DATOS de Lucía: lo que Cañuelas no trae queda con su precio real.
-          this.setState((st) => ({ catOverride: Object.assign({}, st.catOverride || {}, ov), preciosSource: 'live', preciosUpdated: upd }));
+          this.setState((st) => ({ catOverride: Object.assign({}, st.catOverride || {}, ov), preciosSource: 'live', preciosUpdated: upd, ruedaIds: Object.keys(ov), ruedaFecha: mf ? mf[3] + '/' + mf[2] : '' }));
         }
       })
       .catch(() => { /* sin proxy: quedan los valores de referencia */ });
@@ -5198,10 +5266,16 @@ class Component extends DCLogic {
     else if (rel > 0) { venta = 'Neutro: el ternero vale ' + rel.toFixed(2).replace('.', ',') + ' veces el novillito; decide el pasto que tengas.'; }
     const zafra = /^(Mar|Abr|May)/i.test(mes);
     // Aviso de refugo (Juan 1, APROBADO Javier 2141-1): vender las vacías antes de marzo.
-    const vacias = listo && pr < 100 ? Math.round(vacas * (1 - pr / 100)) : 0;
+    // Juan 1 y 2 (APROBADO Salva 21/12): mismo precio de vaca que la pantalla Precios y vacías reales si hay tacto cargado.
+    const vaciasEst = listo && pr < 100 ? Math.round(vacas * (1 - pr / 100)) : 0;
+    const RR = this.resumenRodeo();
+    const vaciasLista = (this.state.animals || []).filter((a) => a.cat === 'Vaca' && /vac[ií]a/i.test(a.estado || '')).map((a) => String(a.id || a.caravana || '').trim()).filter(Boolean);
+    const usaReales = listo && RR.vacias > 0 && RR.tactadas >= vacas * 0.5;
+    const vacias = usaReales ? RR.vacias : vaciasEst;
     const vacaCat = (this.PRECIO_CATS || []).find((c) => c.id === 'vaca') || {};
     const vacaLucia = Number(((((this.DATOS || {}).precios) || {}).categorias || {}).vaca) || 0;
-    const precioVaca = vacaLucia || Number(ov.vaca || vacaCat.precio) || 0, KG_VACA = 430;
+    const precioVaca = Number(ov.vaca) || vacaLucia || Number(vacaCat.precio) || 0, KG_VACA = 430;
+    const vacaRueda = (this.state.ruedaIds || []).indexOf('vaca') >= 0 && Number(ov.vaca) > 0;
     const mesHoy = new Date().getMonth(), temporadaRefugo = mesHoy >= 9 || mesHoy <= 1;
     const refugo = temporadaRefugo && vacias > 0 && precioVaca > 0;
     const plataVacias = vacias * KG_VACA * precioVaca;
@@ -5209,8 +5283,11 @@ class Component extends DCLogic {
     const fechaP = ((this.DATOS || {}).precios || {}).fecha;
     return {
       refugo,
-      refugoTxt: refugo ? 'Vendé tus ' + vacias.toLocaleString('es-AR') + (vacias === 1 ? ' vacía' : ' vacías') + ' antes de marzo: ≈ $' + plataTxt + ' hoy. Después del tacto de otoño entran muchas vacías y CREA espera que la vaca pierda valor real en 2027.' : '',
-      refugoRef: refugo ? 'Vaca ' + (vacaLucia && fechaP ? 'MAG ' + String(fechaP).slice(8, 10) + '/' + String(fechaP).slice(5, 7) + ' ' : '') + '$' + Math.round(precioVaca).toLocaleString('es-AR') + '/kg × ' + KG_VACA + ' kg' : '',
+      refugoTxt: refugo ? 'Vendé tus ' + vacias.toLocaleString('es-AR') + (vacias === 1 ? ' vacía' : ' vacías') + (usaReales ? ' (según el tacto cargado en el rodeo)' : '') + ' antes de marzo: ≈ $' + plataTxt + ' hoy. Después del tacto de otoño entran muchas vacías y CREA espera que la vaca pierda valor real en 2027.' : '',
+      refugoRef: refugo ? 'Vaca ' + (vacaRueda ? 'Cañuelas ' + (this.state.ruedaFecha ? this.state.ruedaFecha + ' ' : '') : (vacaLucia && fechaP ? 'MAG ' + String(fechaP).slice(8, 10) + '/' + String(fechaP).slice(5, 7) + ' ' : '')) + '$' + Math.round(precioVaca).toLocaleString('es-AR') + '/kg × ' + KG_VACA + ' kg' : '',
+      refugoHayLista: refugo && vaciasLista.length > 0, refugoVer: !!this.state.refugoVer,
+      refugoVerTxt: (this.state.refugoVer ? 'Ocultar' : 'Ver cuáles') + ' (' + vaciasLista.length + ' en el rodeo)',
+      refugoLista: vaciasLista.join(' · '),
       listo, falta: !listo, items, hayItems: items.length > 0,
       nivel: listo ? peor : 'amarillo', color: listo ? col[peor] : '#6B7568', bg: listo ? bg[peor] : '#F4F2EB',
       titulo: !listo ? 'Cargá vacas, preñez y destete para ver tu semáforo' : peor === 'verde' ? 'Tu cría está en buen nivel' : peor === 'amarillo' ? 'Hay terneros para ganar' : 'Estás perdiendo terneros',
@@ -5375,10 +5452,84 @@ class Component extends DCLogic {
   movBorrar(id) {
     const m = (this.state.movs || []).find((x) => x.id === id);
     if (!m) return;
-    let ok = true;
-    try { ok = window.confirm('¿Borrar ' + (m.comp || m.concepto) + ' del ' + this.fmtDM(m.fecha) + '? No se puede deshacer.'); } catch (e) {}
-    if (!ok) return;
-    this.setState((s) => ({ movs: this.movMarcarAnuladas((s.movs || []).filter((x) => x.id !== id)) }));
+    this.pedirOk('¿Borrar ' + (m.comp || m.concepto) + ' del ' + this.fmtDM(m.fecha) + '? No se puede deshacer.', 'Borrar',
+      () => this.setState((s) => ({ movs: this.movMarcarAnuladas((s.movs || []).filter((x) => x.id !== id)) })));
+  }
+  // ===== Arrendamiento (facturas mes por mes, pedido de Salva 21/12) =====
+  // arriendos: [{ id, periodo: 'Enero 2026', fecha: 'AAAA-MM-DD' (emisión), comp, monto }]
+  arrForm(k, v) { this.setState((s) => ({ arrForm: { ...(s.arrForm || {}), [k]: v } })); }
+  arrAgregar() {
+    const f = this.state.arrForm || {};
+    // Acepta 15.825.274 · 15825274 · 15.825.274,00 (formato argentino).
+    let t = String(f.monto == null ? '' : f.monto).trim().replace(/\$|\s/g, '');
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t) || /,\d{1,2}$/.test(t)) t = t.replace(/\./g, '').replace(',', '.');
+    const monto = parseFloat(t);
+    if (!String(f.periodo || '').trim() || !(monto > 0)) { this.setState({ arrMsg: 'Para agregar, poné al menos el mes que se paga y el importe.', arrMsgTipo: 'error' }); return; }
+    const a = { id: 'arr-' + Date.now(), periodo: String(f.periodo).trim(), fecha: f.fecha || '', comp: String(f.comp || '').trim(), monto: Math.round(monto) };
+    this.setState((s) => ({ arriendos: [...(s.arriendos || []), a], arrForm: { periodo: '', fecha: '', comp: '', monto: '' }, arrMsg: 'Agregada: ' + a.periodo + ' $' + a.monto.toLocaleString('es-AR') + '.', arrMsgTipo: 'ok' }));
+  }
+  arrBorrar(id) {
+    const a = (this.state.arriendos || []).find((x) => x.id === id);
+    if (!a) return;
+    this.pedirOk('¿Borrar el arrendamiento de ' + a.periodo + (a.comp ? ' (factura ' + a.comp + ')' : '') + '? No se puede deshacer.', 'Borrar',
+      () => this.setState((s) => ({ arriendos: (s.arriendos || []).filter((x) => x.id !== id), arrMsg: '', arrMsgTipo: '' })));
+  }
+  // Confirmación dentro de la página: window.confirm no funciona dentro de Claude (devuelve 'no' sin mostrar nada).
+  pedirOk(texto, boton, fn) { this._okFn = fn; this.setState({ okTxt: texto, okBtn: boton || 'Sí' }); }
+  okSi() { const fn = this._okFn; this._okFn = null; this.setState({ okTxt: '' }); if (fn) fn(); }
+  okNo() { this._okFn = null; this.setState({ okTxt: '' }); }
+  computeArriendos() {
+    const L = (this.state.arriendos || []).slice().sort((a, b) => String(a.fecha || '').localeCompare(String(b.fecha || '')));
+    const total = L.reduce((t, a) => t + (Number(a.monto) || 0), 0);
+    const f = this.state.arrForm || {}, tipo = this.state.arrMsgTipo;
+    return {
+      hay: L.length > 0, vacio: L.length === 0, n: L.length,
+      total: '$' + Math.round(total).toLocaleString('es-AR'), totalNum: total,
+      prom: L.length ? '$' + Math.round(total / L.length).toLocaleString('es-AR') + ' por factura' : '',
+      lista: L.map((a) => ({ id: a.id, periodo: a.periodo, comp: a.comp ? 'Fact. ' + a.comp : '', fecha: a.fecha ? 'emitida ' + this.fmtDM(a.fecha) + '/' + String(a.fecha).slice(0, 4) : '', monto: '$' + Math.round(Number(a.monto) || 0).toLocaleString('es-AR'), borrar: () => this.arrBorrar(a.id) })),
+      form: { periodo: f.periodo || '', fecha: f.fecha || '', comp: f.comp || '', monto: f.monto || '' },
+      msgVer: !!this.state.arrMsg, msg: this.state.arrMsg || '', msgBg: tipo === 'error' ? '#FBEAE4' : '#EAF3EC', msgFg: tipo === 'error' ? '#8A3A22' : '#1F4A2E',
+    };
+  }
+  // ===== Copia de los datos: descargar y cargar (pedido de Salva 21/12) =====
+  copiaDescargar() {
+    const datos = this.cloudSnapshot();
+    const json = JSON.stringify({ app: 'AGROGESTOR', tipo: 'copia', version: 1, fecha: new Date().toISOString(), campo: this.state.campoNombre || '', datos }, null, 1);
+    const nombre = 'AGROGESTOR-copia-' + (String(this.state.campoNombre || 'campo').normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'campo') + '-' + this.hoyISO() + '.json';
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' })); a.download = nombre;
+      document.body.appendChild(a); a.click(); a.remove();
+      const d = datos, n = (k) => (Array.isArray(d[k]) ? d[k].length : 0);
+      this.setState({ copiaMsg: 'Copia descargada (' + nombre + '): ' + n('animals') + ' animales, ' + n('potreros') + ' potreros, ' + n('movs') + ' operaciones y ' + n('arriendos') + ' facturas de arrendamiento. Guardala en tu computadora.', copiaMsgTipo: 'ok' });
+    } catch (e) { this.setState({ copiaMsg: 'No se pudo descargar la copia en este navegador.', copiaMsgTipo: 'error' }); }
+  }
+  async copiaCargar(e) {
+    const inp = e && e.target, file = inp && inp.files && inp.files[0];
+    if (!file) return;
+    try {
+      const txt = await file.text();
+      const j = JSON.parse(txt);
+      const src = j && j.datos && typeof j.datos === 'object' ? j.datos : j;
+      const claves = Object.keys(this.EMPTY_DATA);
+      const nuevo = {};
+      claves.forEach((k) => { if (src && Object.prototype.hasOwnProperty.call(src, k)) nuevo[k] = src[k]; });
+      ['animals', 'potreros', 'aguadas', 'campanias', 'lluvias', 'movs', 'arriendos'].forEach((k) => { if (k in nuevo && !Array.isArray(nuevo[k])) delete nuevo[k]; });
+      const ks = Object.keys(nuevo);
+      if (!ks.length) { this.setState({ copiaMsg: 'Ese archivo no es una copia de AGROGESTOR.', copiaMsgTipo: 'error' }); return; }
+      const n = (k) => (Array.isArray(nuevo[k]) ? nuevo[k].length : 0);
+      const partes = [];
+      if ('animals' in nuevo) partes.push(n('animals') + ' animales');
+      if ('potreros' in nuevo) partes.push(n('potreros') + ' potreros');
+      if ('movs' in nuevo) partes.push(n('movs') + ' operaciones');
+      if ('arriendos' in nuevo) partes.push(n('arriendos') + ' facturas de arrendamiento');
+      const resumen = partes.join(', ') || ks.length + ' secciones';
+      this.setState({ copiaMsg: 'Archivo leído: ' + resumen + '. Confirmá en el cuadro para reemplazar.', copiaMsgTipo: 'info' });
+      this.pedirOk('La copia trae ' + resumen + '. Reemplaza lo que tenés cargado en esas secciones (lo demás queda igual) y no se puede deshacer.', 'Reemplazar',
+        () => this.setState({ ...nuevo, copiaMsg: 'Copia cargada: ' + resumen + '.', copiaMsgTipo: 'ok' }));
+    } catch (er) {
+      this.setState({ copiaMsg: 'No se pudo leer el archivo: tiene que ser la copia .json que baja AGROGESTOR.', copiaMsgTipo: 'error' });
+    } finally { try { inp.value = ''; } catch (er) {} }
   }
   computeMovs() {
     const movs = this.state.movs || [];
@@ -6103,7 +6254,7 @@ class Component extends DCLogic {
     animals: [], potreros: [], aguadas: [], campanias: [], lluvias: [],
     calc: { ha:0, vacas:0, prenez:0, destete:0, pesoDestete:0, precio:0, mortandad:0, toros:0, evha:0, mesVenta:'', campZona:'Entre Ríos', campFecha:'', sanidadCab:0, suplCab:0, personal:0, otrosHa:0, amortToro:0 },
     presupuesto: { terneros:0, pesoVenta:0, precioVenta:0, vacasRefugo:0, pesoRefugo:0, precioRefugo:0, cSanidad:0, cSuplemento:0, cPersonal:0, cMantenimiento:0, cIatf:0, cComercializacion:0, cImpuestos:0 },
-    campoNombre: '', campoUbic: '', movs: [],
+    campoNombre: '', campoUbic: '', movs: [], arriendos: [],
     recria: { cantidad:0, pesoEntrada:0, pesoActual:0, pesoEntore:0, fechaInicio:'', pesadas:[] },
     iatf: { vacas:0, prenezToros:0, prenezIATF:0, precio:0, peso:0, bonusGen:0, torosAct:0, costoToro:0, torosRepaso:0, protocoloVaca:0, precioPajuela:0 },
   };
@@ -6163,7 +6314,7 @@ class Component extends DCLogic {
   }
   cloudSnapshot(s) {
     s = s || this.state;
-    return { animals: s.animals, potreros: s.potreros, aguadas: s.aguadas, campanias: s.campanias, calc: s.calc, presupuesto: s.presupuesto, lluvias: s.lluvias, recria: s.recria, iatf: s.iatf, campoNombre: s.campoNombre || '', campoUbic: s.campoUbic || '', movs: s.movs || [] };
+    return { animals: s.animals, potreros: s.potreros, aguadas: s.aguadas, campanias: s.campanias, calc: s.calc, presupuesto: s.presupuesto, lluvias: s.lluvias, recria: s.recria, iatf: s.iatf, campoNombre: s.campoNombre || '', campoUbic: s.campoUbic || '', movs: s.movs || [], arriendos: s.arriendos || [] };
   }
   scheduleCloudSave() {
     if (!this.state.authUser || !this._cloudLoaded) return;
@@ -7159,6 +7310,13 @@ class Component extends DCLogic {
       forr: this.computeForraje(),
       isEconomia, isMovs, mv: this.computeMovs(),
       eco: this.computeEconomia(),
+      arr: this.computeArriendos(), arrEsCuenta: this.esCuenta(),
+      onArrPeriodo: (e) => this.arrForm('periodo', e.target.value), onArrFecha: (e) => this.arrForm('fecha', e.target.value),
+      onArrComp: (e) => this.arrForm('comp', e.target.value), onArrMonto: (e) => this.arrForm('monto', e.target.value),
+      arrAgregar: () => this.arrAgregar(),
+      okVer: !!this.state.okTxt, okTxt: this.state.okTxt || '', okBtn: this.state.okBtn || 'Sí', okSi: () => this.okSi(), okNo: () => this.okNo(),
+      copiaDescargar: () => this.copiaDescargar(), copiaCargar: (e) => this.copiaCargar(e),
+      copiaMsgVer: !!this.state.copiaMsg, copiaMsg: this.state.copiaMsg || '', copiaMsgBg: this.state.copiaMsgTipo === 'error' ? '#FBEAE4' : '#EAF3EC', copiaMsgFg: this.state.copiaMsgTipo === 'error' ? '#8A3A22' : '#1F4A2E',
       isClima,
       clima: this.computeClima(),
       isMapa,
@@ -7450,6 +7608,7 @@ class Component extends DCLogic {
       setP12: () => this.setPrecioPeriodo('12m'),
       calc: this.state.calc,
       chq: this.computeChequeo(),
+      onRefugoVer: () => this.setState((st) => ({ refugoVer: !st.refugoVer })),
       onChqEvha: (e) => this.updCalc('evha', e),
       onChqMes: (e) => this.updCalc('mesVenta', e),
       r: this.computeCalc(),
