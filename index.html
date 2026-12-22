@@ -1082,6 +1082,12 @@
           </div>
         </div>
 
+        <sc-if value="{{ rodeoHayProv }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex; gap:9px; margin-bottom:12px; padding:12px 16px; background:#FBF6EA; border:1px solid #EFE2C4; border-radius:12px; font-size:13px; color:#6B5A2A; line-height:1.5;"><i data-lucide="tag" style="width:16px;height:16px;color:#8A6420;flex:none;margin-top:2px;"></i><span>{{ rodeoProvisorias }} animales tienen caravana provisoria (cargados del stock de Senasa por lote de ingreso). Tocá el lápiz de cada uno para poner la caravana real (y si querés, peso, categoría y estado); buscá por lote u origen para encontrarlos.</span></div>
+        </sc-if>
+        <sc-if value="{{ rodeoEditMsgVer }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="margin-bottom:12px; padding:10px 12px; border-radius:10px; background:#FBEAE4; color:#8A3A22; font-size:13px;">{{ rodeoEditMsg }}</div>
+        </sc-if>
         <!-- table -->
         <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; overflow:hidden;">
           <div class="ag-thead" style="display:flex; align-items:center; padding:13px 20px; background:#FBFAF6; border-bottom:1px solid #EEEBE0; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; letter-spacing:.05em; color:#5E6B5E; text-transform:uppercase;">
@@ -1095,7 +1101,15 @@
           <sc-if value="{{ hasAnimals }}" hint-placeholder-val="{{ true }}">
           <sc-for list="{{ filteredAnimals }}" as="a" hint-placeholder-count="10">
             <div class="ag-row" style="display:flex; align-items:center; padding:13px 20px; border-bottom:1px solid #F2F0E7;" style-hover="background:#FBFAF6;">
-              <span class="ag-c-id" style="flex:1; font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:600; color:#1F2A22;">{{ a.id }}</span>
+              <span class="ag-c-id" style="flex:1; min-width:0;">
+                <sc-if value="{{ a.noEditando }}" hint-placeholder-val="{{ true }}">
+                  <span style="display:flex; align-items:center; gap:8px;"><span style="font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:600; color:#1F2A22;">{{ a.id }}</span><button type="button" onClick="{{ a.onEditar }}" aria-label="Editar animal" title="Editar caravana, categoría, peso y estado" style="width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:transparent; border:1px solid #E2DED1; border-radius:8px; cursor:pointer; color:#5E6B5E;"><i data-lucide="pencil" style="width:13px;height:13px;"></i></button></span>
+                  <span style="display:block; font-size:11.5px; color:#7C8579; margin-top:2px;">{{ a.loteTxt }}</span>
+                </sc-if>
+                <sc-if value="{{ a.editando }}" hint-placeholder-val="{{ false }}">
+                  <span style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><input aria-label="Caravana" value="{{ a.editVal }}" onInput="{{ a.onEditInput }}" placeholder="{{ a.id }}" style="width:130px; height:36px; padding:0 10px; border:1px solid #B9D6C1; border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:14px;" /><select aria-label="Categoría" value="{{ a.editCat }}" onChange="{{ a.onEditCat }}" style="height:36px; padding:0 8px; border:1px solid #B9D6C1; border-radius:8px; font-family:'Public Sans',sans-serif; font-size:13.5px; background:#fff;"><option>Vaca</option><option>Vaquillona</option><option>Ternero</option><option>Ternera</option><option>Novillito</option><option>Novillo</option><option>Toro</option></select><input aria-label="Peso en kg" value="{{ a.editPeso }}" onInput="{{ a.onEditPeso }}" inputmode="decimal" placeholder="Peso kg" style="width:84px; height:36px; padding:0 10px; border:1px solid #B9D6C1; border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:14px;" /><select aria-label="Estado" value="{{ a.editEstado }}" onChange="{{ a.onEditEstado }}" style="height:36px; padding:0 8px; border:1px solid #B9D6C1; border-radius:8px; font-family:'Public Sans',sans-serif; font-size:13.5px; background:#fff;"><option>Activa</option><option>Preñada</option><option>Vacía</option><option>En servicio</option><option>Al pie</option><option>En recría</option><option>Engorde</option><option>Para venta</option></select><button type="button" onClick="{{ a.onEditGuardar }}" style="height:36px; padding:0 12px; background:#2E6B43; border:0; border-radius:8px; color:#fff; font-size:13px; font-weight:600; cursor:pointer;">Guardar</button><button type="button" onClick="{{ a.onEditCancelar }}" style="height:36px; padding:0 10px; background:#fff; border:1px solid #E2DED1; border-radius:8px; color:#5E6B5E; font-size:13px; cursor:pointer;">Cancelar</button></span>
+                </sc-if>
+              </span>
               <span class="ag-c-cat" style="width:130px;"><span style="padding:3px 10px; background:{{ a.catBg }}; color:{{ a.catFg }}; border-radius:14px; font-size:12px; font-weight:600;">{{ a.cat }}</span></span>
               <span class="ag-c-peso" style="width:90px; text-align:right; font-family:'IBM Plex Mono',monospace; font-size:13.5px; color:#3A4A40;">{{ a.pesoStr }}</span>
               <span class="ag-c-pot" style="width:80px; text-align:center; font-size:13px; color:#5E6B5E;"><span class="ag-only-sm">Potrero </span>{{ a.potrero }}</span>
@@ -1122,16 +1136,16 @@
         <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:20px;">
           <div>
             <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:25px; color:#1F2A22; line-height:1;">Calculadora de rentabilidad</div>
-            <div style="font-size:13.5px; color:#7C8579; margin-top:7px;">Modelo de cría. Cargá los datos de tu campo y obtené el margen bruto, el costo de producción y el precio de equilibrio.</div>
+            <div style="font-size:13.5px; color:#5E6B5E; margin-top:7px;">Modelo de cría. Cargá los datos de tu campo y obtené el margen bruto, el costo de producción y el precio de equilibrio.</div>
           </div>
-          <button onClick="{{ descargarInformeCalc }}" style="display:flex; align-items:center; gap:7px; height:40px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; flex:none; box-shadow:0 3px 10px rgba(46,107,67,.25);" style-hover="background:#256038;"><i data-lucide="download" style="width:16px;height:16px;"></i> Descargar informe</button>
+          <button onClick="{{ descargarInformeCalc }}" style="display:flex; align-items:center; gap:7px; min-height:44px; padding:0 16px; background:#2E6B43; border:0; border-radius:10px; cursor:pointer; font-family:'Public Sans',sans-serif; font-size:13.5px; font-weight:600; color:#fff; flex:none; box-shadow:0 3px 10px rgba(46,107,67,.25);" style-hover="background:#256038;"><i data-lucide="download" style="width:16px;height:16px;"></i> Descargar informe</button>
         </div>
 
         <!-- ===== CHEQUEO DE CRÍA (Juan + Valentina, idea de Martín) ===== -->
         <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px; margin-bottom:18px;">
           <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><i data-lucide="traffic-cone" style="width:17px;height:17px;color:#2E6B43;"></i><span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; color:#1F2A22;">Chequeo de cría</span></div>
           <div style="font-size:13px; color:#5E6B5E; margin-bottom:14px;">6 datos y ves dónde perdés terneros y si conviene vender o retener. Usa los mismos datos de la calculadora.</div>
-          <div class="ag-chq-in" style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px;">
+          <div class="ag-chq-in" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px;">
             <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Vacas entoradas</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.vacas }}" onInput="{{ onCalcVacas }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">cab</span></div></div>
             <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Preñez al tacto</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.prenez }}" onInput="{{ onCalcPrenez }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">%</span></div></div>
             <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Destete s/ preñadas</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.destete }}" onInput="{{ onCalcDestete }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">%</span></div></div>
@@ -1144,7 +1158,7 @@
             <div style="font-size:13.5px; color:#1F2A22; margin-top:10px; line-height:1.5;">{{ chq.perdidosTxt }}</div>
           </sc-if>
           <sc-if value="{{ chq.hayItems }}" hint-placeholder-val="{{ true }}">
-          <div class="ag-chq-out" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-top:12px;">
+          <div class="ag-chq-out" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; margin-top:12px;">
             <sc-for list="{{ chq.items }}" as="q" hint-placeholder-count="4">
               <div style="border:1px solid #E9E5D9; border-radius:12px; padding:12px 14px;">
                 <div style="display:flex; align-items:center; gap:8px;"><span style="width:10px; height:10px; flex:none; border-radius:50%; background:{{ q.color }};"></span><span style="flex:1; font-size:13px; font-weight:600; color:#1F2A22;">{{ q.nombre }}</span><span style="font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600; color:#1F2A22;">{{ q.valor }}</span></div>
@@ -1182,25 +1196,25 @@
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;"><i data-lucide="map-pinned" style="width:17px;height:17px;color:#2E6B43;"></i><span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:14.5px; color:#1F2A22;">Campo y rodeo</span></div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:13px;">
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Hectáreas ganaderas</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input value="{{ calc.ha }}" onInput="{{ onCalcHa }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#A6AC9E;">ha</span></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Vacas entoradas</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input value="{{ calc.vacas }}" onInput="{{ onCalcVacas }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;" /></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Preñez (tacto)</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input value="{{ calc.prenez }}" onInput="{{ onCalcPrenez }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#A6AC9E;">%</span></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Destete s/ preñadas</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input value="{{ calc.destete }}" onInput="{{ onCalcDestete }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#A6AC9E;">%</span></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Peso al destete</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input value="{{ calc.pesoDestete }}" onInput="{{ onCalcPeso }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#A6AC9E;">kg</span></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Mortandad rodeo</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input value="{{ calc.mortandad }}" onInput="{{ onCalcMort }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#A6AC9E;">%</span></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Toros en servicio</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input value="{{ calc.toros }}" onInput="{{ onCalcToros }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;" /></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Precio ternero</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#A6AC9E;">$</span><input value="{{ calc.precio }}" onInput="{{ onCalcPrecio }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;padding-left:4px;" /><span style="font-size:12px;color:#A6AC9E;">/kg</span></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Hectáreas ganaderas</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.ha }}" onInput="{{ onCalcHa }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">ha</span></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Vacas entoradas</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.vacas }}" onInput="{{ onCalcVacas }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Preñez (tacto)</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.prenez }}" onInput="{{ onCalcPrenez }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">%</span></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Destete s/ preñadas</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.destete }}" onInput="{{ onCalcDestete }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">%</span></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Peso al destete</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.pesoDestete }}" onInput="{{ onCalcPeso }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">kg</span></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Mortandad rodeo</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.mortandad }}" onInput="{{ onCalcMort }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /><span style="font-size:12px;color:#6B7568;">%</span></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Toros en servicio</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><input inputmode="decimal" value="{{ calc.toros }}" onInput="{{ onCalcToros }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;" /></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Precio ternero</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#6B7568;">$</span><input inputmode="decimal" value="{{ calc.precio }}" onInput="{{ onCalcPrecio }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;padding-left:4px;" /><span style="font-size:12px;color:#6B7568;">/kg</span></div></div>
               </div>
             </div>
 
             <div style="background:#fff; border:1px solid #E9E5D9; border-radius:16px; padding:20px;">
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;"><i data-lucide="receipt" style="width:17px;height:17px;color:#2E6B43;"></i><span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:14.5px; color:#1F2A22;">Costos directos</span></div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:13px;">
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Sanidad / cabeza / año</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#A6AC9E;">$</span><input value="{{ calc.sanidadCab }}" onInput="{{ onCalcSanidad }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Suplementación / cab / año</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#A6AC9E;">$</span><input value="{{ calc.suplCab }}" onInput="{{ onCalcSupl }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Mano de obra / año</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#A6AC9E;">$</span><input value="{{ calc.personal }}" onInput="{{ onCalcPersonal }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
-                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Otros costos / ha / año</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#A6AC9E;">$</span><input value="{{ calc.otrosHa }}" onInput="{{ onCalcOtros }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
-                <div style="grid-column:span 2;"><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Amortización por toro / año</label><div style="display:flex; align-items:center; height:40px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#A6AC9E;">$</span><input value="{{ calc.amortToro }}" onInput="{{ onCalcAmort }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Sanidad / cabeza / año</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#6B7568;">$</span><input inputmode="decimal" value="{{ calc.sanidadCab }}" onInput="{{ onCalcSanidad }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Suplementación / cab / año</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#6B7568;">$</span><input inputmode="decimal" value="{{ calc.suplCab }}" onInput="{{ onCalcSupl }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Mano de obra / año</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#6B7568;">$</span><input inputmode="decimal" value="{{ calc.personal }}" onInput="{{ onCalcPersonal }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
+                <div><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Otros costos / ha / año</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#6B7568;">$</span><input inputmode="decimal" value="{{ calc.otrosHa }}" onInput="{{ onCalcOtros }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
+                <div style="grid-column:span 2;"><label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Amortización por toro / año</label><div style="display:flex; align-items:center; height:44px; border:1px solid #E2DED1; border-radius:9px; background:#fff; padding:0 12px;"><span style="font-size:12px;color:#6B7568;">$</span><input inputmode="decimal" value="{{ calc.amortToro }}" onInput="{{ onCalcAmort }}" style="border:0;outline:0;width:100%;font-family:'IBM Plex Mono',monospace;font-size:16px;color:#1F2A22;background:transparent;padding-left:4px;" /></div></div>
               </div>
             </div>
 
@@ -3257,7 +3271,7 @@
             <sc-if value="{{ lec.esAlta }}" hint-placeholder-val="{{ false }}">
               <label style="display:block; font-size:12px; font-weight:600; color:#5E6B5E; margin-bottom:6px;">Categoría de los animales nuevos</label>
               <select value="{{ lec.cat }}" onChange="{{ lecOnCat }}" style="width:100%; height:44px; padding:0 12px; border:1px solid #E2DED1; border-radius:10px; background:#fff; font-family:'Public Sans',sans-serif; font-size:14px; color:#1F2A22;">
-                <option>Ternero</option><option>Ternera</option><option>Vaquillona</option><option>Vaca</option><option>Novillo</option><option>Toro</option>
+                <option>Ternero</option><option>Ternera</option><option>Vaquillona</option><option>Vaca</option><option>Novillito</option><option>Novillo</option><option>Toro</option>
               </select>
             </sc-if>
             <sc-if value="{{ lec.esSanidad }}" hint-placeholder-val="{{ false }}">
@@ -3396,7 +3410,7 @@
             <div>
               <label style="display:block; font-size:12.5px; font-weight:600; color:#5E6B5E; margin-bottom:7px;">Categoría</label>
               <select value="{{ form.categoria }}" onChange="{{ onFormCategoria }}" style="width:100%; height:44px; padding:0 10px; border:1px solid #E2DED1; border-radius:10px; font-family:'Public Sans',sans-serif; font-size:16px; color:#1F2A22; outline:none; background:#fff;">
-                <option>Vaca</option><option>Vaquillona</option><option>Ternero</option><option>Toro</option><option>Novillo</option>
+                <option>Vaca</option><option>Vaquillona</option><option>Ternero</option><option>Ternera</option><option>Toro</option><option>Novillito</option><option>Novillo</option>
               </select>
             </div>
             <div>
@@ -3432,7 +3446,7 @@ class Component extends DCLogic {
     lpSelectedFunc: 'mapa',
     active: 'dashboard',
     rodeoFilter: 'todos',
-    rodeoSearch: '',
+    rodeoSearch: '', rodeoEdit: null, rodeoEditMsg: '',
     lecTipo: 'identificar', lecs: [], lecInput: '', lecCat: 'Ternero', lecProducto: '', lecRetiro: '', lecPotrero: '', lecMsg: '', lecConexion: '', lecUltima: null,
     showAdd: false,
     menuAbierto: false,
@@ -3661,6 +3675,8 @@ class Component extends DCLogic {
     'Ternero':    { bg:'#FBEFD8', fg:'#B9852A' },
     'Toro':       { bg:'#EDE6D6', fg:'#8A6A2A' },
     'Novillo':    { bg:'#E6EAEE', fg:'#4A6076' },
+    'Novillito':  { bg:'#E8E6F0', fg:'#5A4E86' },
+    'Ternera':    { bg:'#F8EBDD', fg:'#A0682A' },
   };
   ESTADO_COLOR = {
     'Preñada':     { bg:'#EAF1EA', fg:'#2E8B57' },
@@ -3669,6 +3685,8 @@ class Component extends DCLogic {
     'Al pie':      { bg:'#EDEBE2', fg:'#7C8579' },
     'Activa':      { bg:'#E9EEF1', fg:'#4A6076' },
     'En recría':   { bg:'#E7F0EC', fg:'#3E8E5A' },
+    'Engorde':     { bg:'#EEF0E2', fg:'#5E6B2A' },
+    'Para venta':  { bg:'#F3E9F5', fg:'#7A4A86' },
   };
 
   updCalc(k, e) { const v = e.target.value; this.setState(s => ({ calc: { ...s.calc, [k]: v } })); }
@@ -4948,6 +4966,19 @@ class Component extends DCLogic {
   }
 
   setFilter(f) { this.setState({ rodeoFilter: f }); }
+  // Cambiar la caravana de un animal (las provisorias del stock de Senasa se reemplazan por la real; pedido de Salva 22/12)
+  rodeoCambiarCaravana(idViejo) {
+    const E = this.state.rodeoEdit || {};
+    const escrita = String(E.val || '').trim().toUpperCase();
+    const animal = (this.state.animals || []).find((a) => a.id === idViejo) || {};
+    const nuevo = escrita || idViejo; // si dejás la caravana vacía, queda la provisoria
+    if (nuevo !== idViejo && (this.state.animals || []).some((a) => String(a.id).toUpperCase() === nuevo)) { this.setState({ rodeoEditMsg: 'Ya hay un animal con la caravana ' + nuevo + '.' }); return; }
+    const pesoTxt = String(E.peso == null ? '' : E.peso).trim().replace(',', '.');
+    const peso = pesoTxt === '' ? null : Math.round(parseFloat(pesoTxt));
+    if (pesoTxt !== '' && !(peso > 0 && peso < 2000)) { this.setState({ rodeoEditMsg: 'El peso tiene que ser un número en kg (por ejemplo 380).' }); return; }
+    const prov = escrita ? false : !!animal.provisoria;
+    this.setState((s) => ({ animals: (s.animals || []).map((a) => (a.id === idViejo ? { ...a, id: nuevo, provisoria: prov, cat: E.cat || a.cat, estado: E.estado || a.estado, peso } : a)), rodeoEdit: null, rodeoEditMsg: '' }));
+  }
   setSearch(e) { this.setState({ rodeoSearch: e.target.value }); }
   openAdd() { this.setState({ showAdd: true }); }
   closeAdd() { this.setState({ showAdd: false, form: { caravana:'', categoria:'Vaca', peso:'', estado:'Activa' } }); }
@@ -5287,7 +5318,7 @@ class Component extends DCLogic {
   computeChequeo() {
     const C = this.state.calc || {}, n = (x) => parseFloat(String(x == null ? '' : x).replace(',', '.')) || 0;
     const vacas = n(C.vacas), pr = n(C.prenez), de = n(C.destete), ev = n(C.evha), kg = n(C.pesoDestete), mes = String(C.mesVenta || '');
-    const VERDE = '#2E8B57', AMAR = '#8A6420', ROJO = '#C25738';
+    const VERDE = '#2E6B43', AMAR = '#8A6420', ROJO = '#9A3B22'; // Valentina 22/12: contraste 4,5:1
     const col = { verde: VERDE, amarillo: AMAR, rojo: ROJO }, bg = { verde: '#E8F3EC', amarillo: '#FBF3E2', rojo: '#FBEAE4' }, txt = { verde: 'Bien', amarillo: 'Ojo', rojo: 'Mejorar' };
     const it = (nombre, valor, nivel, nota) => ({ nombre, valor, nivel, nota, color: col[nivel], bg: bg[nivel], etiqueta: txt[nivel] });
     const items = [];
@@ -7371,13 +7402,26 @@ class Component extends DCLogic {
     const vacasN = catCount('Vaca');
     const prenadas = animals.filter(a => a.estado === 'Preñada').length;
     const prenez = vacasN ? Math.round((prenadas / vacasN) * 100) : 0;
-    const filterMap = { todos:null, vacas:'Vaca', vaquillonas:'Vaquillona', terneros:'Ternero', toros:'Toro', novillos:'Novillo' };
+    const filterMap = { todos:null, vacas:'Vaca', vaquillonas:'Vaquillona', terneros:'Ternero', toros:'Toro', novillos:'Novillo', novillitos:'Novillito' };
     const fcat = filterMap[this.state.rodeoFilter];
     const q = this.state.rodeoSearch.trim().toLowerCase();
     const filteredAnimals = animals.filter(a =>
-      (!fcat || a.cat === fcat) && (!q || a.id.toLowerCase().includes(q))
+      (!fcat || a.cat === fcat) && (!q || String(a.id).toLowerCase().includes(q) || String(a.lote || '').toLowerCase().includes(q) || String(a.origen || '').toLowerCase().includes(q))
     ).map(a => ({
       ...a,
+      loteTxt: [a.lote ? 'Lote ' + a.lote : '', a.origen || '', a.provisoria ? 'caravana provisoria' : ''].filter(Boolean).join(' · '),
+      editando: (this.state.rodeoEdit || {}).id === a.id, noEditando: (this.state.rodeoEdit || {}).id !== a.id,
+      editVal: (this.state.rodeoEdit || {}).id === a.id ? this.state.rodeoEdit.val : '',
+      editCat: (this.state.rodeoEdit || {}).id === a.id ? this.state.rodeoEdit.cat : a.cat,
+      editPeso: (this.state.rodeoEdit || {}).id === a.id ? this.state.rodeoEdit.peso : '',
+      editEstado: (this.state.rodeoEdit || {}).id === a.id ? this.state.rodeoEdit.estado : a.estado,
+      onEditar: () => this.setState({ rodeoEdit: { id: a.id, val: a.provisoria ? '' : a.id, cat: a.cat || 'Vaca', peso: a.peso ? String(a.peso) : '', estado: a.estado || 'Activa' }, rodeoEditMsg: '' }),
+      onEditInput: (e) => { const v = e.target.value; this.setState((s) => ({ rodeoEdit: { ...(s.rodeoEdit || {}), val: v } })); },
+      onEditCat: (e) => { const v = e.target.value; this.setState((s) => ({ rodeoEdit: { ...(s.rodeoEdit || {}), cat: v } })); },
+      onEditPeso: (e) => { const v = e.target.value; this.setState((s) => ({ rodeoEdit: { ...(s.rodeoEdit || {}), peso: v } })); },
+      onEditEstado: (e) => { const v = e.target.value; this.setState((s) => ({ rodeoEdit: { ...(s.rodeoEdit || {}), estado: v } })); },
+      onEditGuardar: () => this.rodeoCambiarCaravana(a.id),
+      onEditCancelar: () => this.setState({ rodeoEdit: null, rodeoEditMsg: '' }),
       pesoStr: a.peso ? a.peso + 'kg' : '—',
       catBg: (this.CAT_COLOR[a.cat]||{}).bg, catFg: (this.CAT_COLOR[a.cat]||{}).fg,
       estBg: (this.ESTADO_COLOR[a.estado]||{}).bg, estFg: (this.ESTADO_COLOR[a.estado]||{}).fg,
@@ -7389,7 +7433,8 @@ class Component extends DCLogic {
       { id:'terneros', label:'Terneros', n:catCount('Ternero') },
       { id:'toros', label:'Toros', n:catCount('Toro') },
       { id:'novillos', label:'Novillos', n:catCount('Novillo') },
-    ].map(c => ({
+      { id:'novillitos', label:'Novillitos', n:catCount('Novillito') },
+    ].filter(c => c.id === 'todos' || c.n > 0 || ['vacas','terneros','toros','novillos'].includes(c.id)).map(c => ({
       ...c,
       active: c.id === this.state.rodeoFilter,
       onSelect: () => this.setFilter(c.id),
@@ -7755,7 +7800,8 @@ class Component extends DCLogic {
       rodeoToros: catCount('Toro'),
       rodeoPrenez: prenez + '%',
       rodeoSearch: this.state.rodeoSearch,
-      onSearch: (e) => this.setSearch(e),
+      onSearch: (e) => this.setSearch(e), rodeoEditMsg: this.state.rodeoEditMsg || '', rodeoEditMsgVer: !!this.state.rodeoEditMsg,
+      rodeoProvisorias: (this.state.animals || []).filter((a) => a.provisoria).length, rodeoHayProv: (this.state.animals || []).some((a) => a.provisoria),
       showAdd: this.state.showAdd,
       openAdd: () => this.openAdd(),
       closeAdd: () => this.closeAdd(),
